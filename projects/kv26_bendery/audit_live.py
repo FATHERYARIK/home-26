@@ -42,6 +42,8 @@ def main():
     def point(actual, expected):
         return all(close(actual[k], v * 0.001) for k, v in zip("xy", expected))
 
+    check("walls: no duplicate segments", len(data["Wall"]) == len(g.WALLS) + len(g.DUCTS) + 1 + 3)
+    check("zones: one per room plus balcony", len(data["Zone"]) == len(g.ROOMS) + 1)
     owners = {}
     for wall in g.WALLS:
         found = [

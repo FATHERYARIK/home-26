@@ -39,6 +39,15 @@ def test_total_areas_match_bti():
     assert round(flat_area + balcony_area * 0.3, 1) == g.TOTAL_AREA == 68.8
 
 
+def test_bearing_wall_is_continuous_without_step_at_dining_hall_junction():
+    wall = WALLS["bear"]
+    assert wall.p1 == (g.X_BEAR, g.Y_BREAK_BEAR)
+    assert wall.p2 == (g.X_BEAR, 0)
+    assert thickness(wall) == (g.T_BEARING, g.T_BEARING)
+    assert g.X_DINING_LEFT == g.ROOMS["26-32"]["poly"][0][0] == g.X_B2
+    assert "bear_dining" not in WALLS
+
+
 def test_walls_fill_outline_and_stay_out_of_rooms():
     rooms = unary_union([Polygon(r["poly"]) for r in g.ROOMS.values()])
     model = unary_union(

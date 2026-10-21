@@ -8,6 +8,14 @@
   },
   "checks": [
     {
+      "check": "walls: no duplicate segments",
+      "ok": true
+    },
+    {
+      "check": "zones: one per room plus balcony",
+      "ok": true
+    },
+    {
       "check": "wall facade: unique position",
       "ok": true
     },
@@ -53,14 +61,6 @@
     },
     {
       "check": "wall bear: thickness and height",
-      "ok": true
-    },
-    {
-      "check": "wall bear_dining: unique position",
-      "ok": true
-    },
-    {
-      "check": "wall bear_dining: thickness and height",
       "ok": true
     },
     {
@@ -374,7 +374,7 @@
   ],
   "areas": {
     "26-32": {
-      "model_m2": 13.8033,
+      "model_m2": 13.803299999999997,
       "bti_m2": 13.8
     },
     "26-33": {
@@ -382,7 +382,7 @@
       "bti_m2": 14.7
     },
     "26-34": {
-      "model_m2": 9.972400000000004,
+      "model_m2": 9.9724,
       "bti_m2": 10.0
     },
     "26-35": {
@@ -398,7 +398,7 @@
       "bti_m2": 1.6
     },
     "38": {
-      "model_m2": 4.34675,
+      "model_m2": 4.346749999999998,
       "bti_m2": 4.3
     }
   },
