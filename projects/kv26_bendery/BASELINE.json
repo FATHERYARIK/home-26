@@ -1,0 +1,14 @@
+{
+  "status": "Accepted by owner as closest available approximation of existing apartment",
+  "accepted_date": "2026-10-21",
+  "baseline_file": "projects/kv26_bendery/kv26.pln",
+  "sha256": "5debf5f83763986d949884def76e9f1d68b3ea027d0bced7d95c8e1e7ef15b42",
+  "git_tag": "kv26-existing-2026-10-21",
+  "next_project": "projects/kv26_replanning/kv26_replanning.pln",
+  "known_assumptions": [
+    "Kitchen partitions approx. 105 mm per owner, gypsum material",
+    "Kitchen right interior face offset 35 mm and wall thickness 465 mm are calculated, not surveyed",
+    "Areas match BTI to its published 0.1 m2 precision",
+    "Library opening drawing geometry discrepancy remains documented in BTI_REVIEW.md"
+  ]
+}
