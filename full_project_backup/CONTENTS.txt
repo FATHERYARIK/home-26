@@ -4856,8 +4856,8 @@ viewer/dist/assets/existing-3d.png
 viewer/dist/assets/existing-archicad.png
 viewer/dist/assets/existing.glb
 viewer/dist/assets/existing.json
-viewer/dist/assets/index-CRE1uK3V.js
-viewer/dist/assets/index-CWM-gTFr.css
+viewer/dist/assets/index-BcpfsZ0r.css
+viewer/dist/assets/index-yQYHbo_k.js
 viewer/dist/assets/projects.json
 viewer/dist/assets/replanning-3d.png
 viewer/dist/assets/replanning-archicad.png
@@ -15230,10 +15230,10 @@ viewer/scripts/prepare_assets.py
 viewer/src
 viewer/src/main.js
 viewer/src/style.css
+viewer/src/walk.js
 viewer/test-results
 viewer/test-results/.playwright-artifacts-0
-viewer/test-results/.playwright-artifacts-0/ebc5f3f1ee8bd9ca49eea6c2c8237dc3.png
-viewer/test-results/desktop-2d.png
 viewer/tests
 viewer/tests/viewer.spec.js
+viewer/tests/walk.spec.js
 viewer/vercel.json
