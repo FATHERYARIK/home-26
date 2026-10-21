@@ -9,3 +9,5 @@ vendor/
 *.BPN
 *.lck
 *.bak
+# Полный снимок всех исключённых файлов хранится в full_project_backup/.
+!projects/kv26_bendery/kv26.bpn
