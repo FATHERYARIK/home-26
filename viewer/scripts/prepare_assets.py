@@ -93,3 +93,7 @@ for key, folder, title, subtitle in [
     print(key, len(rooms),'rooms,',count,'actual IFC meshes,', (OUT/f'{key}.glb').stat().st_size,'GLB bytes')
     sys.path.pop(0)
 (OUT/'projects.json').write_text(json.dumps(projects,ensure_ascii=False,indent=2))
+
+# Furniture is a separate, switchable sketch layer; keep the structural GLB unchanged.
+import subprocess
+subprocess.run([sys.executable,str(ROOT/"projects/kv26_replanning/furniture.py")],check=True)

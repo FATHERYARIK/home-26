@@ -21,7 +21,7 @@ export function canStand(data,x,z,radius=.12) {
   return points.every(p=>{
     const onFloor=data.rooms.some(r=>inside(p,r.polygon)) || data.balcony.some(b=>inside(p,b.outer)) ||
       data.openings.some(o=>o.kind==='door'&&segmentDistance(p,o.a,o.b)<.65);
-    return onFloor&&!data.walls.some(w=>inside(p,w.outer)&&!w.holes.some(h=>inside(p,h)));
+    return onFloor&&!data.walls.some(w=>inside(p,w.outer)&&!w.holes.some(h=>inside(p,h)))&&!(data.furnitureVisible!==false&&data.furniture?.items.some(o=>o.block&&o.footprints.some(r=>inside([p[0],-p[1]],r))));
   });
 }
 
@@ -30,7 +30,7 @@ export class WalkController {
     Object.assign(this,{camera,canvas,getData,onRoom,active:false,yaw:0,pitch:0});
     this.keys=new Set();this.held=new Map();this.last=0;
     canvas.addEventListener('keydown',e=>{
-      if(!this.active||!['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyQ','KeyE'].includes(e.code))return;
+      if(!this.active||e.ctrlKey||e.metaKey||e.altKey||!['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyQ','KeyE'].includes(e.code))return;
       e.preventDefault();e.stopPropagation();this.keys.add(e.code);
     });
     window.addEventListener('keyup',e=>this.keys.delete(e.code));
@@ -60,12 +60,12 @@ export class WalkController {
   enter(room){this.active=true;this.clear();this.camera.fov=68;this.camera.updateProjectionMatrix();this.teleport(room);this.canvas.focus({preventScroll:true})}
   leave(){this.active=false;this.clear();this.camera.fov=38;this.camera.updateProjectionMatrix()}
   teleport(room){
-    const data=this.getData();let point=room.label;
+    const data=this.getData();const spawn=data.furnitureVisible!==false?data.furniture?.spawns?.[room.id]:null;let point=spawn?[spawn.point[0],-spawn.point[1]]:room.label;
     if(!canStand(data,...point)) {
       const xs=room.polygon.map(p=>p[0]),zs=room.polygon.map(p=>p[1]);
-      outer:for(let x=Math.min(...xs)+.16;x<Math.max(...xs);x+=.2)for(let z=Math.min(...zs)+.16;z<Math.max(...zs);z+=.2){if(inside([x,z],room.polygon)&&canStand(data,x,z)){point=[x,z];break outer}}
+      const candidates=[];for(let x=Math.min(...xs)+.16;x<Math.max(...xs);x+=.16)for(let z=Math.min(...zs)+.16;z<Math.max(...zs);z+=.16){if(inside([x,z],room.polygon)&&canStand(data,x,z))candidates.push([x,z])}candidates.sort((a,b)=>Math.hypot(a[0]-point[0],a[1]-point[1])-Math.hypot(b[0]-point[0],b[1]-point[1]));point=candidates[0]||point;
     }
-    this.camera.position.set(point[0],1.6,point[1]);this.yaw=0;this.pitch=-.06;this.look();this.onRoom(room);
+    this.camera.position.set(point[0],1.6,point[1]);this.yaw=spawn?.target?Math.atan2(-(spawn.target[0]-point[0]),spawn.target[1]+point[1]):0;this.pitch=-.06;this.look();this.onRoom(room);
   }
   moveBy(key,distance){
     if(key==='KeyQ'||key==='KeyE'){this.yaw+=(key==='KeyQ'?1:-1)*distance;this.look();return}

@@ -20,6 +20,7 @@ test('2D: variants, room selection, dimensions, zoom and keyboard',async({page})
   await page.locator('.room-row[data-room="26-34"]').click();
   await expect(page.locator('#detail-name')).toHaveText('Кабинет');
   await expect(page.locator('#detail-area')).toHaveText('8,0 м²');
+  await page.locator('#furniture').click();
   await page.locator('.plan-room[data-room="26-33"]').click();
   await expect(page.locator('#detail-name')).toHaveText('Кухня');
   await page.locator('#dimensions').click();await expect(page.locator('.dimension-text')).toHaveCount(40);

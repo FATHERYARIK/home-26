@@ -1,0 +1,292 @@
+"""Test furniture layout, metres; same parts feed Archicad and the web viewer."""
+import argparse
+import hashlib
+import json
+import math
+import sys
+from pathlib import Path
+
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parents[1]
+sys.path[:0]=[str(HERE),str(ROOT/'tools')]
+import geometry as g
+from shapely.geometry import Polygon, box
+from shapely.ops import unary_union
+
+C={'oak':'#b79570','cream':'#e9e3d7','sage':'#a6b39b','linen':'#c5c4ad','dark':'#303d3c','white':'#f7f5ed','stone':'#c9c5b9','metal':'#9aa7a6','blue':'#335468','clay':'#bf8f73','sand':'#dbcdad'}
+items=[]
+def item(id,name,room,kind,x,y,w,d,h,block=True,notes='',footprints=None):
+    obj=dict(id=id,name=name,room=room,kind=kind,x=x,y=y,w=w,d=d,h=h,block=block,notes=notes,parts=[],footprints=footprints or [[[x,y],[x+w,y],[x+w,y+d],[x,y+d]]])
+    items.append(obj);return obj
+
+def part(o,x,y,z,w,d,h,color='cream',shape='box'):
+    o['parts'].append(dict(x=round(x,4),y=round(y,4),z=round(z,4),w=round(w,4),d=round(d,4),h=round(h,4),color=C.get(color,color),shape=shape))
+
+def legs(o,w,d,h=.72):
+    for x in [.05,w-.09]:
+        for y in [.05,d-.09]:part(o,x,y,0,.04,.04,h,'dark')
+
+def cabinet(id,name,room,x,y,w,d,h=2.4,color='cream',front='south'):
+    o=item(id,name,room,'cabinet',x,y,w,d,h)
+    part(o,0,0,.08,w,d,h-.08,color)
+    n=max(1,round((w if front=='south' else d)/.45))
+    for i in range(n):
+        if front=='south':
+            a=w/n;part(o,i*a+.008,-.008,.12,a-.016,.025,h-.15,color);part(o,(i+.86)*a,-.034,h*.5,.012,.018,.16,'dark')
+        else:
+            a=d/n;part(o,-.008,i*a+.008,.12,.025,a-.016,h-.15,color);part(o,-.033,(i+.86)*a,h*.5,.018,.012,.16,'dark')
+    return o
+
+def desk(id,name,room,x,y,w,d,front='north'):
+    o=item(id,name,room,'desk',x,y,w,d,.76);legs(o,w,d);part(o,0,0,.72,w,d,.04,'oak')
+    return o
+
+def chair(id,room,x,y,w=.48,d=.5,front='south'):
+    o=item(id,'Стул' if room=='26-33' else 'Рабочее кресло',room,'chair',x,y,w,d,.85)
+    legs(o,w,d,.43);part(o,0,0,.43,w,d,.09,'linen','rounded');part(o,.02,d-.07,.52,w-.04,.07,.33,'sage','rounded')
+    if front in ('east','west'):
+        for p in o['parts']:
+            px,py,pw,pd=p['x'],p['y'],p['w'],p['d']
+            p.update(x=round(d-py-pd if front=='east' else py,4),y=round(px if front=='east' else w-px-pw,4),w=pd,d=pw)
+        o['w'],o['d']=d,w;o['footprints']=[[[x,y],[x+d,y],[x+d,y+w],[x,y+w]]]
+    return o
+
+# Kitchen: right wall, continuous base units, eye-level storage, service access.
+for id,name,y,length,kind in [
+ ('prep-window','Рабочая поверхность у окна',.45,.5,'prep'),('sink','Мойка',.95,.6,'sink'),
+ ('dishwasher','Встроенная посудомойка',1.55,.6,'dishwasher'),('prep','Зона подготовки 600 мм',2.15,.6,'prep'),
+ ('oven','Духовой шкаф и варочная панель',2.75,.6,'oven')]:
+    o=cabinet(id,name,'26-33',10.535,y,.6,length,.88,'sage','west');o['kind']=kind
+    part(o,-.025,-.006,.88,.63,length+.012,.035,'stone')
+    if kind=='sink':
+        part(o,.12,.09,.916,.37,.42,.012,'metal','rounded');part(o,.15,.12,.924,.31,.36,.008,'dark','rounded')
+        part(o,.47,.27,.92,.025,.025,.25,'metal');part(o,.37,.27,1.145,.12,.025,.025,'metal')
+    if kind=='dishwasher':part(o,-.027,.1,.64,.018,.4,.022,'metal')
+    if kind=='oven':
+        part(o,-.032,.06,.27,.02,.48,.39,'dark');part(o,-.052,.1,.59,.02,.4,.025,'metal')
+        part(o,.06,.04,.918,.48,.52,.015,'dark')
+        for a in [.16,.42]:
+            for b in [.16,.44]:part(o,a-.065,b-.065,.934,.13,.13,.005,'metal','round')
+fridge=cabinet('fridge','Холодильник','26-33',10.485,3.4,.65,.7,2.15,'cream','west')
+part(fridge,-.035,.02,.68,.025,.66,.012,'dark')
+for id,y,d in [('upper-a',1.55,.6),('upper-b',2.15,.6)]:
+    o=item(id,'Навесной шкаф','26-33','upper',10.805,y,.33,d,.72,False)
+    part(o,0,0,1.48,.33,d,.72,'cream');part(o,-.01,.02,1.48,.02,d-.04,.7,'cream')
+    part(o,-.018,.04,1.48,.015,d-.08,.015,'oak')
+o=item('hood','Вытяжка','26-33','hood',10.71,2.79,.4,.52,.52,False)
+part(o,0,0,1.58,.4,.52,.1,'metal');part(o,.17,.14,1.68,.2,.24,.55,'cream')
+o=item('boiler','Котёл у окна — условное место','26-33','boiler',10.82,.47,.3,.44,.75,False,'Подбор по паспорту прибора; отдельный дымоход и доступ для обслуживания.')
+part(o,0,0,1.3,.3,.44,.75,'white','rounded');part(o,-.012,.11,1.46,.015,.22,.12,'dark')
+o=item('meter','Шкаф счётчика — сервисный доступ','26-33','meter',10.8,1.03,.33,.44,.6,False,'Вентилируемый съёмный фасад; положение счётчика уточнить.')
+part(o,0,0,1.62,.33,.44,.6,'oak')
+for z in [1.68,2.12]:
+    for y in [.06,.12,.18,.24,.30]:part(o,-.012,y,z,.016,.035,.013,'dark')
+# Room exhaust only: not a shared combustion flue. All routes are conceptual.
+for id,x,y,w,d in [('duct-east',10.86,1.52,.22,2.42),('duct-cross',8.91,3.74,2.17,.22),('duct-link',8.91,3.91,.22,.25)]:
+    o=item(id,'Потолочный короб вентиляции — эскиз','26-33','duct',x,y,w,d,.18,False,'Трасса вытяжки, ревизии и сечения уточняются; дымоход котла отдельно.')
+    part(o,0,0,2.42,w,d,.18,'cream')
+
+# TV on the duct near facade. 77-inch screen overhangs duct width, not the window.
+o=item('tv','Телевизор 77″','26-33','tv',7.4625,.35,1.705,.065,.96,False,'Условное крепление к коробу: основание и допустимую нагрузку проверить.')
+part(o,0,0,.79,1.705,.065,.96,'dark','rounded');part(o,.018,.066,.81,1.669,.008,.924,'blue')
+o=item('media','Низкая тумба под ТВ','26-33','media',7.47,.4,1.68,.32,.32)
+part(o,0,0,.08,1.68,.32,.24,'oak');part(o,.84,-.006,.1,.008,.012,.19,'dark')
+o=item('sofa','Угловой диван 2300 × 1900','26-33','sofa',7.25,1.95,2.3,1.9,.83,footprints=[[[7.25,2.95],[9.55,2.95],[9.55,3.85],[7.25,3.85]],[[7.25,1.95],[8.15,1.95],[8.15,2.95],[7.25,2.95]]])
+part(o,0,1,.12,2.3,.9,.27,'linen','rounded');part(o,0,0,.12,.9,1,.27,'linen','rounded')
+for x,w in [(.15,.68),(.85,.68),(1.55,.6)]:part(o,x,1.05,.39,w,.63,.16,'linen','rounded')
+part(o,.13,.07,.39,.64,.98,.16,'linen','rounded');part(o,.07,1.72,.42,2.15,.18,.41,'sage','rounded')
+part(o,0,.04,.39,.13,1.72,.28,'sage','rounded');part(o,2.17,1.02,.39,.13,.75,.28,'sage','rounded')
+for x in [.25,1.15,1.8]:part(o,x,1.55,.55,.36,.13,.28,'sand','rounded')
+o=desk('dining','Обеденный стол 1200 × 700','26-33',8.35,1.1,1.2,.7);o['kind']='table'
+for x in [8.43,9.05]:chair('dining-chair-'+str(x),'26-33',x,1.95)
+
+# Hall niche: depth only 290 mm, so shallow storage rather than a 600-mm wardrobe.
+o=cabinet('hall-niche','Шкаф в нише прихожей 860 × 280','26-32',7.16,4.085,.86,.28,2.4,'oak')
+o['notes']='Неглубокое хранение: обувь, сумки, аксессуары; не поперечная штанга 600 мм.'
+o=item('mirror-hall','Большое зеркало — видно из коридора','26-32','mirror',11.095,4.75,.045,1.4,2.0,False)
+part(o,0,0,.2,.045,1.4,2.,'oak');part(o,-.008,.035,.235,.012,1.33,1.93,'metal')
+o=item('hall-bench','Банкетка','26-32','bench',9.18,6.35,.4,1.,.45)
+part(o,0,0,.1,.4,1,.25,'oak');part(o,0,0,.35,.4,1,.1,'linen','rounded')
+# Corridor laundry stack at far end: no narrowing along bedroom-to-hall passage.
+o=item('laundry','Стиральная и сушильная машины в колонне','36','laundry',3.28,5.91,.65,.68,1.8)
+for z in [.08,.94]:
+    part(o,0,0,z,.65,.68,.82,'white','rounded');part(o,.1,-.018,z+.17,.45,.028,.45,'dark','frontRound');part(o,.15,-.035,z+.22,.35,.02,.35,'metal','frontRound');part(o,.05,-.02,z+.69,.55,.025,.06,'stone')
+part(o,0,0,.9,.65,.68,.04,'oak')
+cabinet('laundry-tower','Высокий хозяйственный шкаф','36',3.99,5.91,.6,.68,2.4,'cream')
+
+# Office.
+desk('office-desk','Стол кабинета 1400 × 600','26-34',5.32,.08,1.4,.6)
+chair('office-chair','26-34',5.77,.94,.58,.58)
+o=item('office-monitor','Монитор кабинета','26-34','monitor',5.78,.25,.56,.08,.4,False)
+part(o,.24,0,.76,.08,.07,.12,'dark');part(o,0,0,.88,.56,.06,.34,'dark','rounded');part(o,.014,.061,.9,.532,.007,.31,'blue')
+o=item('office-bookcase','Стеллаж кабинета','26-34','cabinet',5.17,2.03,.32,1.25,2.1)
+part(o,0,0,.05,.035,1.25,2.05,'oak')
+for y in [0,1.215]:part(o,.035,y,.05,.285,.035,2.05,'oak')
+for z in [.08,.48,.88,1.28,1.68,2.06]:part(o,0,0,z,.32,1.25,.035,'oak')
+for i in range(10):part(o,.06,.08+i*.085,.52,.2,.05,.24,['sage','cream','clay'][i%3])
+o=item('office-shelf','Настенная полка','26-34','upper',5.35,1.96,1.05,.22,.08,False);part(o,0,0,1.75,1.05,.22,.04,'oak')
+
+# Bedroom. Headboard east, clear balcony door and northern wardrobe approach.
+o=item('bed','Кровать 1800 × 2000','26-35','bed',2.35,1.15,2.2,1.8,.93)
+part(o,.03,.02,.1,2.12,1.76,.23,'oak');part(o,.04,.025,.33,2.04,1.75,.22,'white','rounded')
+part(o,.04,.04,.55,1.48,1.72,.055,'linen','rounded');part(o,.08,.04,.605,.52,1.72,.035,'sage')
+part(o,2.12,-.02,.15,.08,1.84,.78,'oak','rounded')
+for y in [.13,.98]:part(o,1.57,y,.55,.44,.68,.14,'cream','rounded')
+cabinet('bedroom-wardrobe','Шкаф напротив балкона 2750 × 600','26-35',.15,3.84,2.75,.6,2.4,'cream')
+desk('vanity','Туалетный столик','26-35',4.16,3.02,.43,.62)
+chair('vanity-chair','26-35',3.62,3.1,.4,.43,front='east')
+o=item('vanity-mirror','Зеркало туалетного столика','26-35','mirror',4.57,3.06,.025,.5,.7,False);part(o,0,0,.9,.025,.5,.7,'metal','rounded')
+desk('bedroom-desk','Рабочее место у левого окна','26-35',.06,.65,.6,1.25)
+chair('bedroom-chair','26-35',.84,1.02,.55,.55,front='west')
+o=item('bedroom-monitor','Монитор у окна','26-35','monitor',.15,1.02,.07,.5,.38,False);part(o,0,.21,.76,.07,.07,.12,'dark');part(o,0,0,.88,.05,.5,.32,'dark','rounded');part(o,.051,.014,.895,.006,.472,.29,'blue')
+
+# WC and bathroom. Bath 1700 x 750, adjacent tall storage, 900-mm basin.
+o=item('toilet','Унитаз','37','toilet',5.45,6.72,.46,.67,.85)
+part(o,.04,.17,0,.38,.38,.38,'white','rounded');part(o,0,0,.38,.46,.55,.09,'white','rounded');part(o,.055,.06,.475,.35,.39,.015,'stone','rounded');part(o,.035,.5,.1,.39,.17,.75,'white','rounded')
+o=item('wc-basin','Мини-раковина 400 × 230','37','basin',5.99,6.06,.23,.4,.83)
+part(o,0,0,.75,.23,.4,.08,'white','rounded');part(o,.035,.05,.83,.16,.27,.005,'stone','rounded');part(o,.19,.32,.83,.02,.02,.13,'metal')
+o=item('bath','Ванна 1700 × 750','38','bath',6.4,6.62,1.7,.75,.59)
+part(o,0,0,.05,1.7,.75,.5,'white','rounded');part(o,.065,.065,.555,1.57,.62,.022,'stone','rounded');part(o,.09,.09,.575,1.52,.57,.008,'#dce4df','rounded')
+part(o,1.5,.7,.65,.08,.025,.025,'metal')
+o=cabinet('bath-vanity','Раковина с тумбой 900 мм','38',8.36,5.98,.57,.9,.77,'oak','west');o['kind']='basin'
+part(o,-.02,0,.77,.6,.9,.07,'white');part(o,.05,.15,.85,.4,.6,.008,'stone','rounded');part(o,.5,.4,.85,.02,.02,.16,'metal')
+cabinet('bath-tower','Шкаф в остатке у ванны — полотенца','38',8.18,6.96,.75,.65,2.35,'cream')
+o=item('bath-mirror','Зеркальный шкаф ванной','38','mirror',8.85,6.01,.08,.84,.83,False)
+part(o,0,0,1.1,.08,.84,.83,'oak');part(o,-.012,.02,1.12,.015,.8,.79,'metal')
+
+# Cat resources in separate places, away from laundry noise.
+o=item('cat-food','Место кормления кота','26-33','cat-food',7.2,.88,.42,.32,.1)
+part(o,0,0,.005,.42,.32,.012,'sand','rounded')
+for x in [.04,.23]:part(o,x,.08,.025,.15,.15,.05,'white','round')
+o=item('cat-water','Вода для кота','26-35','cat-water',1.45,2.73,.24,.24,.12)
+part(o,0,0,.01,.24,.24,.09,'white','round');part(o,.03,.03,.105,.18,.18,.005,'blue','round')
+o=item('cat-litter','Лоток кота — тихий угол кабинета','26-34','cat-litter',5.18,3.68,.6,.46,.22,notes='Сохранить постоянный доступ: дверь кабинета приоткрыта либо предусмотреть кошачью дверцу.')
+part(o,0,0,.01,.6,.46,.16,'stone','rounded');part(o,.035,.035,.17,.53,.39,.008,'sand','rounded')
+o=item('cat-scratcher','Когтеточка и лежанка у окна','26-35','cat-scratcher',.35,2.45,.52,.52,1.1)
+part(o,0,0,0,.52,.52,.05,'oak','rounded');part(o,.19,.19,.05,.14,.14,.85,'sand','round');part(o,.03,.03,.9,.46,.46,.12,'linen','rounded')
+
+# Small accessories, all on supporting surfaces.
+for id,room,x,y,z in [('office-lamp','26-34',6.5,.22,.76),('bedroom-lamp','26-35',.3,1.67,.76),('vanity-lamp','26-35',4.35,3.12,.76)]:
+    o=item(id,'Настольный светильник',room,'lamp',x,y,.14,.14,.4,False)
+    part(o,0,0,z,.14,.14,.025,'dark','round');part(o,.06,.06,z+.025,.02,.02,.26,'dark');part(o,-.03,-.03,z+.28,.2,.2,.11,'sand','round')
+
+
+o=item('kitchen-pendant','Подвес над обеденным столом','26-33','lamp',8.82,1.32,.26,.26,.36,False)
+part(o,.12,.12,2.08,.012,.012,.51,'dark');part(o,0,0,1.88,.26,.26,.2,'sand','round')
+o=item('bedroom-art','Картина над изголовьем','26-35','art',4.59,1.55,.02,1.,.65,False)
+part(o,0,0,1.25,.02,1,.65,'oak');part(o,-.008,.035,1.285,.012,.93,.58,'clay')
+o=item('office-plant','Зелень на столе кабинета','26-34','plant',5.4,.2,.16,.16,.36,False)
+part(o,0,0,.76,.16,.16,.14,'clay','round');part(o,-.025,-.025,.9,.21,.21,.23,'sage','sphere')
+
+
+def layout():
+    return dict(version=1,title='Тестовая расстановка 01',units='m',items=items,
+        palette=C,spawns={
+          '26-33':{'point':[10.01,2.25],'target':[8.3,.4]},
+          '26-35':{'point':[1.9,2.4],'target':[3.6,2.05]},
+          '26-34':{'point':[6.1,2.6],'target':[6.02,.4]},
+          '36':{'point':[4.15,5.35],'target':[3.6,6.25]},
+          '37':{'point':[5.65,6.3],'target':[5.68,7.12]},
+          '38':{'point':[7.55,6.18],'target':[7.5,7.0]},
+        },notes=[
+          'Размеры мебели предварительные, конкретные модели не выбраны.',
+          'Котёл, счётчик, вытяжка и потолочные короба — только места и объёмы. Дымоход котла не соединяется с вытяжкой.',
+          'Фасад счётчика условно вентилируемый и съёмный. Реальные зазоры и ревизии — по паспорту и инженерному проекту.',
+          '77-дюймовый ТВ шире грани короба: крепление требует отдельной проверки.',
+          'Шкаф прихожей неглубокий: ниша 290 мм, полноценный гардероб 600 мм в ней не помещается.',
+          'Лоток в кабинете требует постоянного доступа кота.'
+        ])
+
+
+def validate():
+    ids=set(); footprints={}
+    rooms={k:Polygon([(x/1000,y/1000) for x,y in r['poly']]) for k,r in g.ROOMS.items()}
+    for o in items:
+        assert o['id'] not in ids;ids.add(o['id'])
+        assert o['parts']
+        for p in o['parts']:assert min(p['w'],p['d'],p['h'])>0 and p['z']+p['h']<=2.601,(o['id'],p)
+        if not o['block']:continue
+        poly=unary_union([Polygon(p) for p in o['footprints']]);footprints[o['id']]=poly
+        assert poly.difference(rooms[o['room']]).area<.001,(o['id'],'outside room')
+    for a,pa in footprints.items():
+        for b,pb in footprints.items():
+            if a<b:assert pa.intersection(pb).area<.001,(a,b,'overlap')
+    # Keep the cooking aisle and the bedroom-to-hall route free.
+    assert not unary_union(list(footprints.values())).intersects(box(9.57,.7,10.47,3.37))
+    assert not unary_union(list(footprints.values())).intersects(box(3.95,4.76,4.59,5.73))
+    # Door sweeps use the project parameters, not the library's simplified drawing.
+    wall_map={w.key:w for w in g.WALLS}
+    from build import frame,offset_along
+    occupied=unary_union(list(footprints.values()))
+    for door in g.DOORS:
+        if not door.leaf:continue
+        wall=wall_map[door.wall];direction,normal,_=frame(wall);center,width=offset_along(wall,door.a,door.b)
+        ends=[(wall.p1[0]+direction[0]*(center+t*width/2),wall.p1[1]+direction[1]*(center+t*width/2)) for t in [-1,1]]
+        axis=0 if abs(direction[0])>abs(direction[1]) else 1
+        hinge=(min if door.hinge=='low' else max)(ends,key=lambda p:p[axis]);closed=ends[1] if hinge==ends[0] else ends[0]
+        opened=list(hinge);opened[1-axis]+=width*(-1 if door.swing=='low' else 1)
+        a=math.atan2(closed[1]-hinge[1],closed[0]-hinge[0]);b=math.atan2(opened[1]-hinge[1],opened[0]-hinge[0]);delta=(b-a+math.pi)%(2*math.pi)-math.pi
+        sweep=Polygon([(hinge[0]/1000,hinge[1]/1000)]+[((hinge[0]+width*math.cos(a+delta*i/24))/1000,(hinge[1]+width*math.sin(a+delta*i/24))/1000) for i in range(25)])
+        assert sweep.intersection(occupied).area<.001,(door.mark,'furniture blocks door swing')
+    print(f'Furniture: {len(items)} items / {sum(len(o["parts"]) for o in items)} parts; floor footprints checked.')
+
+
+def write():
+    validate();data=layout()
+    (HERE/'furniture.json').write_text(json.dumps(data,ensure_ascii=False,indent=2))
+    (ROOT/'viewer/public/assets/replanning-furniture.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')))
+
+
+def apply_archicad():
+    from ac import AC
+    ac=AC();assert Path(ac.tapir('GetProjectInfo')['projectPath']).resolve()==HERE/'kv26_replanning.pln'
+    baseline=json.loads((HERE.parent/'kv26_bendery/BASELINE.json').read_text())
+    assert hashlib.sha256((HERE.parent/'kv26_bendery/kv26.pln').read_bytes()).hexdigest()==baseline['sha256']
+    layers=['КВ26 - Мебель (эскиз)','КВ26 - Потолочные короба (эскиз)']
+    ac.tapir('CreateLayers',{'layerDataArray':[{'name':n,'isHidden':False,'intersectionGroupNr':0} for n in layers],'overwriteExisting':True})
+    attrs=ac.tapir('GetAttributesByType',{'attributeType':'Layer'})['attributes'];layer_ids={r['name']:r['index'] for r in attrs}
+    surfaces={r['name']:r['attributeId'] for r in ac.tapir('GetAttributesByType',{'attributeType':'Surface'})['attributes']}
+    surf={C['oak']:surfaces['Дерево - Орех Горизонтальный'],C['dark']:surfaces['Краска - Антрацит'],C['white']:surfaces['Керамика - Фарфор'],C['metal']:surfaces['Металл - Сталь Нержавеющая'],C['linen']:surfaces['Ткань - 01'],C['blue']:surfaces['Стекло - Голубое']}
+    manifest=HERE/'furniture_elements.json'
+    if manifest.exists():
+        current={e['elementId']['guid'] for e in ac.tapir('GetElementsByType',{'elementType':'Morph'})['elements']}
+        old=[{'elementId':e} for e in json.loads(manifest.read_text())['elements'] if e['guid'] in current]
+        if old:ac.tapir('DeleteElements',{'elements':old})
+    payload=[];meta=[]
+    for o in items:
+        for p in o['parts']:
+            payload.append(dict(basePoint=dict(x=o['x']+p['x'],y=o['y']+p['y'],z=p['z']),size=dict(x=p['w'],y=p['d'],z=p['h']),surfaceId=surf.get(p['color'],surfaces['Краска - Белила Титановые']),floorIndex=0))
+            meta.append(o)
+    created=[]
+    for start in range(0,len(payload),50):
+        es=ac.tapir('CreateMorphs',{'morphsData':payload[start:start+50]})['elements']
+        assert all('elementId' in e for e in es),es
+        # Save each batch immediately so interrupted runs remain safely idempotent.
+        created.extend(e['elementId'] for e in es)
+        manifest.write_text(json.dumps({'elements':created},indent=2))
+        result=ac.tapir('SetDetailsOfElements',{'elementsWithDetails':[dict(elementId=e['elementId'],details=dict(layerIndex=layer_ids[layers[1 if o['kind']=='duct' else 0]])) for e,o in zip(es,meta[start:start+50])]})
+        assert all(r.get('success') for r in result['executionResults']),result
+    print(ac.tapir('SaveProject'));print('Archicad furniture created:',len(created))
+
+def check_live():
+    from ac import AC
+    ac=AC();assert Path(ac.tapir('GetProjectInfo')['projectPath']).resolve()==HERE/'kv26_replanning.pln'
+    elements=json.loads((HERE/'furniture_elements.json').read_text())['elements']
+    parts=[(o,p) for o in items for p in o['parts']];assert len(elements)==len(parts)
+    checked=0
+    for start in range(0,len(elements),50):
+        rows=ac.tapir('GetDetailsOfElements',{'elements':[{'elementId':e} for e in elements[start:start+50]]})['detailsOfElements']
+        for row,(o,p) in zip(rows,parts[start:start+50],strict=True):
+            assert row['type']=='Morph'
+            details=row['details'];expected=[o['x']+p['x'],o['y']+p['y'],p['z']]
+            assert all(abs(details['origin'][axis]-v)<1e-5 for axis,v in zip('xyz',expected)),o['id']
+            vertices=details['body']['vertices']
+            assert all(abs(max(v[a] for v in vertices)-min(v[a] for v in vertices)-size)<1e-5 for a,size in zip('xyz',[p['w'],p['d'],p['h']])),o['id']
+            checked+=1
+    (HERE/'furniture_audit.json').write_text(json.dumps({'items':len(items),'parts':checked,'origins_and_sizes_match':True},indent=2))
+    print('Live furniture verified:',checked,'parts with matching coordinates and sizes.')
+
+if __name__=='__main__':
+    args=argparse.ArgumentParser();args.add_argument('--apply',action='store_true');args.add_argument('--check-live',action='store_true');a=args.parse_args();write()
+    if a.apply:apply_archicad()
+    if a.check_live:check_live()

@@ -19,6 +19,13 @@
 (`projects/kv26_bendery/source/bti_plan.webp`) и уточнения владельца; данные из AutoCAD
 не использовать (так решил владелец).
 
+## Тестовая мебель
+- `projects/kv26_replanning/furniture.py` — общий источник расстановки для Archicad и сайта.
+  Подробности в `FURNITURE.md`. Предметы на отдельных слоях, стены не меняются.
+  После `build.py` повторить `furniture.py --apply --check-live` и `views.py`.
+  Не экспортировать мебель повторно в базовый веб-GLB: браузер добавляет её отдельным слоем.
+  Экспорт с мебелью — `viewer/exports/replanning-furnished.ifc`.
+
 ## Просмотрщик
 - `viewer/`: https://home-26-viewer.vercel.app — план, 3D и прогулка.
   Выбор комнаты приближает её в 3D или переносит внутрь в прогулке.

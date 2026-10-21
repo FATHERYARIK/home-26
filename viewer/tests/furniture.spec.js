@@ -1,0 +1,38 @@
+import {test,expect} from '@playwright/test';
+import {canStand} from '../src/walk.js';
+import {readFileSync} from 'node:fs';
+
+test('furniture: all requested zones, clear aisles and safe room spawn points',()=>{
+  const data=JSON.parse(readFileSync(new URL('../public/assets/replanning.json',import.meta.url)));
+  data.furniture=JSON.parse(readFileSync(new URL('../public/assets/replanning-furniture.json',import.meta.url)));
+  const ids=new Set(data.furniture.items.map(o=>o.id));
+  for(const id of ['fridge','oven','sink','dishwasher','prep','upper-a','boiler','meter','tv','sofa','dining','hall-niche','mirror-hall','office-desk','bed','bedroom-wardrobe','vanity','bedroom-desk','toilet','wc-basin','bath','bath-tower','bath-vanity','laundry','laundry-tower','cat-food','cat-water','cat-litter','cat-scratcher'])expect(ids.has(id),id).toBe(true);
+  for(const [room,spawn] of Object.entries(data.furniture.spawns))expect(canStand(data,spawn.point[0],-spawn.point[1]),room).toBe(true);
+  expect(canStand(data,8.6,-3.35)).toBe(false); // sofa
+  expect(canStand(data,10.01,-2.25)).toBe(true); // cooking aisle
+  expect(canStand(data,3.6,-6.2)).toBe(false); // laundry
+  expect(canStand(data,4.15,-5.35)).toBe(true); // corridor
+  data.furnitureVisible=false;expect(canStand(data,8.6,-3.35)).toBe(true);
+});
+
+test('furnished 2D / 3D, furniture toggle, room walks and downloadable model',async({page})=>{
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/');await expect(page.locator('.furniture-item')).toHaveCount(54);
+  await page.screenshot({path:'test-results/furnished-plan.png',fullPage:true});
+  await page.locator('#mode-3d').click();await page.waitForFunction(()=>window.modelReady===true);
+  await expect(page.locator('#model-fallback')).toBeHidden();
+  await page.screenshot({path:'test-results/furnished-3d.png',fullPage:true});
+  await page.locator('#mode-walk').click();await page.locator('.room-row[data-room="26-33"]').click();
+  await expect(page.locator('#walk-room')).toHaveText('Кухня');
+  expect(await page.evaluate(()=>window.viewerCamera.position.x)).toBeCloseTo(10.01);
+  await page.screenshot({path:'test-results/furnished-kitchen-walk.png',fullPage:true});
+  await page.locator('.room-row[data-room="26-35"]').click();
+  await page.screenshot({path:'test-results/furnished-bedroom-walk.png',fullPage:true});
+  await page.locator('#mode-3d').click();
+  await page.locator('#export').click();
+  const downloadPromise=page.waitForEvent('download',{timeout:30000});
+  await page.locator('#download-model').click();
+  const download=await downloadPromise;expect(download.suggestedFilename()).toBe('replanning-furnished.glb');
+  await page.locator('#project-existing').click();await expect(page.locator('#furniture')).toBeHidden();
+  await expect(page.locator('#model-fallback')).toBeHidden();expect(errors).toEqual([]);
+});
