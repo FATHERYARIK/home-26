@@ -74,25 +74,40 @@ for id,name,y,length,kind in [
 fridge=cabinet('fridge','Холодильник','26-33',10.485,3.4,.65,.7,2.15,'cream','west')
 part(fridge,-.035,.02,.68,.025,.66,.012,'dark')
 for id,y,d in [('upper-a',1.55,.6),('upper-b',2.15,.6)]:
-    o=item(id,'Навесной шкаф','26-33','upper',10.845,y,.33,d,.72,False)
-    part(o,0,0,1.48,.33,d,.72,'cream');part(o,-.01,.02,1.48,.02,d-.04,.7,'cream')
-    part(o,-.018,.04,1.48,.015,d-.08,.015,'oak')
+    o=item(id,'Верхний шкаф до потолка — 1120 мм','26-33','upper',10.845,y,.33,d,1.12,False,'Низ 1480 мм, верх фасадов 2600 мм. В верхней зоне за съёмным фасадом проходит потолочный короб; полезное хранение ниже него.')
+    part(o,0,0,1.48,.33,d,.92,'cream')
+    part(o,-.020,.012,1.48,.020,d-.024,.69,'cream')
+    part(o,-.020,.012,2.18,.020,d-.024,.42,'cream')
+    part(o,-.025,.04,1.48,.015,d-.08,.015,'oak')
+# Full-height look with removable technical fronts around the duct above appliances.
+o=item('fridge-upper','Антресоль над холодильником до потолка','26-33','upper',10.485,3.4,.65,.7,.43,False,'Фасад до потолка, сервисная верхняя зона для вентиляционного короба. Вентиляция холодильника уточняется по модели.')
+part(o,0,0,2.17,.65,.7,.23,'cream')
+part(o,-.025,.012,2.17,.025,.676,.25,'cream')
+# The transverse ceiling box exits through a real notch, rather than crossing a solid door.
+part(o,-.025,.012,2.42,.025,.328,.18,'cream');part(o,-.025,.56,2.42,.025,.128,.18,'cream')
+o=item('hood-upper','Съёмный фасад над вытяжкой до потолка','26-33','upper',10.845,2.75,.33,.6,.36,False,'Сервисный доступ к вытяжке и потолочному коробу.')
+part(o,0,0,2.24,.33,.6,.16,'cream');part(o,-.020,.012,2.24,.020,.576,.36,'cream')
 o=item('hood','Вытяжка','26-33','hood',10.71,2.79,.4,.52,.52,False)
 part(o,0,0,1.58,.4,.52,.1,'metal');part(o,.17,.14,1.68,.2,.24,.55,'cream')
 o=item('boiler','Крупный газовый котёл за фасадом — эскиз','26-33','boiler',10.765,.31,.36,.58,.95,False,'Условный корпус 580 × 950 × 360 мм. Модель, зазоры и требования к установке уточняются по паспорту котла.')
 part(o,0,0,1.22,.36,.58,.95,'white','rounded');part(o,-.012,.16,1.4,.015,.26,.12,'dark')
-o=item('boiler-cabinet','Навесной шкаф котла 720 × 1180 × 480 мм','26-33','cabinet',10.695,.24,.48,.72,1.18,False,'Эскиз съёмных фасадов с решётками, без сплошных верха, дна и задней стенки. Требуемые зазоры, вентиляция и материал определяются паспортом котла; размеры предварительные.')
+o=item('boiler-cabinet','Навесной шкаф котла до потолка 720 × 1500 × 480 мм','26-33','cabinet',10.695,.24,.48,.72,1.50,False,'Эскиз съёмных фасадов с решётками, без сплошных верха, дна и задней стенки. Требуемые зазоры, вентиляция и материал определяются паспортом котла; размеры предварительные.')
 # Open-ended enclosure: two side panels, removable front doors and real louvre gaps.
-for y in [0,.702]:part(o,0,y,1.10,.48,.018,1.18,'cream')
+for y in [0,.702]:part(o,0,y,1.10,.48,.018,1.50,'cream')
 for y in [.022,.363]:
     part(o,-.008,y,1.30,.022,.333,.77,'cream')
     part(o,-.032,y+.275,1.62,.025,.012,.24,'metal')
-    for z in [1.12,1.17,1.22,2.11,2.16,2.21,2.26]:
-        part(o,-.008,y,z,.022,.333,.018,'cream')
-o=item('meter','Шкаф счётчика — сервисный доступ','26-33','meter',10.8,1.03,.33,.44,.6,False,'Вентилируемый съёмный фасад; положение счётчика уточнить.')
-part(o,0,0,1.62,.33,.44,.6,'oak')
-for z in [1.68,2.12]:
-    for y in [.06,.12,.18,.24,.30]:part(o,-.012,y,z,.016,.035,.013,'dark')
+    for z in [1.12,1.17,1.22,2.11,2.16,2.21,2.26,2.31,2.36,2.41,2.46,2.51,2.56]:
+        # Leave a real clearance opening around the flue exiting the front.
+        if y>.3 and 2.16<=z<=2.36:
+            part(o,-.008,y,z,.022,.017,.018,'cream')
+            part(o,-.008,.53,z,.022,.166,.018,'cream')
+        else:part(o,-.008,y,z,.022,.333,.018,'cream')
+    part(o,-.008,y,2.58,.022,.333,.02,'cream')
+o=item('meter','Шкаф счётчика до потолка — сервисный доступ','26-33','meter',10.845,.96,.33,.59,1.12,False,'Вентилируемые съёмные фасады до отметки 2600 мм, без сплошного верха и дна. Реальный счётчик и доступ уточнить по обмеру.')
+for y in [0,.572]:part(o,0,y,1.48,.33,.018,.92,'cream')
+part(o,-.020,.02,1.62,.020,.55,.58,'cream')
+for z in [1.49,1.54,2.23,2.28,2.33,2.38,2.43,2.48,2.53,2.58]:part(o,-.020,.02,z,.020,.55,.02,'cream')
 # Room exhaust only: not a shared combustion flue. All routes are conceptual.
 for id,x,y,w,d in [('duct-east',10.86,1.52,.22,2.42),('duct-cross',8.91,3.74,2.17,.22),('duct-link',8.91,3.91,.22,.25)]:
     o=item(id,'Потолочный короб вентиляции — эскиз','26-33','duct',x,y,w,d,.18,False,'Трасса вытяжки, ревизии и сечения уточняются; дымоход котла отдельно.')
@@ -383,6 +398,16 @@ def validate():
     assert by_id['bedside']['h']<by_id['vanity']['h']<by_id['vanity-tower']['h']
     assert by_id['cat-water']['room']=='26-32'
     assert min(by_id[id]['x']+p['x'] for id in ['bedside','vanity','vanity-chair','vanity-tower'] for p in by_id[id]['parts'])>=4.318
+    for id in ['upper-a','upper-b','fridge-upper','hood-upper','boiler-cabinet','meter']:
+        assert abs(max(p['z']+p['h'] for p in by_id[id]['parts'])-2.6)<1e-6,(id,'not ceiling aligned')
+    for id in ['upper-a','upper-b','fridge-upper','hood-upper','meter']:
+        o=by_id[id]
+        for duct_id in ['duct-east','duct-cross','duct-link']:
+            duct=by_id[duct_id]
+            for p in o['parts']:
+                for q in duct['parts']:
+                    overlap=[min(o['x']+p['x']+p['w'],duct['x']+q['x']+q['w'])-max(o['x']+p['x'],duct['x']+q['x']),min(o['y']+p['y']+p['d'],duct['y']+q['y']+q['d'])-max(o['y']+p['y'],duct['y']+q['y']),min(p['z']+p['h'],q['z']+q['h'])-max(p['z'],q['z'])]
+                    assert min(overlap)<=.0001,(id,duct_id,'cabinet intersects duct')
     assert 'boiler-flue' in by_id
     connection=by_id['boiler-flue']['connection'];assert connection['duct']=='duct_bottom'
     assert box(*(v/1000 for v in g.DUCTS['duct_bottom'][1])).contains(Polygon([(connection['point'][0]-.005,connection['point'][1]-.005),(connection['point'][0]+.005,connection['point'][1]-.005),(connection['point'][0],connection['point'][1]+.005)]))
