@@ -99,7 +99,7 @@ for y in [.022,.363]:
     part(o,-.032,y+.275,1.62,.025,.012,.24,'metal')
     for z in [1.12,1.17,1.22,2.11,2.16,2.21,2.26,2.31,2.36,2.41,2.46,2.51,2.56]:
         # Leave a real clearance opening around the flue exiting the front.
-        if y>.3 and 2.16<=z<=2.36:
+        if y>.3 and 2.16<=z<=2.56:
             part(o,-.008,y,z,.022,.017,.018,'cream')
             part(o,-.008,.53,z,.022,.166,.018,'cream')
         else:part(o,-.008,y,z,.022,.333,.018,'cream')
@@ -115,13 +115,24 @@ for id,x,y,w,d in [('duct-east',10.86,1.52,.22,2.42),('duct-cross',8.91,3.74,2.1
 
 
 # Owner-confirmed destination: the existing shaft behind the kitchen TV.
-o=item('boiler-flue','Труба котла к воздуховоду за телевизором','26-33','flue',8.69,.21,2.34,.54,.30,False,'По уточнению владельца трасса идёт к коробу за ТВ у окна. Назначение конкретного канала, узел подключения и ревизии предварительные; с кухонной вытяжкой не объединена.')
-o['connection']={'duct':'duct_bottom','point':[8.75,.27,2.28],'destination_confirmed_by_owner':True,'channel_verified':False}
-part(o,2.22,.42,2.16,.12,.12,.18,'metal','round')
-part(o,0,.42,2.22,2.34,.12,.12,'metal','pipeX')
-part(o,0,0,2.22,.12,.48,.12,'metal','frontRound')
-part(o,2.21,.41,2.21,.14,.14,.14,'metal','sphere')
-part(o,-.01,.41,2.21,.14,.14,.14,'metal','sphere')
+o=item('boiler-flue','Труба котла к воздуховоду за телевизором','26-33','flue',8.69,.21,2.34,.54,.40,False,'По уточнению владельца трасса идёт к коробу за ТВ у окна. Назначение конкретного канала, узел подключения и ревизии предварительные; с кухонной вытяжкой не объединена.')
+o['connection']={'duct':'duct_bottom','point':[8.75,.27,2.49],'destination_confirmed_by_owner':True,'channel_verified':False}
+part(o,2.22,.42,2.16,.12,.12,.40,'metal','round')
+part(o,0,.42,2.43,2.34,.12,.12,'metal','pipeX')
+part(o,0,0,2.43,.12,.48,.12,'metal','frontRound')
+part(o,2.21,.41,2.42,.14,.14,.14,'metal','sphere')
+part(o,-.01,.41,2.42,.14,.14,.14,'metal','sphere')
+
+# Visual enclosure only: no plastic / fire rating / engineering clearance is specified.
+o=item('boiler-flue-cover','Матовый белый короб трубы котла — съёмные секции','26-33','duct',8.63,.32,2.05,.49,.22,False,'Эскиз внешнего вида под потолком: низ 2380 мм, верх 2600 мм. Все нижние секции съёмные. Материал, зазоры, ревизии и пригодность трассы требуют проверки по модели котла; пластик не задан.')
+o['specification']={'material':'unspecified','removable_sections':True,'engineering_verified':False,'covers':'boiler-flue'}
+# Hollow L-shaped shell. The flue remains separate inside, without solid intersections.
+for i in range(4):part(o,i*.5125+.001,.25,2.38,.5105,.24,.012,'white')
+part(o,0,0,2.38,.24,.249,.012,'white')
+part(o,0,.478,2.38,2.05,.012,.22,'white')
+part(o,0,0,2.38,.012,.478,.22,'white')
+part(o,.24,.25,2.38,1.81,.012,.22,'white')
+part(o,.228,0,2.38,.012,.25,.22,'white')
 
 # TV on the duct near facade. 77-inch screen overhangs duct width, not the window.
 o=item('tv','Телевизор 77″','26-33','tv',7.4625,.35,1.705,.065,.96,False,'Условное крепление к коробу: основание и допустимую нагрузку проверить.')
@@ -409,6 +420,8 @@ def validate():
                     overlap=[min(o['x']+p['x']+p['w'],duct['x']+q['x']+q['w'])-max(o['x']+p['x'],duct['x']+q['x']),min(o['y']+p['y']+p['d'],duct['y']+q['y']+q['d'])-max(o['y']+p['y'],duct['y']+q['y']),min(p['z']+p['h'],q['z']+q['h'])-max(p['z'],q['z'])]
                     assert min(overlap)<=.0001,(id,duct_id,'cabinet intersects duct')
     assert 'boiler-flue' in by_id
+    cover=by_id['boiler-flue-cover'];assert cover['specification']['material']=='unspecified'
+    assert abs(max(p['z']+p['h'] for p in cover['parts'])-2.6)<1e-6
     connection=by_id['boiler-flue']['connection'];assert connection['duct']=='duct_bottom'
     assert box(*(v/1000 for v in g.DUCTS['duct_bottom'][1])).contains(Polygon([(connection['point'][0]-.005,connection['point'][1]-.005),(connection['point'][0]+.005,connection['point'][1]-.005),(connection['point'][0],connection['point'][1]+.005)]))
     shoes=by_id['hall-shoes'];assert shoes['x']-wardrobe['x']-wardrobe['w']>=1.0
