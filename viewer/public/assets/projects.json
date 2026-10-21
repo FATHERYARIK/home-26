@@ -1,0 +1,18 @@
+[
+  {
+    "id": "existing",
+    "title": "Исходное состояние",
+    "subtitle": "Принятая базовая версия",
+    "flatArea": 67.9,
+    "model": "/assets/existing.glb",
+    "meshCount": 36
+  },
+  {
+    "id": "replanning",
+    "title": "Перепланировка 01",
+    "subtitle": "Кабинет и расширенная кухня",
+    "flatArea": 67.9,
+    "model": "/assets/replanning.glb",
+    "meshCount": 37
+  }
+]
