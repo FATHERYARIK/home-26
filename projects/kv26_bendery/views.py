@@ -16,8 +16,7 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parents[1] / "tools"))
 
 from ac import AC
-from build import LAYER
-from snap import snap
+from build import LAYER, plan_view
 
 TARGET = (5.6, 3.6, 0.3)  # центр квартиры, м
 CAMERAS = {
@@ -55,7 +54,11 @@ def main() -> None:
             "overwriteExisting": True,
         },
     )
-    print(snap(ac, "plan", HERE / "preview_plan.png"))
+    ac.tapir("ChangeWindow", {"navigatorItemId": plan_view(ac)})  # 1:50, размеры в мм
+    zones = ac.tapir("GetElementsByType", {"elementType": "Zone"})["elements"]
+    ac.tapir("FitInWindow", {"elements": zones})
+    time.sleep(1)
+    ac.tapir("SaveCurrentWindowAsImage", {"imageFilePath": str(HERE / "preview_plan.png")})
     for name, pos in CAMERAS.items():
         ac.tapir("ChangeWindow", {"windowType": "3DModel"})
         camera(ac, pos)

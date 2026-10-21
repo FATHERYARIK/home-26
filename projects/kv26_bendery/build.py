@@ -43,7 +43,27 @@ LAYER = {
     "annotation": "Аннотации - Общий",
     "dimension": "Размеры - Общий",
     "hotspot": "2D Черчение - Узловые Точки",
+    "tag": "Аннотации - Тексты",
 }
+PLAN_VIEW = {"dimensionStyle": "Миллиметры", "drawingScale": g.SCALE}
+
+
+def plan_view(ac: AC) -> dict:
+    """Вид «Планы Этажей → 0 Этаж кв. 26» в карте видов."""
+
+    def walk(item, inside=False):
+        if inside and item.get("type") == "StoryItem":
+            return item["navigatorItemId"]
+        for c in item.get("children", []):
+            found = walk(c["navigatorItem"], inside or item.get("name") == "Планы Этажей")
+            if found:
+                return found
+        return None
+
+    tree = ac.tapir("GetNavigatorItemTree", {"navigatorMapId": "PublicViewMap"})
+    return walk(tree["navigatorItemTree"])
+
+
 ZONE_CATEGORY = "Жилье и Отдых"
 GENERAL_HEIGHT = "General_Height"  # встроенное свойство: у зоны — её высота
 FRAME_FROM_OUTSIDE = 170  # рама окна/балконной двери — в наружной четверти (допущение)
@@ -185,6 +205,19 @@ class Builder:
             {"layerDataArray": [{"name": LAYER["ceiling"]}], "overwriteExisting": True},
         )
         self.attr.pop("Layer", None)
+
+    def view(self) -> None:
+        """План: размеры в мм, масштаб 1:50 (мельче шрифт размеров и подписей)."""
+        view = plan_view(self.ac)
+        self.ac.tapir(
+            "SetViewSettings",
+            {
+                "navigatorItemIdsWithViewSettings": [
+                    {"navigatorItemId": view, "viewSettings": PLAN_VIEW}
+                ]
+            },
+        )
+        self.ac.tapir("ChangeWindow", {"navigatorItemId": view})
 
     def set_layer(self, elements: list[dict], key: str) -> None:
         idx = self.layer_index(key)
@@ -369,6 +402,43 @@ class Builder:
         self.ac.tapir("UpdateZones", {})
         print(f"зон: {len(res)}")
 
+    def tags(self) -> None:
+        """Подписи помещений в стиле подачи: номер в рамке, название, площадь по БТИ.
+
+        Штампы зон Archicad на плане не отображаются (проверено вживую, причина не найдена),
+        а метка зоны выводит площадь в единицах стиля размеров (мм²) — поэтому тексты."""
+        layer = self.layer_index("tag")
+        data = []
+        for num, (x, y) in g.TAGS.items():
+            room = g.ROOMS.get(num, {"name": "Балкон", "area": g.BALCONY_AREA})
+            h, ha = g.TAG_TEXT["big" if num.startswith("26") else "small"]
+            step = h * g.SCALE * 1.7  # мм модели между строками
+            area = f"{room['area']:.1f}".replace(".", ",") + " м²"
+            lines = [(num, h, True), (room["name"], h, False), (area, ha, False)]
+            if not num:
+                lines = lines[1:]
+            for i, (text, height, framed) in enumerate(lines):
+                style = {
+                    "height": height,
+                    "anchor": "MiddleMiddle",
+                    "justification": "Center",
+                    "fontName": "Arial",
+                    "penIndex": 1,
+                }
+                if framed:
+                    style |= {"usedContour": True, "contourOffset": 0.8, "contourPenIndex": 1}
+                data.append(
+                    {
+                        "coordinate": {"x": x * M, "y": (y + step * (1 - i)) * M, "z": 0},
+                        "text": text,
+                        "style": style,
+                        "floorIndex": 0,
+                        "layerIndex": layer,
+                    }
+                )
+        res = self.ac.tapir("CreateTexts", {"textsData": data})["elements"]
+        print(f"подписей помещений: {len(g.TAGS)} ({len(res)} строк)")
+
     # -- проёмы
 
     def doors(self) -> None:
@@ -489,6 +559,8 @@ def main() -> None:
     b.doors()
     b.windows()
     b.dimensions()
+    b.tags()
+    b.view()
     ac.tapir("SaveProject")
     print("проект сохранён")
 
