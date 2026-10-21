@@ -1,0 +1,128 @@
+"""Read-only comparison of the open Archicad model with geometry.py.
+
+Checks model parameters; library drawing geometry needs a separate visual check.
+Run with the project open: .venv/bin/python projects/kv26_bendery/audit_live.py
+"""
+
+import json
+import sys
+from pathlib import Path
+
+from shapely.geometry import Polygon
+
+HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parents[1] / "tools"))
+
+import geometry as g
+from ac import AC
+from build import door_flags, offset_along, thickness
+
+
+def main():
+    ac = AC()
+    info = ac.tapir("GetProjectInfo")
+    if Path(info["projectPath"]).resolve() != (HERE / "kv26.pln").resolve():
+        raise RuntimeError("Open kv26.pln before auditing")
+    data = {}
+    for kind in ("Wall", "Door", "Window", "Zone", "Slab"):
+        elements = ac.tapir("GetElementsByType", {"elementType": kind})["elements"]
+        rows = ac.tapir("GetDetailsOfElements", {"elements": elements})["detailsOfElements"]
+        data[kind] = list(zip(elements, rows, strict=True))
+    failures = []
+    checks = []
+
+    def check(label, condition):
+        checks.append({"check": label, "ok": bool(condition)})
+        if not condition:
+            failures.append(label)
+
+    def close(a, b):
+        return abs(a - b) < 0.000002  # 0.002 mm
+
+    def point(actual, expected):
+        return all(close(actual[k], v * 0.001) for k, v in zip("xy", expected))
+
+    owners = {}
+    for wall in g.WALLS:
+        found = [
+            (e, r["details"])
+            for e, r in data["Wall"]
+            if point(r["details"]["begCoordinate"], wall.p1)
+            and point(r["details"]["endCoordinate"], wall.p2)
+        ]
+        check(f"wall {wall.key}: unique position", len(found) == 1)
+        if len(found) != 1:
+            continue
+        element, details = found[0]
+        owners[wall.key] = element["elementId"]
+        t1, t2 = thickness(wall)
+        check(
+            f"wall {wall.key}: thickness and height",
+            close(details["begThickness"], t1 * 0.001)
+            and close(details["endThickness"], t2 * 0.001)
+            and close(details["height"], g.CEILING * 0.001),
+        )
+    walls = {w.key: w for w in g.WALLS}
+    for kind, expected in (("Door", g.DOORS), ("Window", g.WINDOWS)):
+        check(f"{kind}: count", len(data[kind]) == len(expected))
+        for opening in expected:
+            wall = walls[opening.wall]
+            center, width = offset_along(wall, opening.a, opening.b)
+            matches = [
+                r["details"]
+                for _, r in data[kind]
+                if r["details"]["ownerElementId"] == owners.get(opening.wall)
+                and close(r["details"]["centerOffset"], center * 0.001)
+            ]
+            check(f"{opening.mark}: unique position", len(matches) == 1)
+            if len(matches) != 1:
+                continue
+            details = matches[0]
+            check(
+                f"{opening.mark}: size and library part",
+                close(details["width"], width * 0.001)
+                and close(details["height"], opening.height * 0.001)
+                and details["libPart"]["name"] == opening.part,
+            )
+            if kind == "Door" and opening.leaf:
+                check(
+                    f"{opening.mark}: swing",
+                    all(
+                        details[k] == v
+                        for k, v in door_flags(wall, opening.hinge, opening.swing).items()
+                    ),
+                )
+            if kind == "Window":
+                check(f"{opening.mark}: sill", close(details["sillHeight"], opening.sill * 0.001))
+    areas = {}
+    for num, room in g.ROOMS.items():
+        matches = [r["details"] for _, r in data["Zone"] if r["details"]["numberStr"] == num]
+        check(f"zone {num}: unique", len(matches) == 1)
+        if len(matches) != 1:
+            continue
+        outline = [(p["x"], p["y"]) for p in matches[0]["polygonOutline"]]
+        actual = Polygon(outline)
+        target = Polygon([(x * 0.001, y * 0.001) for x, y in room["poly"]])
+        areas[num] = {"model_m2": actual.area, "bti_m2": room["area"]}
+        check(
+            f"zone {num}: outline and BTI area",
+            actual.symmetric_difference(target).area < 0.00001
+            and round(actual.area, 1) == room["area"],
+        )
+    check("slabs: floor, ceiling, balcony", len(data["Slab"]) == 3)
+    report = {
+        "project": info,
+        "checks": checks,
+        "areas": areas,
+        "failures": failures,
+        "scope": "Element parameters, not GDL symbol or wall-hole dimensions",
+    }
+    (HERE / "audit_result.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    print(f"{len(checks) - len(failures)}/{len(checks)} checks passed")
+    for failure in failures:
+        print("FAIL", failure)
+    return bool(failures)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

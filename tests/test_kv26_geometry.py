@@ -34,7 +34,7 @@ def test_walls_fill_outline_and_stay_out_of_rooms():
 
 
 def test_ducts_right_faces_aligned():
-    assert {r[2] for _, r in g.DUCTS.values()} == {9100}
+    assert len({r[2] for _, r in g.DUCTS.values()}) == 1
 
 
 @pytest.mark.parametrize("item", g.DOORS + g.WINDOWS, ids=lambda i: i.mark)

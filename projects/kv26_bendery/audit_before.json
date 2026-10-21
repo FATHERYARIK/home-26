@@ -1,0 +1,3991 @@
+{
+  "Wall": {
+    "detailsOfElements": [
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ПЕР - 334",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 12.65,
+            "y": 0
+          },
+          "endCoordinate": {
+            "x": -0.505,
+            "y": 0
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.545,
+          "endThickness": 0.545,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": true,
+          "hasDoor": true
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 1.039999949,
+                "y": -3e-08
+              },
+              {
+                "x": -0.505,
+                "y": -3e-08
+              },
+              {
+                "x": -0.505,
+                "y": -0.545
+              },
+              {
+                "x": 1.039999949,
+                "y": -0.545
+              },
+              {
+                "x": 1.039999949,
+                "y": -3e-08
+              }
+            ]
+          },
+          {
+            "coordinates": [
+              {
+                "x": 1.93999995,
+                "y": -0.545
+              },
+              {
+                "x": 2.995000015,
+                "y": -0.545
+              },
+              {
+                "x": 2.995000015,
+                "y": -2.2e-08
+              },
+              {
+                "x": 1.93999995,
+                "y": 3.8e-08
+              },
+              {
+                "x": 1.93999995,
+                "y": -0.545
+              }
+            ]
+          },
+          {
+            "coordinates": [
+              {
+                "x": 5.992499922,
+                "y": 3.8e-08
+              },
+              {
+                "x": 4.49500001,
+                "y": -2.2e-08
+              },
+              {
+                "x": 4.49500001,
+                "y": -0.545
+              },
+              {
+                "x": 5.992499922,
+                "y": -0.545
+              },
+              {
+                "x": 5.992499922,
+                "y": 3.8e-08
+              }
+            ]
+          },
+          {
+            "coordinates": [
+              {
+                "x": 9.575000038,
+                "y": -2e-08
+              },
+              {
+                "x": 6.892499933,
+                "y": -2e-08
+              },
+              {
+                "x": 6.892499933,
+                "y": -0.545
+              },
+              {
+                "x": 9.575000038,
+                "y": -0.545
+              },
+              {
+                "x": 9.575000038,
+                "y": -2e-08
+              }
+            ]
+          },
+          {
+            "coordinates": [
+              {
+                "x": 10.475000042,
+                "y": -0.545
+              },
+              {
+                "x": 12.65,
+                "y": -0.545
+              },
+              {
+                "x": 12.65,
+                "y": -2e-08
+              },
+              {
+                "x": 10.475000042,
+                "y": -2e-08
+              },
+              {
+                "x": 10.475000042,
+                "y": -0.545
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ПЕР - 335",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 0,
+            "y": 0
+          },
+          "endCoordinate": {
+            "x": 0,
+            "y": 5.55
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.505,
+          "endThickness": 0.505,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": true,
+          "hasDoor": false
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": -0.505,
+                "y": 0.710000022
+              },
+              {
+                "x": -0.505,
+                "y": 0
+              },
+              {
+                "x": -1.8e-08,
+                "y": 0
+              },
+              {
+                "x": -1.8e-08,
+                "y": 0.710000022
+              },
+              {
+                "x": -0.505,
+                "y": 0.710000022
+              }
+            ]
+          },
+          {
+            "coordinates": [
+              {
+                "x": -1.8e-08,
+                "y": 5.55
+              },
+              {
+                "x": -0.505,
+                "y": 5.55
+              },
+              {
+                "x": -0.505,
+                "y": 1.610000013
+              },
+              {
+                "x": -1.8e-08,
+                "y": 1.610000013
+              },
+              {
+                "x": -1.8e-08,
+                "y": 5.55
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ПЕР - 336",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 0,
+            "y": 4.5
+          },
+          "endCoordinate": {
+            "x": 4.63,
+            "y": 4.48
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.2,
+          "endThickness": 0.2,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": true
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 0,
+                "y": 4.500000012
+              },
+              {
+                "x": 3.442504225,
+                "y": 4.485129588
+              },
+              {
+                "x": 3.443368148,
+                "y": 4.685127708
+              },
+              {
+                "x": 0,
+                "y": 4.700001858
+              },
+              {
+                "x": 0,
+                "y": 4.500000012
+              }
+            ]
+          },
+          {
+            "coordinates": [
+              {
+                "x": 4.343359722,
+                "y": 4.681240053
+              },
+              {
+                "x": 4.342495799,
+                "y": 4.481241933
+              },
+              {
+                "x": 4.63,
+                "y": 4.48
+              },
+              {
+                "x": 4.63,
+                "y": 4.680001846
+              },
+              {
+                "x": 4.343359722,
+                "y": 4.681240053
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 2,
+        "drawIndex": 7,
+        "id": "ПЕР - 337",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 3.23,
+            "y": 4.686048
+          },
+          "endCoordinate": {
+            "x": 3.240769,
+            "y": 6.786004
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.15,
+          "endThickness": 0.15,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": false
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 3.080001972,
+                "y": 4.68681722
+              },
+              {
+                "x": 3.23,
+                "y": 4.686048
+              },
+              {
+                "x": 3.23999977,
+                "y": 6.636004079
+              },
+              {
+                "x": 3.09000112,
+                "y": 6.636651995
+              },
+              {
+                "x": 3.080001972,
+                "y": 4.68681722
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 2,
+        "drawIndex": 7,
+        "id": "ПЕР - 338",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 3.09,
+            "y": 6.636652
+          },
+          "endCoordinate": {
+            "x": 4.63,
+            "y": 6.63
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.15,
+          "endThickness": 0.15,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": false
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 3.09,
+                "y": 6.636652
+              },
+              {
+                "x": 4.63,
+                "y": 6.63
+              },
+              {
+                "x": 4.63,
+                "y": 6.780001399
+              },
+              {
+                "x": 3.090647916,
+                "y": 6.786650601
+              },
+              {
+                "x": 3.09,
+                "y": 6.636652
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ПЕР - 339",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 4.63,
+            "y": 8.5
+          },
+          "endCoordinate": {
+            "x": 4.63,
+            "y": 0
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.49,
+          "endThickness": 0.49,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": true
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 4.63,
+                "y": 5.810000052
+              },
+              {
+                "x": 5.120000007,
+                "y": 5.810000052
+              },
+              {
+                "x": 5.120000007,
+                "y": 8.5
+              },
+              {
+                "x": 4.63,
+                "y": 8.5
+              },
+              {
+                "x": 4.63,
+                "y": 5.810000052
+              }
+            ]
+          },
+          {
+            "coordinates": [
+              {
+                "x": 4.63,
+                "y": 4.68000003
+              },
+              {
+                "x": 4.63,
+                "y": 0
+              },
+              {
+                "x": 5.120000007,
+                "y": 0
+              },
+              {
+                "x": 5.120000007,
+                "y": 4.68000003
+              },
+              {
+                "x": 4.63,
+                "y": 4.68000003
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 2,
+        "drawIndex": 7,
+        "id": "ПЕР - 340",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 5.12,
+            "y": 4.28
+          },
+          "endCoordinate": {
+            "x": 7.53,
+            "y": 4.28
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.15,
+          "endThickness": 0.15,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": false
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 5.12,
+                "y": 4.28
+              },
+              {
+                "x": 7.53,
+                "y": 4.28
+              },
+              {
+                "x": 7.53,
+                "y": 4.43
+              },
+              {
+                "x": 5.12,
+                "y": 4.43
+              },
+              {
+                "x": 5.12,
+                "y": 4.28
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 2,
+        "drawIndex": 7,
+        "id": "ПЕР - 341",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 7.53,
+            "y": 4.26
+          },
+          "endCoordinate": {
+            "x": 11.15,
+            "y": 4.26
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.17,
+          "endThickness": 0.17,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": true
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 7.53,
+                "y": 4.26
+              },
+              {
+                "x": 9.462500002,
+                "y": 4.26
+              },
+              {
+                "x": 9.462500002,
+                "y": 4.429999987
+              },
+              {
+                "x": 7.53,
+                "y": 4.429999987
+              },
+              {
+                "x": 7.53,
+                "y": 4.26
+              }
+            ]
+          },
+          {
+            "coordinates": [
+              {
+                "x": 10.362499987,
+                "y": 4.429999987
+              },
+              {
+                "x": 10.362499987,
+                "y": 4.26
+              },
+              {
+                "x": 11.15,
+                "y": 4.26
+              },
+              {
+                "x": 11.15,
+                "y": 4.429999987
+              },
+              {
+                "x": 10.362499987,
+                "y": 4.429999987
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 2,
+        "drawIndex": 7,
+        "id": "ПЕР - 342",
+        "details": {
+          "geometryType": "Trapezoid",
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 7.46,
+            "y": 4.28
+          },
+          "endCoordinate": {
+            "x": 7.44,
+            "y": 0
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.070093124,
+          "endThickness": 0.069999229,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": true
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 7.44605142,
+                "y": 1.295000007
+              },
+              {
+                "x": 7.44,
+                "y": 0
+              },
+              {
+                "x": 7.510000011,
+                "y": 0
+              },
+              {
+                "x": 7.516078281,
+                "y": 1.294672767
+              },
+              {
+                "x": 7.44605142,
+                "y": 1.295000007
+              }
+            ]
+          },
+          {
+            "coordinates": [
+              {
+                "x": 7.46000003,
+                "y": 4.28
+              },
+              {
+                "x": 7.455350494,
+                "y": 3.285000002
+              },
+              {
+                "x": 7.525420978,
+                "y": 3.284672571
+              },
+              {
+                "x": 7.530093921,
+                "y": 4.28
+              },
+              {
+                "x": 7.46000003,
+                "y": 4.28
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ПЕР - 343",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 11.15,
+            "y": 9.15
+          },
+          "endCoordinate": {
+            "x": 11.15,
+            "y": 0
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.5,
+          "endThickness": 0.5,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": false
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 11.15,
+                "y": 9.15
+              },
+              {
+                "x": 11.15,
+                "y": 0
+              },
+              {
+                "x": 11.65,
+                "y": 0
+              },
+              {
+                "x": 11.65,
+                "y": 9.15
+              },
+              {
+                "x": 11.15,
+                "y": 9.15
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 2,
+        "drawIndex": 7,
+        "id": "ПЕР - 344",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 5.12,
+            "y": 5.85
+          },
+          "endCoordinate": {
+            "x": 9.07,
+            "y": 5.85
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.15,
+          "endThickness": 0.15,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": true
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 5.12,
+                "y": 5.85
+              },
+              {
+                "x": 5.122500004,
+                "y": 5.85
+              },
+              {
+                "x": 5.122500004,
+                "y": 5.999999974
+              },
+              {
+                "x": 5.12,
+                "y": 5.999999974
+              },
+              {
+                "x": 5.12,
+                "y": 5.85
+              }
+            ]
+          },
+          {
+            "coordinates": [
+              {
+                "x": 6.022500025,
+                "y": 5.85
+              },
+              {
+                "x": 6.729999989,
+                "y": 5.85
+              },
+              {
+                "x": 6.729999989,
+                "y": 5.999999986
+              },
+              {
+                "x": 6.022500025,
+                "y": 5.999999986
+              },
+              {
+                "x": 6.022500025,
+                "y": 5.85
+              }
+            ]
+          },
+          {
+            "coordinates": [
+              {
+                "x": 7.629999997,
+                "y": 5.85
+              },
+              {
+                "x": 9.07,
+                "y": 5.85
+              },
+              {
+                "x": 9.07,
+                "y": 5.999999986
+              },
+              {
+                "x": 7.629999997,
+                "y": 5.999999986
+              },
+              {
+                "x": 7.629999997,
+                "y": 5.85
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 2,
+        "drawIndex": 7,
+        "id": "ПЕР - 345",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 6.24,
+            "y": 7.47
+          },
+          "endCoordinate": {
+            "x": 6.23,
+            "y": 6
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.104997571,
+          "endThickness": 0.104997571,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": false
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 6.24,
+                "y": 7.47
+              },
+              {
+                "x": 6.23,
+                "y": 6
+              },
+              {
+                "x": 6.334995141,
+                "y": 5.999285747
+              },
+              {
+                "x": 6.345,
+                "y": 7.47
+              },
+              {
+                "x": 6.24,
+                "y": 7.47
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 2,
+        "drawIndex": 7,
+        "id": "ПЕР - 346",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 9.07,
+            "y": 6
+          },
+          "endCoordinate": {
+            "x": 9.07,
+            "y": 8.165
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.105,
+          "endThickness": 0.105,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": false
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 9.07,
+                "y": 6
+              },
+              {
+                "x": 9.07,
+                "y": 8.165
+              },
+              {
+                "x": 8.965,
+                "y": 8.165
+              },
+              {
+                "x": 8.965,
+                "y": 6
+              },
+              {
+                "x": 9.07,
+                "y": 6
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ПЕР - 347",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 7.745,
+            "y": 7.87
+          },
+          "endCoordinate": {
+            "x": 8.965,
+            "y": 7.87
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.295,
+          "endThickness": 0.295,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": false
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 7.745,
+                "y": 7.87
+              },
+              {
+                "x": 8.965,
+                "y": 7.87
+              },
+              {
+                "x": 8.965,
+                "y": 8.165
+              },
+              {
+                "x": 7.745,
+                "y": 8.165
+              },
+              {
+                "x": 7.745,
+                "y": 7.87
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ПЕР - 348",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 9.07,
+            "y": 7.89
+          },
+          "endCoordinate": {
+            "x": 9.52,
+            "y": 7.89
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.275,
+          "endThickness": 0.275,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": false
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 9.07,
+                "y": 7.89
+              },
+              {
+                "x": 9.52,
+                "y": 7.89
+              },
+              {
+                "x": 9.52,
+                "y": 8.165
+              },
+              {
+                "x": 9.07,
+                "y": 8.165
+              },
+              {
+                "x": 9.07,
+                "y": 7.89
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ПЕР - 349",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 9.82,
+            "y": 7.89
+          },
+          "endCoordinate": {
+            "x": 9.82,
+            "y": 9.15
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.3,
+          "endThickness": 0.3,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": false
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 9.82,
+                "y": 7.89
+              },
+              {
+                "x": 9.82,
+                "y": 9.15
+              },
+              {
+                "x": 9.52,
+                "y": 9.15
+              },
+              {
+                "x": 9.52,
+                "y": 7.89
+              },
+              {
+                "x": 9.82,
+                "y": 7.89
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ПЕР - 350",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 9.82,
+            "y": 8.64
+          },
+          "endCoordinate": {
+            "x": 11.15,
+            "y": 8.64
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.15,
+          "endThickness": 0.15,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": true
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 9.82,
+                "y": 8.64
+              },
+              {
+                "x": 10.092499993,
+                "y": 8.64
+              },
+              {
+                "x": 10.092499993,
+                "y": 8.790000007
+              },
+              {
+                "x": 9.82,
+                "y": 8.790000007
+              },
+              {
+                "x": 9.82,
+                "y": 8.64
+              }
+            ]
+          },
+          {
+            "coordinates": [
+              {
+                "x": 10.992499995,
+                "y": 8.790000007
+              },
+              {
+                "x": 10.992499995,
+                "y": 8.64
+              },
+              {
+                "x": 11.15,
+                "y": 8.64
+              },
+              {
+                "x": 11.15,
+                "y": 8.790000007
+              },
+              {
+                "x": 10.992499995,
+                "y": 8.790000007
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 2,
+        "drawIndex": 7,
+        "id": "ПЕР - 351",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 8.04,
+            "y": 3.97
+          },
+          "endCoordinate": {
+            "x": 9.05,
+            "y": 3.97
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.29,
+          "endThickness": 0.29,
+          "buildingMaterialId": {
+            "guid": "D5FC2F8E-AC4B-4BAB-9278-E3259399CBED"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": false
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 8.04,
+                "y": 3.97
+              },
+              {
+                "x": 9.05,
+                "y": 3.97
+              },
+              {
+                "x": 9.05,
+                "y": 4.26
+              },
+              {
+                "x": 8.04,
+                "y": 4.26
+              },
+              {
+                "x": 8.04,
+                "y": 3.97
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 2,
+        "drawIndex": 7,
+        "id": "ПЕР - 352",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 7.51,
+            "y": 0
+          },
+          "endCoordinate": {
+            "x": 9.05,
+            "y": 0
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.33,
+          "endThickness": 0.33,
+          "buildingMaterialId": {
+            "guid": "D5FC2F8E-AC4B-4BAB-9278-E3259399CBED"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": false
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 7.51,
+                "y": 0
+              },
+              {
+                "x": 9.05,
+                "y": 0
+              },
+              {
+                "x": 9.05,
+                "y": 0.33
+              },
+              {
+                "x": 7.51,
+                "y": 0.33
+              },
+              {
+                "x": 7.51,
+                "y": 0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ПЕР - 353",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 5.12,
+            "y": 7.47
+          },
+          "endCoordinate": {
+            "x": 7.745,
+            "y": 7.47
+          },
+          "height": 2.6,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.695,
+          "endThickness": 0.695,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": false
+        },
+        "floorPlanPolygons": [
+          {
+            "coordinates": [
+              {
+                "x": 5.12,
+                "y": 7.47
+              },
+              {
+                "x": 7.745,
+                "y": 7.47
+              },
+              {
+                "x": 7.745,
+                "y": 8.165
+              },
+              {
+                "x": 5.12,
+                "y": 8.165
+              },
+              {
+                "x": 5.12,
+                "y": 7.47
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ПЕР - 354",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 2.28,
+            "y": -0.545
+          },
+          "endCoordinate": {
+            "x": 2.28,
+            "y": -1.845
+          },
+          "height": 1,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.1,
+          "endThickness": 0.1,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": false
+        }
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ПЕР - 355",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 2.28,
+            "y": -1.845
+          },
+          "endCoordinate": {
+            "x": 4.63,
+            "y": -1.845
+          },
+          "height": 1,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.1,
+          "endThickness": 0.1,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": false
+        }
+      },
+      {
+        "type": "Wall",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ПЕР - 356",
+        "details": {
+          "geometryType": "Straight",
+          "arcAngle": 0,
+          "structureType": "Basic",
+          "zCoordinate": 0,
+          "begCoordinate": {
+            "x": 4.63,
+            "y": -1.845
+          },
+          "endCoordinate": {
+            "x": 4.63,
+            "y": -0.545
+          },
+          "height": 1,
+          "bottomOffset": 0,
+          "offset": 0,
+          "flipped": true,
+          "begThickness": 0.1,
+          "endThickness": 0.1,
+          "buildingMaterialId": {
+            "guid": "6B742F52-83C7-40B8-A7BE-B4310857DEFC"
+          },
+          "referenceLineLocation": "Outside",
+          "profileType": "Normal",
+          "slantAlpha": 1.570796327,
+          "slantBeta": 1.570796327,
+          "topOffset": 0,
+          "relativeTopStory": 0,
+          "zoneRel": "Boundary",
+          "visibility": {
+            "showOnHome": true,
+            "showAllAbove": false,
+            "showAllBelow": false,
+            "showRelAbove": 0,
+            "showRelBelow": 0
+          },
+          "isAutoOnStoryVisibility": false,
+          "referenceMaterial": {
+            "overridden": false
+          },
+          "oppositeMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "contourPen": 27,
+          "contourPen3D": 87,
+          "contourLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "belowViewLineTypeId": {
+            "guid": "28A7C677-9234-418F-9E4D-D10C22581DF6"
+          },
+          "aboveViewLinePen": 87,
+          "aboveViewLineTypeId": {
+            "guid": "21F1AC0F-A2B5-4D43-863E-7EECE3A2A119"
+          },
+          "displayOption": "Standard",
+          "viewDepthLimitation": "ToFloorPlanRange",
+          "connectionPriority": 0,
+          "useCompositePriority": false,
+          "junctionSequence": 5000,
+          "linkToSettings": {
+            "homeStoryDifference": 0,
+            "newCreationMode": false
+          },
+          "inheritEndSurface": false,
+          "alignTexture": false,
+          "offsetFromOutside": 0,
+          "polyCanChange": false,
+          "materialsChained": false,
+          "logHeight": 0,
+          "hasWindow": false,
+          "hasDoor": false
+        }
+      }
+    ]
+  },
+  "Door": {
+    "detailsOfElements": [
+      {
+        "type": "Door",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ДВ - 002",
+        "details": {
+          "libPart": {
+            "name": "Металлическая Дверь",
+            "parentUnID": {
+              "guid": "25D9B554-399C-4C3C-82EF-11B96A6BC4EA"
+            },
+            "ownUnID": {
+              "guid": "764D1438-20A8-4288-B144-B2A60A1B76BA"
+            }
+          },
+          "ownerElementId": {
+            "guid": "75935491-2855-F84E-BAA6-DE91CAEC6FDC"
+          },
+          "ownerElementType": "Wall",
+          "width": 0.885,
+          "height": 2.1,
+          "sillHeight": 0,
+          "centerOffset": 0.7225,
+          "reflected": false,
+          "refSide": false,
+          "oSide": true
+        }
+      },
+      {
+        "type": "Door",
+        "floorIndex": 0,
+        "layerIndex": 2,
+        "drawIndex": 7,
+        "id": "ДВ - 002",
+        "details": {
+          "libPart": {
+            "name": "Однопольная Дверь",
+            "parentUnID": {
+              "guid": "25D9B554-399C-4C3C-82EF-11B96A6BC4EA"
+            },
+            "ownUnID": {
+              "guid": "13D8EFA7-3FEE-4993-B7A5-D826A6830657"
+            }
+          },
+          "ownerElementId": {
+            "guid": "5E5CE48A-AED8-734F-B506-E3E7E53F0455"
+          },
+          "ownerElementType": "Wall",
+          "width": 0.685,
+          "height": 2.1,
+          "sillHeight": 0,
+          "centerOffset": 0.4525,
+          "reflected": false,
+          "refSide": false,
+          "oSide": false
+        }
+      },
+      {
+        "type": "Door",
+        "floorIndex": 0,
+        "layerIndex": 2,
+        "drawIndex": 7,
+        "id": "ДВ - 002",
+        "details": {
+          "libPart": {
+            "name": "Однопольная Дверь",
+            "parentUnID": {
+              "guid": "25D9B554-399C-4C3C-82EF-11B96A6BC4EA"
+            },
+            "ownUnID": {
+              "guid": "13D8EFA7-3FEE-4993-B7A5-D826A6830657"
+            }
+          },
+          "ownerElementId": {
+            "guid": "5E5CE48A-AED8-734F-B506-E3E7E53F0455"
+          },
+          "ownerElementType": "Wall",
+          "width": 0.69,
+          "height": 2.1,
+          "sillHeight": 0,
+          "centerOffset": 2.06,
+          "reflected": true,
+          "refSide": false,
+          "oSide": false
+        }
+      },
+      {
+        "type": "Door",
+        "floorIndex": 0,
+        "layerIndex": 2,
+        "drawIndex": 7,
+        "id": "ДВ - 002",
+        "details": {
+          "libPart": {
+            "name": "Однопольная Дверь",
+            "parentUnID": {
+              "guid": "25D9B554-399C-4C3C-82EF-11B96A6BC4EA"
+            },
+            "ownUnID": {
+              "guid": "13D8EFA7-3FEE-4993-B7A5-D826A6830657"
+            }
+          },
+          "ownerElementId": {
+            "guid": "A92A5C22-118C-694B-BA50-498D399EBC5E"
+          },
+          "ownerElementType": "Wall",
+          "width": 0.895,
+          "height": 2.1,
+          "sillHeight": 0,
+          "centerOffset": 2.3825,
+          "reflected": true,
+          "refSide": false,
+          "oSide": false
+        }
+      },
+      {
+        "type": "Door",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ДВ - 002",
+        "details": {
+          "libPart": {
+            "name": "Однопольная Дверь",
+            "parentUnID": {
+              "guid": "25D9B554-399C-4C3C-82EF-11B96A6BC4EA"
+            },
+            "ownUnID": {
+              "guid": "13D8EFA7-3FEE-4993-B7A5-D826A6830657"
+            }
+          },
+          "ownerElementId": {
+            "guid": "97E4D504-73BE-A742-BAD5-1DF0BFA972CF"
+          },
+          "ownerElementType": "Wall",
+          "width": 0.795007417,
+          "height": 2.1,
+          "sillHeight": 0,
+          "centerOffset": 3.892536316,
+          "reflected": true,
+          "refSide": false,
+          "oSide": false
+        }
+      },
+      {
+        "type": "Door",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ДВ - 002",
+        "details": {
+          "libPart": {
+            "name": "Стеклянная Двупольная Дверь",
+            "parentUnID": {
+              "guid": "25D9B554-399C-4C3C-82EF-11B96A6BC4EA"
+            },
+            "ownUnID": {
+              "guid": "DF0450FB-FA7B-450B-9149-178C644EDFF6"
+            }
+          },
+          "ownerElementId": {
+            "guid": "AFD1606E-55C1-DA4D-A19D-8A1DCB8FE020"
+          },
+          "ownerElementType": "Wall",
+          "width": 1.09,
+          "height": 2.3,
+          "sillHeight": 0,
+          "centerOffset": 8.905,
+          "reflected": false,
+          "refSide": false,
+          "oSide": false
+        }
+      },
+      {
+        "type": "Door",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ДВ - 002",
+        "details": {
+          "libPart": {
+            "name": "Простой Проем Двери",
+            "parentUnID": {
+              "guid": "2EC5287F-2262-4CAB-BE0A-0C3307066128"
+            },
+            "ownUnID": {
+              "guid": "F6FAB810-3A56-4C74-8EB8-B58738A9EE9B"
+            }
+          },
+          "ownerElementId": {
+            "guid": "EB69BF79-16C4-1B42-8359-E4F60245B963"
+          },
+          "ownerElementType": "Wall",
+          "width": 1.13,
+          "height": 2.1,
+          "sillHeight": 0,
+          "centerOffset": 3.255,
+          "reflected": false,
+          "refSide": false,
+          "oSide": false
+        }
+      },
+      {
+        "type": "Door",
+        "floorIndex": 0,
+        "layerIndex": 2,
+        "drawIndex": 7,
+        "id": "ДВ - 002",
+        "details": {
+          "libPart": {
+            "name": "Простой Проем Двери",
+            "parentUnID": {
+              "guid": "2EC5287F-2262-4CAB-BE0A-0C3307066128"
+            },
+            "ownUnID": {
+              "guid": "F6FAB810-3A56-4C74-8EB8-B58738A9EE9B"
+            }
+          },
+          "ownerElementId": {
+            "guid": "99F3BB5D-9919-A54F-96F2-E74ADB387C27"
+          },
+          "ownerElementType": "Wall",
+          "width": 1.990021727,
+          "height": 2.1,
+          "sillHeight": 0,
+          "centerOffset": 1.990021727,
+          "reflected": false,
+          "refSide": false,
+          "oSide": false
+        }
+      }
+    ]
+  },
+  "Window": {
+    "detailsOfElements": [
+      {
+        "type": "Window",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ОК - 001",
+        "details": {
+          "libPart": {
+            "name": "Окно",
+            "parentUnID": {
+              "guid": "A7D46BBD-204E-428A-8BAB-EB16FF75D711"
+            },
+            "ownUnID": {
+              "guid": "865AFCE6-2F67-432C-A37E-BC8A27FA0DDB"
+            }
+          },
+          "ownerElementId": {
+            "guid": "5BC7E4B1-787B-9444-981D-9612FA6669DF"
+          },
+          "ownerElementType": "Wall",
+          "width": 1.12,
+          "height": 1.5,
+          "sillHeight": 0.8,
+          "centerOffset": 1.16,
+          "reflected": false,
+          "refSide": false,
+          "oSide": false
+        }
+      },
+      {
+        "type": "Window",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ОК - 001",
+        "details": {
+          "libPart": {
+            "name": "Окно",
+            "parentUnID": {
+              "guid": "A7D46BBD-204E-428A-8BAB-EB16FF75D711"
+            },
+            "ownUnID": {
+              "guid": "865AFCE6-2F67-432C-A37E-BC8A27FA0DDB"
+            }
+          },
+          "ownerElementId": {
+            "guid": "AFD1606E-55C1-DA4D-A19D-8A1DCB8FE020"
+          },
+          "ownerElementType": "Wall",
+          "width": 1.1,
+          "height": 1.5,
+          "sillHeight": 0.8,
+          "centerOffset": 11.16,
+          "reflected": false,
+          "refSide": false,
+          "oSide": false
+        }
+      },
+      {
+        "type": "Window",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ОК - 001",
+        "details": {
+          "libPart": {
+            "name": "Окно",
+            "parentUnID": {
+              "guid": "A7D46BBD-204E-428A-8BAB-EB16FF75D711"
+            },
+            "ownUnID": {
+              "guid": "865AFCE6-2F67-432C-A37E-BC8A27FA0DDB"
+            }
+          },
+          "ownerElementId": {
+            "guid": "AFD1606E-55C1-DA4D-A19D-8A1DCB8FE020"
+          },
+          "ownerElementType": "Wall",
+          "width": 1.075,
+          "height": 1.5,
+          "sillHeight": 0.8,
+          "centerOffset": 6.2075,
+          "reflected": false,
+          "refSide": false,
+          "oSide": false
+        }
+      },
+      {
+        "type": "Window",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ОК - 001",
+        "details": {
+          "libPart": {
+            "name": "Окно",
+            "parentUnID": {
+              "guid": "A7D46BBD-204E-428A-8BAB-EB16FF75D711"
+            },
+            "ownUnID": {
+              "guid": "865AFCE6-2F67-432C-A37E-BC8A27FA0DDB"
+            }
+          },
+          "ownerElementId": {
+            "guid": "AFD1606E-55C1-DA4D-A19D-8A1DCB8FE020"
+          },
+          "ownerElementType": "Wall",
+          "width": 1.1,
+          "height": 1.5,
+          "sillHeight": 0.8,
+          "centerOffset": 2.625,
+          "reflected": false,
+          "refSide": false,
+          "oSide": false
+        }
+      }
+    ]
+  },
+  "Zone": {
+    "detailsOfElements": [
+      {
+        "type": "Zone",
+        "floorIndex": 0,
+        "layerIndex": 36,
+        "drawIndex": 6,
+        "id": "ЗОНА - 001",
+        "details": {
+          "name": "Прихожая",
+          "numberStr": "26-32",
+          "categoryAttributeId": {
+            "guid": "57234D66-0EE5-4EBE-8121-8923017C6B5E"
+          },
+          "stampPosition": {
+            "x": 8.135,
+            "y": 6.535
+          },
+          "stampAngle": 0,
+          "fixedStampAngle": false,
+          "isManual": true,
+          "zCoordinate": 0,
+          "polygonOutline": [
+            {
+              "x": 5.12,
+              "y": 4.43
+            },
+            {
+              "x": 11.15,
+              "y": 4.43
+            },
+            {
+              "x": 11.15,
+              "y": 8.64
+            },
+            {
+              "x": 9.82,
+              "y": 8.64
+            },
+            {
+              "x": 9.82,
+              "y": 7.89
+            },
+            {
+              "x": 9.07,
+              "y": 7.89
+            },
+            {
+              "x": 9.07,
+              "y": 5.85
+            },
+            {
+              "x": 5.12,
+              "y": 5.85
+            },
+            {
+              "x": 5.12,
+              "y": 4.43
+            }
+          ],
+          "holes": []
+        }
+      },
+      {
+        "type": "Zone",
+        "floorIndex": 0,
+        "layerIndex": 36,
+        "drawIndex": 6,
+        "id": "ЗОНА - 001",
+        "details": {
+          "name": "Кухня",
+          "numberStr": "26-33",
+          "categoryAttributeId": {
+            "guid": "57234D66-0EE5-4EBE-8121-8923017C6B5E"
+          },
+          "stampPosition": {
+            "x": 9.330775,
+            "y": 2.13
+          },
+          "stampAngle": 0,
+          "fixedStampAngle": false,
+          "isManual": true,
+          "zCoordinate": 0,
+          "polygonOutline": [
+            {
+              "x": 7.511549,
+              "y": 0.33
+            },
+            {
+              "x": 9.05,
+              "y": 0.33
+            },
+            {
+              "x": 9.05,
+              "y": 0
+            },
+            {
+              "x": 11.15,
+              "y": 0
+            },
+            {
+              "x": 11.15,
+              "y": 4.26
+            },
+            {
+              "x": 9.05,
+              "y": 4.26
+            },
+            {
+              "x": 9.05,
+              "y": 3.97
+            },
+            {
+              "x": 8.04,
+              "y": 3.97
+            },
+            {
+              "x": 8.04,
+              "y": 4.26
+            },
+            {
+              "x": 7.53,
+              "y": 4.26
+            },
+            {
+              "x": 7.511549,
+              "y": 0.33
+            }
+          ],
+          "holes": []
+        }
+      },
+      {
+        "type": "Zone",
+        "floorIndex": 0,
+        "layerIndex": 36,
+        "drawIndex": 6,
+        "id": "ЗОНА - 001",
+        "details": {
+          "name": "Столовая",
+          "numberStr": "26-34",
+          "categoryAttributeId": {
+            "guid": "57234D66-0EE5-4EBE-8121-8923017C6B5E"
+          },
+          "stampPosition": {
+            "x": 6.29,
+            "y": 2.14
+          },
+          "stampAngle": 0,
+          "fixedStampAngle": false,
+          "isManual": true,
+          "zCoordinate": 0,
+          "polygonOutline": [
+            {
+              "x": 5.12,
+              "y": 0
+            },
+            {
+              "x": 7.44,
+              "y": 0
+            },
+            {
+              "x": 7.46,
+              "y": 4.28
+            },
+            {
+              "x": 5.12,
+              "y": 4.28
+            },
+            {
+              "x": 5.12,
+              "y": 0
+            }
+          ],
+          "holes": []
+        }
+      },
+      {
+        "type": "Zone",
+        "floorIndex": 0,
+        "layerIndex": 36,
+        "drawIndex": 6,
+        "id": "ЗОНА - 001",
+        "details": {
+          "name": "Жилая комната",
+          "numberStr": "26-35",
+          "categoryAttributeId": {
+            "guid": "57234D66-0EE5-4EBE-8121-8923017C6B5E"
+          },
+          "stampPosition": {
+            "x": 2.315,
+            "y": 2.25
+          },
+          "stampAngle": 0,
+          "fixedStampAngle": false,
+          "isManual": true,
+          "zCoordinate": 0,
+          "polygonOutline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 4.63,
+              "y": 0
+            },
+            {
+              "x": 4.63,
+              "y": 4.48
+            },
+            {
+              "x": 0,
+              "y": 4.5
+            },
+            {
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "holes": []
+        }
+      },
+      {
+        "type": "Zone",
+        "floorIndex": 0,
+        "layerIndex": 36,
+        "drawIndex": 6,
+        "id": "ЗОНА - 001",
+        "details": {
+          "name": "Коридор",
+          "numberStr": "36",
+          "categoryAttributeId": {
+            "guid": "57234D66-0EE5-4EBE-8121-8923017C6B5E"
+          },
+          "stampPosition": {
+            "x": 3.93,
+            "y": 5.658002
+          },
+          "stampAngle": 0,
+          "fixedStampAngle": false,
+          "isManual": true,
+          "zCoordinate": 0,
+          "polygonOutline": [
+            {
+              "x": 3.23,
+              "y": 4.686048
+            },
+            {
+              "x": 4.63,
+              "y": 4.68
+            },
+            {
+              "x": 4.63,
+              "y": 6.63
+            },
+            {
+              "x": 3.24,
+              "y": 6.636004
+            },
+            {
+              "x": 3.23,
+              "y": 4.686048
+            }
+          ],
+          "holes": []
+        }
+      },
+      {
+        "type": "Zone",
+        "floorIndex": 0,
+        "layerIndex": 36,
+        "drawIndex": 6,
+        "id": "ЗОНА - 001",
+        "details": {
+          "name": "Уборная",
+          "numberStr": "37",
+          "categoryAttributeId": {
+            "guid": "57234D66-0EE5-4EBE-8121-8923017C6B5E"
+          },
+          "stampPosition": {
+            "x": 5.68,
+            "y": 6.735
+          },
+          "stampAngle": 0,
+          "fixedStampAngle": false,
+          "isManual": true,
+          "zCoordinate": 0,
+          "polygonOutline": [
+            {
+              "x": 5.12,
+              "y": 6
+            },
+            {
+              "x": 6.23,
+              "y": 6
+            },
+            {
+              "x": 6.24,
+              "y": 7.47
+            },
+            {
+              "x": 5.12,
+              "y": 7.47
+            },
+            {
+              "x": 5.12,
+              "y": 6
+            }
+          ],
+          "holes": []
+        }
+      },
+      {
+        "type": "Zone",
+        "floorIndex": 0,
+        "layerIndex": 36,
+        "drawIndex": 6,
+        "id": "ЗОНА - 001",
+        "details": {
+          "name": "Ванная",
+          "numberStr": "38",
+          "categoryAttributeId": {
+            "guid": "57234D66-0EE5-4EBE-8121-8923017C6B5E"
+          },
+          "stampPosition": {
+            "x": 7.65,
+            "y": 6.935
+          },
+          "stampAngle": 0,
+          "fixedStampAngle": false,
+          "isManual": true,
+          "zCoordinate": 0,
+          "polygonOutline": [
+            {
+              "x": 6.335,
+              "y": 6
+            },
+            {
+              "x": 8.965,
+              "y": 6
+            },
+            {
+              "x": 8.965,
+              "y": 7.87
+            },
+            {
+              "x": 7.745,
+              "y": 7.87
+            },
+            {
+              "x": 7.745,
+              "y": 7.47
+            },
+            {
+              "x": 6.345,
+              "y": 7.47
+            },
+            {
+              "x": 6.335,
+              "y": 6
+            }
+          ],
+          "holes": []
+        }
+      },
+      {
+        "type": "Zone",
+        "floorIndex": 0,
+        "layerIndex": 36,
+        "drawIndex": 6,
+        "id": "ЗОНА - 001",
+        "details": {
+          "name": "Балкон",
+          "numberStr": "",
+          "categoryAttributeId": {
+            "guid": "57234D66-0EE5-4EBE-8121-8923017C6B5E"
+          },
+          "stampPosition": {
+            "x": 3.455,
+            "y": -1.21
+          },
+          "stampAngle": 0,
+          "fixedStampAngle": false,
+          "isManual": true,
+          "zCoordinate": 0,
+          "polygonOutline": [
+            {
+              "x": 2.28,
+              "y": -0.545
+            },
+            {
+              "x": 2.28,
+              "y": -1.845
+            },
+            {
+              "x": 4.63,
+              "y": -1.845
+            },
+            {
+              "x": 4.63,
+              "y": -0.545
+            },
+            {
+              "x": 2.28,
+              "y": -0.545
+            }
+          ],
+          "holes": []
+        }
+      }
+    ]
+  },
+  "Slab": {
+    "detailsOfElements": [
+      {
+        "type": "Slab",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ПРК - 040",
+        "details": {
+          "structureType": "Basic",
+          "thickness": 0.22,
+          "level": 0,
+          "offsetFromTop": 0,
+          "zCoordinate": 0,
+          "referencePlaneLocation": "Top",
+          "buildingMaterialId": {
+            "guid": "5FF4ED36-E249-4136-B315-EFA6B9528220"
+          },
+          "topMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "bottomMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "floorFill": {
+            "use": false,
+            "foregroundPen": 89,
+            "backgroundPen": -1,
+            "fillId": {
+              "guid": "06F2E4EB-9150-43AE-93ED-618E14DE01BE"
+            },
+            "use3DHatching": false,
+            "orientation": {
+              "type": "Global",
+              "origin": {
+                "x": 0,
+                "y": 0
+              },
+              "matrix00": 1,
+              "matrix10": 0,
+              "matrix01": 0,
+              "matrix11": 1,
+              "innerRadius": 0
+            }
+          },
+          "polygonOutline": [
+            {
+              "x": -0.505,
+              "y": -0.545
+            },
+            {
+              "x": 12.65,
+              "y": -0.545
+            },
+            {
+              "x": 12.65,
+              "y": 0
+            },
+            {
+              "x": 11.65,
+              "y": 0
+            },
+            {
+              "x": 11.65,
+              "y": 9.15
+            },
+            {
+              "x": 11.15,
+              "y": 9.15
+            },
+            {
+              "x": 11.15,
+              "y": 8.79
+            },
+            {
+              "x": 9.82,
+              "y": 8.79
+            },
+            {
+              "x": 9.82,
+              "y": 9.15
+            },
+            {
+              "x": 9.52,
+              "y": 9.15
+            },
+            {
+              "x": 9.52,
+              "y": 8.165
+            },
+            {
+              "x": 5.12,
+              "y": 8.165
+            },
+            {
+              "x": 5.12,
+              "y": 8.5
+            },
+            {
+              "x": 4.63,
+              "y": 8.5
+            },
+            {
+              "x": 4.63,
+              "y": 6.78
+            },
+            {
+              "x": 3.09,
+              "y": 6.786004
+            },
+            {
+              "x": 3.08,
+              "y": 4.686695
+            },
+            {
+              "x": 0,
+              "y": 4.7
+            },
+            {
+              "x": 0,
+              "y": 5.55
+            },
+            {
+              "x": -0.505,
+              "y": 5.55
+            },
+            {
+              "x": -0.505,
+              "y": -0.545
+            }
+          ],
+          "holes": []
+        }
+      },
+      {
+        "type": "Slab",
+        "floorIndex": 0,
+        "layerIndex": 8,
+        "drawIndex": 7,
+        "id": "ПРК - 041",
+        "details": {
+          "structureType": "Basic",
+          "thickness": 0.22,
+          "level": 2.6,
+          "offsetFromTop": 0.22,
+          "zCoordinate": 2.6,
+          "referencePlaneLocation": "Bottom",
+          "buildingMaterialId": {
+            "guid": "5FF4ED36-E249-4136-B315-EFA6B9528220"
+          },
+          "topMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "bottomMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "floorFill": {
+            "use": false,
+            "foregroundPen": 89,
+            "backgroundPen": -1,
+            "fillId": {
+              "guid": "06F2E4EB-9150-43AE-93ED-618E14DE01BE"
+            },
+            "use3DHatching": false,
+            "orientation": {
+              "type": "Global",
+              "origin": {
+                "x": 0,
+                "y": 0
+              },
+              "matrix00": 1,
+              "matrix10": 0,
+              "matrix01": 0,
+              "matrix11": 1,
+              "innerRadius": 0
+            }
+          },
+          "polygonOutline": [
+            {
+              "x": -0.505,
+              "y": -0.545
+            },
+            {
+              "x": 12.65,
+              "y": -0.545
+            },
+            {
+              "x": 12.65,
+              "y": 0
+            },
+            {
+              "x": 11.65,
+              "y": 0
+            },
+            {
+              "x": 11.65,
+              "y": 9.15
+            },
+            {
+              "x": 11.15,
+              "y": 9.15
+            },
+            {
+              "x": 11.15,
+              "y": 8.79
+            },
+            {
+              "x": 9.82,
+              "y": 8.79
+            },
+            {
+              "x": 9.82,
+              "y": 9.15
+            },
+            {
+              "x": 9.52,
+              "y": 9.15
+            },
+            {
+              "x": 9.52,
+              "y": 8.165
+            },
+            {
+              "x": 5.12,
+              "y": 8.165
+            },
+            {
+              "x": 5.12,
+              "y": 8.5
+            },
+            {
+              "x": 4.63,
+              "y": 8.5
+            },
+            {
+              "x": 4.63,
+              "y": 6.78
+            },
+            {
+              "x": 3.09,
+              "y": 6.786004
+            },
+            {
+              "x": 3.08,
+              "y": 4.686695
+            },
+            {
+              "x": 0,
+              "y": 4.7
+            },
+            {
+              "x": 0,
+              "y": 5.55
+            },
+            {
+              "x": -0.505,
+              "y": 5.55
+            },
+            {
+              "x": -0.505,
+              "y": -0.545
+            }
+          ],
+          "holes": []
+        }
+      },
+      {
+        "type": "Slab",
+        "floorIndex": 0,
+        "layerIndex": 33,
+        "drawIndex": 7,
+        "id": "ПРК - 042",
+        "details": {
+          "structureType": "Basic",
+          "thickness": 0.15,
+          "level": 0,
+          "offsetFromTop": 0,
+          "zCoordinate": 0,
+          "referencePlaneLocation": "Top",
+          "buildingMaterialId": {
+            "guid": "5FF4ED36-E249-4136-B315-EFA6B9528220"
+          },
+          "topMaterial": {
+            "overridden": false
+          },
+          "sideMaterial": {
+            "overridden": false
+          },
+          "bottomMaterial": {
+            "overridden": false
+          },
+          "cutFillPen": {
+            "overridden": false
+          },
+          "cutFillBackgroundPen": {
+            "overridden": false
+          },
+          "floorFill": {
+            "use": false,
+            "foregroundPen": 89,
+            "backgroundPen": -1,
+            "fillId": {
+              "guid": "06F2E4EB-9150-43AE-93ED-618E14DE01BE"
+            },
+            "use3DHatching": false,
+            "orientation": {
+              "type": "Global",
+              "origin": {
+                "x": 0,
+                "y": 0
+              },
+              "matrix00": 1,
+              "matrix10": 0,
+              "matrix01": 0,
+              "matrix11": 1,
+              "innerRadius": 0
+            }
+          },
+          "polygonOutline": [
+            {
+              "x": 2.28,
+              "y": -0.545
+            },
+            {
+              "x": 2.28,
+              "y": -1.845
+            },
+            {
+              "x": 4.63,
+              "y": -1.845
+            },
+            {
+              "x": 4.63,
+              "y": -0.545
+            },
+            {
+              "x": 2.28,
+              "y": -0.545
+            }
+          ],
+          "holes": []
+        }
+      }
+    ]
+  }
+}

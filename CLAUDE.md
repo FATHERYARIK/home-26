@@ -28,7 +28,7 @@
   Обновить: `uv tool upgrade archicad-mcp-server`; Tapir — `archicad-mcp install-tapir --latest --replace`.
 - Каждый проект — `projects/<имя>/`: `geometry.py` (размеры и допущения), `build.py` (полная
   пересборка модели в открытом Archicad), `views.py` (превью), `check.py` (проверка геометрии
-  без Archicad), `source/` (исходники), `<имя>.pln` (сам проект, в git не хранится).
+  без Archicad), `source/` (исходники), `<имя>.pln` (сам проект, хранится в приватном GitHub).
 
 ## Проверенные вживую особенности API (AC29 + Tapir 1.7.2)
 - Стена с `referenceLineLocation: "Outside"` — тело **слева** от направления beg→end.

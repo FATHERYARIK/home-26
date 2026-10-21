@@ -66,7 +66,6 @@ def plan_view(ac: AC) -> dict:
 
 ZONE_CATEGORY = "Жилье и Отдых"
 GENERAL_HEIGHT = "General_Height"  # встроенное свойство: у зоны — её высота
-FRAME_FROM_OUTSIDE = 170  # рама окна/балконной двери — в наружной четверти (допущение)
 
 
 # ---------------------------------------------------------------- геометрия стен
@@ -303,10 +302,13 @@ class Builder:
         self.set_layer([self.ids[k] for k in g.DUCTS], "duct")
         self.set_layer([self.ids["shaft"]], "shaft")
 
-        # Диагонали коробов и вентблока на плане (условное обозначение).
+        # Диагонали — как на плане БТИ (условное обозначение шахты/короба).
         lines = []
-        for _, _, (x1, y1, x2, y2), _ in items:
-            lines.append({"begCoordinate": pt((x1, y2)), "endCoordinate": pt((x2, y1))})
+        for key, _, (x1, y1, x2, y2), _ in items:
+            if key not in g.DIAGONALS:
+                continue
+            a, b = ((x1, y1), (x2, y2)) if g.DIAGONALS[key] == "up" else ((x1, y2), (x2, y1))
+            lines.append({"begCoordinate": pt(a), "endCoordinate": pt(b)})
         for ln in lines:
             ln["layerIndex"] = self.layer_index("annotation")
             ln["floorInd"] = 0
@@ -509,7 +511,10 @@ class Builder:
     def reveal(w: g.Wall) -> dict:
         """Рама в наружной четверти: отступ плоскости рамы от грани помещения (линии
         привязки) — проверено вживую, revealDepthOffset отсчитывается от неё."""
-        return {"reveal": True, "revealDepthOffset": (thickness(w)[0] - FRAME_FROM_OUTSIDE) * M}
+        return {
+            "reveal": True,
+            "revealDepthOffset": (thickness(w)[0] - g.WINDOW_FRAME_FROM_OUTSIDE) * M,
+        }
 
     # -- размеры
 

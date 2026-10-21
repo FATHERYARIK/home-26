@@ -4,8 +4,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 vendor/
-# Файлы Archicad: проект .pln воспроизводится build.py, резервные копии и блокировки не нужны
-*.pln
+# Проекты .pln храним в Git; автоматические копии и блокировки не нужны
 *.bpn
 *.BPN
 *.lck
