@@ -1,4 +1,5 @@
 import {buildFurniture,furniturePlan} from './furniture.js';
+import {DriveController} from './drive.js';
 import { WalkController } from './walk.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -10,10 +11,10 @@ const $=id=>document.getElementById(id);
 const format=n=>Number(n).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1});
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=new URL(location.href);
-let state={project:['existing','replanning','furnished'].includes(url.searchParams.get('project'))?url.searchParams.get('project'):'furnished',mode:['3d','walk'].includes(url.searchParams.get('view'))?url.searchParams.get('view'):'2d',room:null,dimensions:false,labels:true};
+let state={project:['existing','replanning','furnished'].includes(url.searchParams.get('project'))?url.searchParams.get('project'):'furnished',mode:['3d','walk','drive'].includes(url.searchParams.get('view'))?url.searchParams.get('view'):'2d',room:null,dimensions:false,labels:true};
 let data;const cache=new Map(), modelCache=new Map();
 let planView={x:-1,y:-9.8,w:14.5,h:12};
-let renderer,scene,camera,controls,modelGroup,floorGroup,furnitureGroup,walker,cameraTween;let render3dReady=false,loadToken=0;
+let renderer,scene,camera,controls,modelGroup,floorGroup,furnitureGroup,walker,driver,cameraTween;let render3dReady=false,loadToken=0;
 const target=new THREE.Vector3(5.7,.3,-3.65);
 const baseCamera=new THREE.Vector3(-3,19,6);
 const raycaster=new THREE.Raycaster();
@@ -21,13 +22,16 @@ const pointer=new THREE.Vector2();
 let clickStart;
 const initialView={...planView};
 
+const navigating=()=>['walk','drive'].includes(state.mode);
+const activeController=()=>state.mode==='drive'?driver:walker;
+
 function toast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toast.timeout);toast.timeout=setTimeout(()=>$('toast').classList.remove('show'),3000)}
 function saveURL(){const u=new URL(location.href);u.searchParams.set('project',state.project);u.searchParams.set('view',state.mode);history.replaceState({},'',u)}
 function pathRing(points){return points.map((p,i)=>`${i?'L':'M'}${p[0]} ${p[1]}`).join(' ')+'Z'}
 function polygonPath(poly){return pathRing(poly.outer)+poly.holes.map(pathRing).join(' ')}
 function setPlanView(){ $('floorplan').setAttribute('viewBox',`${planView.x} ${planView.y} ${planView.w} ${planView.h}`);$('reset-view').textContent=state.mode==='2d'?`${Math.round(initialView.w/planView.w*100)}%`:'Обзор'; }
-function zoom(factor,center){if(state.mode!=='2d'){if(!camera)return;if(state.mode==='walk'){walker?.moveBy(factor<1?'KeyW':'KeyS',.25);return}cameraTween=null;camera.position.sub(controls.target).multiplyScalar(factor).add(controls.target);controls.update();return;}const newW=Math.max(2.2,Math.min(35,planView.w*factor)),ratio=newW/planView.w;const anchor=center||{x:planView.x+planView.w/2,y:planView.y+planView.h/2};planView.x=anchor.x-(anchor.x-planView.x)*ratio;planView.y=anchor.y-(anchor.y-planView.y)*ratio;planView.w=newW;planView.h*=ratio;setPlanView()}
-function resetView(){if(state.mode==='walk'){setMode('3d');return}cameraTween=null;if(state.mode!=='2d'&&camera){camera.position.copy(baseCamera);controls.target.copy(target);controls.update()}else{planView={...initialView};setPlanView()}}
+function zoom(factor,center){if(state.mode!=='2d'){if(!camera)return;if(navigating()){activeController()?.moveBy(factor<1?'KeyW':'KeyS',.25);return}cameraTween=null;camera.position.sub(controls.target).multiplyScalar(factor).add(controls.target);controls.update();return;}const newW=Math.max(2.2,Math.min(35,planView.w*factor)),ratio=newW/planView.w;const anchor=center||{x:planView.x+planView.w/2,y:planView.y+planView.h/2};planView.x=anchor.x-(anchor.x-planView.x)*ratio;planView.y=anchor.y-(anchor.y-planView.y)*ratio;planView.w=newW;planView.h*=ratio;setPlanView()}
+function resetView(){if(navigating()){setMode('3d');return}cameraTween=null;if(state.mode!=='2d'&&camera){camera.position.copy(baseCamera);controls.target.copy(target);controls.update()}else{planView={...initialView};setPlanView()}}
 function renderPlan(){
   const chunks=[];
   chunks.push(`<g class="balcony">${data.balcony.map(p=>`<path d="${polygonPath(p)}" fill="#f2f3e8" stroke="#a7b49a" stroke-width=".018"/>`).join('')}<text x="3.45" y="1.2" text-anchor="middle" font-size=".14" fill="#91a082">Балкон · 3,1 м²</text></g>`);
@@ -63,30 +67,33 @@ async function setProject(id){
 }
 function goToRoom(room){
   cameraTween=null;
-  if(state.mode==='walk'){walker.teleport(room);renderer.domElement.focus({preventScroll:true});return}
+  if(navigating()){activeController().teleport(room);renderer.domElement.focus({preventScroll:true});return}
   const toTarget=new THREE.Vector3(room.label[0],.35,room.label[1]);
   const toPosition=toTarget.clone().add(new THREE.Vector3(-1.8,4.5,3.8));
   cameraTween={start:performance.now(),fromPosition:camera.position.clone(),fromTarget:controls.target.clone(),toPosition,toTarget};
 }
 function applyNavigation(){
-  if(!walker)return;
-  cameraTween=null;controls.enabled=state.mode!=='walk';if(furnitureGroup)furnitureGroup.children.forEach(o=>{if(o.userData.walkCeiling)o.visible=state.mode==='walk'});
-  if(state.mode==='walk')walker.enter(data.rooms.find(r=>r.id===state.room)||data.rooms.find(r=>r.id==='26-32'));
-  else {walker.leave();camera.position.copy(baseCamera);controls.target.copy(target);controls.update()}
+  if(!walker||!driver)return;
+  cameraTween=null;controls.enabled=!navigating();if(furnitureGroup)furnitureGroup.children.forEach(o=>{if(o.userData.walkCeiling)o.visible=navigating()});
+  walker.leave();driver.leave();
+  if(navigating())activeController().enter(data.rooms.find(r=>r.id===state.room)||data.rooms.find(r=>r.id==='26-32'));
+  else {camera.position.copy(baseCamera);controls.target.copy(target);controls.update()}
 }
 function setMode(mode){
-  state.mode=['3d','walk'].includes(mode)?mode:'2d';
-  walker?.clear();
+  state.mode=['3d','walk','drive'].includes(mode)?mode:'2d';
+  walker?.clear();driver?.clear();
   document.querySelectorAll('[data-mode]').forEach(b=>{const active=b.dataset.mode===state.mode;b.classList.toggle('active',active);b.setAttribute('aria-selected',active);b.tabIndex=active?0:-1});
   $('view-2d').hidden=state.mode!=='2d';$('view-3d').hidden=state.mode==='2d';
-  $('view-3d').setAttribute('aria-labelledby',state.mode==='walk'?'mode-walk':'mode-3d');
-  $('dimensions').hidden=state.mode!=='2d';$('walk-hud').hidden=state.mode!=='walk';$('walk-pad').hidden=state.mode!=='walk';
-  $('viewer').classList.toggle('walking',state.mode==='walk');
-  $('canvas-caption').textContent=state.mode==='walk'?'Прогулка по квартире':state.mode==='3d'?'3D из Archicad':'План квартиры';
-  $('view-hint').lastElementChild.textContent=state.mode==='walk'?'WASD / стрелки — идти · Потяните мышью — осмотреться · Esc — обзор':state.mode==='3d'?'Выберите комнату — приблизить · Перетаскивание — вращение':'Колесо — масштаб · Перетаскивание — перемещение';
+  $('view-3d').setAttribute('aria-labelledby',state.mode==='drive'?'mode-drive':navigating()?'mode-walk':'mode-3d');
+  $('dimensions').hidden=state.mode!=='2d';$('walk-hud').hidden=!navigating();$('walk-pad').hidden=!navigating();
+  $('viewer').classList.toggle('walking',navigating());
+  $('canvas-caption').textContent=state.mode==='drive'?'Зефирчик за рулём':navigating()?'Прогулка по квартире':state.mode==='3d'?'3D из Archicad':'План квартиры';
+  $('view-hint').lastElementChild.textContent=state.mode==='drive'?'W / S — газ и назад · A / D — руль · Пробел — тормоз · Esc — обзор':navigating()?'WASD / стрелки — идти · Потяните мышью — осмотреться · Esc — обзор':state.mode==='3d'?'Выберите комнату — приблизить · Перетаскивание — вращение':'Колесо — масштаб · Перетаскивание — перемещение';
+  $('walk-height').textContent=state.mode==='drive'?'Зефирчик · кабриолет':'Высота глаз 1,60 м';
+  for(const b of document.querySelectorAll('[data-walk-key]')){const k=b.dataset.walkKey;b.setAttribute('aria-label',state.mode==='drive'?({KeyQ:'Руль влево',KeyW:'Газ',KeyE:'Руль вправо',KeyA:'Повернуть влево',KeyS:'Задний ход',KeyD:'Повернуть вправо'}[k]):({KeyQ:'Повернуться влево',KeyW:'Шаг вперёд',KeyE:'Повернуться вправо',KeyA:'Шаг влево',KeyS:'Шаг назад',KeyD:'Шаг вправо'}[k]));}
   saveURL();setPlanView();
   if(state.mode!=='2d'&&data){if(window.modelReady)applyNavigation();else load3d()}
-  else if(walker){walker.leave();controls.enabled=true}
+  else if(walker){walker.leave();driver.leave();controls.enabled=true}
   if(renderer)resize3d();
 }
 function addFloorOverlays(){if(floorGroup){scene.remove(floorGroup);floorGroup.children.forEach(m=>{m.geometry.dispose();m.material.dispose()})}floorGroup=new THREE.Group();data.rooms.forEach(r=>{const shape=new THREE.Shape();r.polygon.forEach((p,i)=>i?shape.lineTo(p[0],-p[1]):shape.moveTo(p[0],-p[1]));const geometry=new THREE.ShapeGeometry(shape);geometry.rotateX(-Math.PI/2);const mesh=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color:0x80b77b,transparent:true,opacity:r.id===state.room?.55:0,side:THREE.DoubleSide,depthWrite:false}));mesh.position.y=.015;mesh.userData.roomId=r.id;floorGroup.add(mesh)});scene.add(floorGroup)}
@@ -97,11 +104,12 @@ function init3d(){
   scene.add(new THREE.HemisphereLight(0xffffff,0xc2cbb6,1.6));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-5,16,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-15;sun.shadow.camera.right=15;sun.shadow.camera.top=15;sun.shadow.camera.bottom=-15;sun.shadow.normalBias=.06;sun.shadow.bias=-.0002;sun.shadow.camera.far=45;scene.add(sun);scene.add(new THREE.AmbientLight(0xffffff,.5));
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:.13}));ground.rotation.x=-Math.PI/2;ground.position.y=-.235;ground.receiveShadow=true;scene.add(ground);
   walker=new WalkController(camera,renderer.domElement,()=>data,room=>{if($('walk-room').textContent!==room.name)$('walk-room').textContent=room.name});
+  driver=new DriveController(camera,renderer.domElement,()=>data,room=>{$('walk-room').textContent=room.name},scene);window.viewerDriver=driver;
   controls.addEventListener('start',()=>cameraTween=null);
-  renderer.domElement.addEventListener('pointerdown',e=>{cameraTween=null;clickStart={x:e.clientX,y:e.clientY}});renderer.domElement.addEventListener('pointerup',e=>{if(state.mode==='walk'||!clickStart||Math.hypot(e.clientX-clickStart.x,e.clientY-clickStart.y)>5)return;const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,camera);if(furnitureGroup?.visible){const furnitureHit=raycaster.intersectObjects(furnitureGroup.children,true).find(h=>h.object.userData.itemId);if(furnitureHit){showFurniture(furnitureHit.object.userData.itemId);return}}const hit=raycaster.intersectObjects(floorGroup?.children||[])[0];if(hit)selectRoom(hit.object.userData.roomId)});
-  new ResizeObserver(resize3d).observe($('viewer'));renderer.setAnimationLoop(time=>{if(state.mode==='2d')return;if(state.mode==='walk')walker.update(time);else {if(cameraTween){const t=Math.min((performance.now()-cameraTween.start)/450,1),ease=t*t*(3-2*t);camera.position.lerpVectors(cameraTween.fromPosition,cameraTween.toPosition,ease);controls.target.lerpVectors(cameraTween.fromTarget,cameraTween.toTarget,ease);if(t===1)cameraTween=null}controls.update();}renderer.render(scene,camera);update3dLabels()});render3dReady=true;resize3d();
+  renderer.domElement.addEventListener('pointerdown',e=>{cameraTween=null;clickStart={x:e.clientX,y:e.clientY}});renderer.domElement.addEventListener('pointerup',e=>{if(navigating()||!clickStart||Math.hypot(e.clientX-clickStart.x,e.clientY-clickStart.y)>5)return;const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,camera);if(furnitureGroup?.visible){const furnitureHit=raycaster.intersectObjects(furnitureGroup.children,true).find(h=>h.object.userData.itemId);if(furnitureHit){showFurniture(furnitureHit.object.userData.itemId);return}}const hit=raycaster.intersectObjects(floorGroup?.children||[])[0];if(hit)selectRoom(hit.object.userData.roomId)});
+  new ResizeObserver(resize3d).observe($('viewer'));renderer.setAnimationLoop(time=>{if(state.mode==='2d')return;if(navigating())activeController().update(time);else {if(cameraTween){const t=Math.min((performance.now()-cameraTween.start)/450,1),ease=t*t*(3-2*t);camera.position.lerpVectors(cameraTween.fromPosition,cameraTween.toPosition,ease);controls.target.lerpVectors(cameraTween.fromTarget,cameraTween.toTarget,ease);if(t===1)cameraTween=null}controls.update();}renderer.render(scene,camera);update3dLabels()});render3dReady=true;resize3d();
 }
-function update3dLabels(){const parent=$('three-labels');if(!state.labels||state.mode==='walk'){parent.hidden=true;return}parent.hidden=false;const rect=$('view-3d').getBoundingClientRect();for(const el of parent.children){const r=data.rooms.find(r=>r.id===el.dataset.room);if(!r)continue;const p=new THREE.Vector3(r.label[0],.05,r.label[1]).project(camera);el.style.left=`${(p.x*.5+.5)*rect.width}px`;el.style.top=`${(-p.y*.5+.5)*rect.height}px`;el.style.display=p.z<1&&p.z>-1?'':'none'}}
+function update3dLabels(){const parent=$('three-labels');if(!state.labels||navigating()){parent.hidden=true;return}parent.hidden=false;const rect=$('view-3d').getBoundingClientRect();for(const el of parent.children){const r=data.rooms.find(r=>r.id===el.dataset.room);if(!r)continue;const p=new THREE.Vector3(r.label[0],.05,r.label[1]).project(camera);el.style.left=`${(p.x*.5+.5)*rect.width}px`;el.style.top=`${(-p.y*.5+.5)*rect.height}px`;el.style.display=p.z<1&&p.z>-1?'':'none'}}
 async function load3d(){const token=++loadToken;window.modelReady=false;$('model-loading').hidden=false;$('model-fallback').hidden=true;try{if(!render3dReady)init3d();const key=state.project;let model=modelCache.get(key);if(!model){const gltf=await new GLTFLoader().loadAsync(data.model);model=gltf.scene;model.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=false;const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{m.side=THREE.DoubleSide;m.roughness=.88;m.metalness=0;const lightness=(m.color.r+m.color.g+m.color.b)/3;if(m.transparent&&m.opacity<.6){m.color.set('#b1cbc8');m.opacity=.34;m.depthWrite=false}else if(lightness<.35)m.color.set('#657368');else if(m.color.r>m.color.b*1.2)m.color.set('#d6d7c9');else m.color.set('#f1f0e7')})});modelCache.set(key,model)}if(token!==loadToken)return;if(modelGroup)scene.remove(modelGroup);modelGroup=model;scene.add(modelGroup);addFloorOverlays();if(furnitureGroup)scene.remove(furnitureGroup);furnitureGroup=buildFurniture(data);furnitureGroup.visible=data.furnitureVisible!==false;scene.add(furnitureGroup);$('three-labels').innerHTML=data.rooms.map(r=>`<button class="three-label" data-room="${r.id}" aria-label="Перейти: ${escape(r.name)}">${escape(r.name)} · ${format(r.area)}</button>`).join('');resize3d();$('model-loading').hidden=true;window.modelReady=true;$('three-labels').querySelectorAll('[data-room]').forEach(b=>b.addEventListener('click',()=>selectRoom(b.dataset.room)));applyNavigation();window.viewerCamera=camera;}catch(error){console.error(error);if(token!==loadToken)return;$('model-loading').hidden=true;$('fallback-image').src=data.preview3d;$('model-fallback').hidden=false;window.modelReady=false;}}
 
 // Pointer-based SVG navigation, including two-finger zoom.
@@ -124,8 +132,8 @@ $('download-model').addEventListener('click',async e=>{if(!data.furniture?.items
 $('share').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);toast('Ссылка на текущий вариант скопирована')}catch{toast('Ссылка на текущий вариант — в адресной строке браузера')}});
 $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('viewer').requestFullscreen()}catch{toast('Полноэкранный режим недоступен в этом браузере')}});
 function showFurniture(id){const item=data.furniture?.items.find(o=>o.id===id);if(item)toast(`${item.name} · ${Math.round(item.w*1000)} × ${Math.round(item.d*1000)} мм${item.notes?' · '+item.notes:''}`)}
-$('furniture').addEventListener('click',()=>{data.furnitureVisible=data.furnitureVisible===false;$('furniture').setAttribute('aria-pressed',data.furnitureVisible);if(furnitureGroup)furnitureGroup.visible=data.furnitureVisible;renderPlan();if(state.mode==='walk'&&data.furnitureVisible)walker.teleport(data.rooms.find(r=>r.id===state.room)||data.rooms.find(r=>r.id==='26-32'));});
+$('furniture').addEventListener('click',()=>{data.furnitureVisible=data.furnitureVisible===false;$('furniture').setAttribute('aria-pressed',data.furnitureVisible);if(furnitureGroup)furnitureGroup.visible=data.furnitureVisible;renderPlan();if(navigating()&&data.furnitureVisible)activeController().teleport(data.rooms.find(r=>r.id===state.room)||data.rooms.find(r=>r.id==='26-32'));});
 $('walk-exit').addEventListener('click',()=>setMode('3d'));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(state.mode==='walk')setMode('3d');if(state.room)selectRoom(state.room);$('export-menu').hidden=true}if(e.target.closest('input,textarea'))return;if(e.key==='+'||e.key==='=')zoom(.8);if(e.key==='-')zoom(1.25);if(e.key.toLowerCase()==='h')resetView()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(navigating())setMode('3d');if(state.room)selectRoom(state.room);$('export-menu').hidden=true}if(e.target.closest('input,textarea'))return;if(e.key==='+'||e.key==='=')zoom(.8);if(e.key==='-')zoom(1.25);if(e.key.toLowerCase()==='h')resetView()});
 window.viewerState=state;
 setMode(state.mode);setProject(state.project).catch(error=>{console.error(error);toast('Не удалось загрузить данные проекта. Обновите страницу.')});
