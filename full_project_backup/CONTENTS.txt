@@ -15276,7 +15276,11 @@ viewer/src/main.js
 viewer/src/style.css
 viewer/src/walk.js
 viewer/test-results
-viewer/test-results/.playwright-artifacts-0
+viewer/test-results/.last-run.json
+viewer/test-results/furnished-3d.png
+viewer/test-results/furnished-bedroom-walk.png
+viewer/test-results/furnished-kitchen-walk.png
+viewer/test-results/furnished-office-walk.png
 viewer/test-results/furnished-plan.png
 viewer/tests
 viewer/tests/drive.spec.js

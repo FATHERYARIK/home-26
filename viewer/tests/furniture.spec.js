@@ -18,7 +18,7 @@ test('furniture: all requested zones, clear aisles and safe room spawn points',(
   expect(data.furniture.items.filter(o=>o.kind==='ceiling-light')).toHaveLength(10);
   const windowOpening=data.openings.find(o=>o.mark==='ОК4');
   expect(Math.max(windowOpening.a[0],windowOpening.b[0])).toBeCloseTo(10.635);
-  for(const o of data.furniture.items.filter(o=>o.id.startsWith('dining-chair')))expect(o.h).toBeLessThan(.6);
+  for(const o of data.furniture.items.filter(o=>o.id.startsWith('dining-chair'))){expect(o.h).toBeLessThan(.6);expect(o.x).toBeGreaterThan(table.x);expect(o.x+o.w).toBeGreaterThan(table.x+table.w);}
 
   expect(Math.max(...sofa.footprints.flat().map(p=>p[0]))).toBeLessThanOrEqual(9.085);
   expect(table.w).toBe(.45);expect(table.d).toBe(1.2);expect(table.x).toBeGreaterThan(tv.x+tv.w);

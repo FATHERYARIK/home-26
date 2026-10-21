@@ -120,7 +120,7 @@ part(o,0,.04,.39,.13,2.12,.28,'sage','rounded');part(o,1.67,1.42,.39,.13,.75,.28
 for x in [.25,1.1]:part(o,x,1.95,.55,.36,.13,.28,'sand','rounded')
 o=desk('dining','Узкий стол 450 × 1200 вдоль кухни','26-33',9.2,.95,.45,1.2);o['kind']='table'
 for id,y in [('dining-chair-north',1.06),('dining-chair-south',1.68)]:
-    o=item(id,'Низкое сиденье без спинки — к столу','26-33','stool',8.82,y,.35,.35,.46)
+    o=item(id,'Низкое сиденье со стороны кухни — под столом','26-33','stool',9.50,y,.35,.35,.46)
     legs(o,.35,.35,.39);part(o,0,0,.39,.35,.35,.07,'linen','rounded')
 
 # Hall niche: depth only 290 mm, so shallow storage rather than a 600-mm wardrobe.
@@ -300,9 +300,17 @@ def validate():
         assert poly.difference(rooms[o['room']]).area<.001,(o['id'],'outside room')
     for a,pa in footprints.items():
         for b,pb in footprints.items():
-            if a<b:assert pa.intersection(pb).area<.001,(a,b,'overlap')
+            if a<b and pa.intersection(pb).area>=.001:
+                if (a=='dining' and b.startswith('dining-chair')) or (b=='dining' and a.startswith('dining-chair')):
+                    oa=next(o for o in items if o['id']==a);ob=next(o for o in items if o['id']==b)
+                    # Seats are partly tucked under the tabletop, clear of its legs.
+                    for p in oa['parts']:
+                        for q in ob['parts']:
+                            overlap=[min(oa['x']+p['x']+p['w'],ob['x']+q['x']+q['w'])-max(oa['x']+p['x'],ob['x']+q['x']),min(oa['y']+p['y']+p['d'],ob['y']+q['y']+q['d'])-max(oa['y']+p['y'],ob['y']+q['y']),min(p['z']+p['h'],q['z']+q['h'])-max(p['z'],q['z'])]
+                            assert min(overlap)<=.0001,(a,b,'parts intersect')
+                else:raise AssertionError((a,b,'overlap'))
     # Keep the cooking aisle and the bedroom-to-hall route free.
-    assert not unary_union(list(footprints.values())).intersects(box(9.68,.7,10.56,3.37))
+    assert not unary_union(list(footprints.values())).intersects(box(9.98,.7,10.56,3.37))
     assert not unary_union(list(footprints.values())).intersects(box(3.95,4.76,4.59,5.73))
     by_id={o['id']:o for o in items}
     sofa=by_id['sofa'];table=by_id['dining'];tv=by_id['tv']
@@ -330,7 +338,10 @@ def validate():
     for o in items:
         if o['id']=='dining':
             assert tv_view.intersection(footprints[o['id']]).area<.00001,'table crosses TV view'
-        if o['id'].startswith('dining-chair'):assert o['h']<min(p['z'] for p in tv['parts'])
+        if o['id'].startswith('dining-chair'):
+            assert o['h']<min(p['z'] for p in tv['parts'])
+            assert o['x']>table['x'] and o['x']+o['w']>table['x']+table['w']
+            assert counter['x']+top['x']-(o['x']+o['w'])>=.73
     # Door sweeps use the project parameters, not the library's simplified drawing.
     wall_map={w.key:w for w in g.WALLS}
     from build import frame,offset_along
