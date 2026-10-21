@@ -137,12 +137,12 @@ def main():
         else 0
     )
     check(
-        "flat: total area matches BTI",
+        "flat: total area matches planned geometry",
         len(areas) == len(g.ROOMS) and round(flat_area, 1) == g.FLAT_AREA,
     )
     check("balcony: area matches BTI", round(balcony_area, 1) == g.BALCONY_AREA)
     check(
-        "flat with balcony: total area matches BTI",
+        "flat with balcony: total area matches planned geometry",
         round(flat_area + balcony_area * 0.3, 1) == g.TOTAL_AREA,
     )
     report = {
@@ -153,8 +153,10 @@ def main():
             "flat_m2": flat_area,
             "balcony_m2": balcony_area,
             "with_balcony_m2": flat_area + balcony_area * 0.3,
-            "bti_flat_m2": g.FLAT_AREA,
-            "bti_with_balcony_m2": g.TOTAL_AREA,
+            "bti_flat_m2": g.BTI_FLAT_AREA,
+            "planned_flat_m2": g.FLAT_AREA,
+            "bti_with_balcony_m2": g.BTI_TOTAL_AREA,
+            "planned_with_balcony_m2": g.TOTAL_AREA,
         },
         "comparison_precision_m2": 0.1,
         "limitations": [

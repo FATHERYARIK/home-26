@@ -64,7 +64,7 @@ for key, folder, title, subtitle in [
         rooms.append({'id':num,'name':r['name'],'area':r['area'],'baselineArea':r.get('baseline_area',r['area']),
                       'polygon':rings(Polygon(r['poly']))[0]['outer'],
                       'label':[g.TAGS[num][0]/1000,-g.TAGS[num][1]/1000],
-                      'changed':key=='replanning' and num in ('26-33','26-34')})
+                      'changed':key=='replanning' and num in ('26-32','26-33','26-34')})
     data={'id':key,'title':title,'subtitle':subtitle,'walls':rings(solid),'rooms':rooms,
           'balcony':rings(Polygon(g.BALCONY)),'openings':openings,
           'dimensions':[{'a':[a[0]/1000,-a[1]/1000],'b':[z[0]/1000,-z[1]/1000],'offset':offset/1000,

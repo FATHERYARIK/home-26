@@ -113,6 +113,12 @@ DUCTS = {
     "duct_bottom": ("Короб воздуховода у пола", (EXISTING_KITCHEN_LEFT[0][0], 0, X_DUCT_R, 330)),
 }
 SHAFT = ("Вентблок", (X_B2, Y_SHAFT, X_NOTCH, Y_TOP))
+# Кухня открыта в прихожую; короб не меняется. Правый простенок экранирует гарнитур.
+KITCHEN_SCREEN_START = 10360
+KITCHEN_OPENING_START = X_DUCT_R
+KITCHEN_FLUSH_Y = DUCTS["duct_top"][1][1]  # 3970 — кухонная грань воздуховода
+KITCHEN_PARTITION_T = 105
+
 # Диагональ на БТИ — только у верхнего короба (снизу-слева вверх-вправо) и вентблока
 # (сверху-слева вниз-вправо); у нижнего короба её нет.
 DIAGONALS = {"duct_top": "up", "shaft": "down"}
@@ -197,19 +203,34 @@ kitchen_outline = Polygon(
         KITCHEN_LEFT[0],
         (X_KITCHEN_RIGHT, 0),
         (X_KITCHEN_RIGHT, 4260),
-        KITCHEN_LEFT[1],
+        (KITCHEN_SCREEN_START, 4260),
+        (KITCHEN_SCREEN_START, Y_HALL),
+        (KITCHEN_OPENING_START, Y_HALL),
+        (KITCHEN_OPENING_START, KITCHEN_FLUSH_Y),
+        (x_kitchen(KITCHEN_FLUSH_Y), KITCHEN_FLUSH_Y),
     ]
 )
 kitchen_clear = kitchen_outline.difference(unary_union([box(*rect) for _, rect in DUCTS.values()]))
 assert kitchen_clear.geom_type == "Polygon" and not kitchen_clear.interiors
 ROOMS["26-33"]["poly"] = list(kitchen_clear.exterior.coords)[:-1]
+# Ниша прихожей слева от сохранённого короба; со стороны кухни — ровная грань.
+hall_niche = Polygon([
+    (x_kitchen(KITCHEN_FLUSH_Y + KITCHEN_PARTITION_T), KITCHEN_FLUSH_Y + KITCHEN_PARTITION_T),
+    (X_DUCT_R - 1010, KITCHEN_FLUSH_Y + KITCHEN_PARTITION_T),
+    (X_DUCT_R - 1010, Y_HALL),
+    (x_kitchen(Y_HALL), Y_HALL),
+])
+hall_clear = Polygon(ROOMS["26-32"]["poly"]).union(hall_niche)
+ROOMS["26-32"]["poly"] = list(hall_clear.exterior.coords)[:-1]
 ROOMS["26-34"]["name"] = "Кабинет"
 for room in ROOMS.values():
     room["area"] = round(Polygon(room["poly"]).area / 1e6, 1)
 
 BALCONY_AREA = 3.1
-TOTAL_AREA = 68.8  # общая площадь (с балконом k = 0,3)
-FLAT_AREA = 67.9  # площадь квартиры
+BTI_FLAT_AREA = 67.9
+BTI_TOTAL_AREA = 68.8
+FLAT_AREA = round(sum(Polygon(r["poly"]).area / 1e6 for r in ROOMS.values()), 1)
+TOTAL_AREA = round(sum(Polygon(r["poly"]).area / 1e6 for r in ROOMS.values()) + BALCONY_AREA * 0.3, 1)
 
 # Наружный контур стен (с участками стен, уходящими за пределы квартиры, — до линий обрыва).
 X_FACADE_END = 12650  # обрыв фасадной стены справа (фото)
@@ -332,10 +353,24 @@ WALLS: list[Wall] = [
     ),
     Wall(
         "kitchen_n",
-        "Стена кухня — прихожая",
-        KITCHEN_LEFT[1],
+        "Правый простенок кухни — экран гарнитура",
+        (KITCHEN_SCREEN_START, 4260),
         (X_KITCHEN_RIGHT, 4260),
-        Y_HALL - 4260,
+        KITCHEN_PARTITION_T,
+    ),
+    Wall(
+        "kitchen_n_left",
+        "Кухонная грань вровень с воздуховодом; ниша в прихожей",
+        (x_kitchen(KITCHEN_FLUSH_Y), KITCHEN_FLUSH_Y),
+        (X_DUCT_R - 1010, KITCHEN_FLUSH_Y),
+        KITCHEN_PARTITION_T,
+    ),
+    Wall(
+        "kitchen_n_duct",
+        "Сохранённая перегородка за воздуховодом",
+        (X_DUCT_R - 1010, 4260),
+        (X_DUCT_R, 4260),
+        KITCHEN_PARTITION_T,
     ),
     Wall(
         "dining_kitchen",
@@ -429,7 +464,6 @@ DOORS = [
     ),
     Door("Д2", "Уборная", "wet_s", 5230, 5915, "low", "low", swing_to="в прихожую"),
     Door("Д3", "Ванная", "wet_s", 6835, 7525, "high", "low", swing_to="в прихожую"),
-    Door("Д4", "Кухня", "kitchen_n", 9465, 10360, "high", "low", swing_to="в кухню"),
     Door("Д5", "Жилая", "living_n", 3495, 4290, "high", "low", swing_to="в комнату"),
     Door(
         "Д6",
@@ -502,7 +536,9 @@ DIMS: list[tuple[Pt, Pt, float]] = [
     ((X_DINING_LEFT, 4280), DINING_RIGHT[1], -300),
     ((X_DINING_LEFT, 0), (X_DINING_LEFT, 4280), -300),
     # кухня 26-33
-    (KITCHEN_LEFT[1], (X_KITCHEN_RIGHT, 4260), -400),
+    ((KITCHEN_SCREEN_START, 4260), (X_KITCHEN_RIGHT, 4260), -400),
+    ((KITCHEN_OPENING_START, Y_HALL), (KITCHEN_SCREEN_START, Y_HALL), -250),
+    ((x_kitchen(KITCHEN_FLUSH_Y), KITCHEN_FLUSH_Y), (X_DUCT_R - 1010, KITCHEN_FLUSH_Y), -250),
     (KITCHEN_LEFT[0], (X_KITCHEN_RIGHT, 0), 1100),
     ((X_KITCHEN_RIGHT, 0), (X_KITCHEN_RIGHT, 4260), 300),
     ((X_DUCT_R - 1010, 3970), (X_DUCT_R, 3970), -250),

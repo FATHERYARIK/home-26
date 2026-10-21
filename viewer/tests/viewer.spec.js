@@ -13,14 +13,16 @@ test('2D: variants, room selection, dimensions, zoom and keyboard',async({page})
     return {officeEdge:Math.max(...room.polygon.filter(p=>Math.abs(p[1])<1e-6).map(p=>p[0])),windowEdge:Math.max(windowOpening.a[0],windowOpening.b[0])};
   });
   expect(alignment.officeEdge).toBeCloseTo(alignment.windowEdge,5);
-  await expect(page.locator('#summary-room-area')).toContainText('16,6');
+  await expect(page.locator('#summary-room-area')).toContainText('16,5');
+  await expect(page.locator('#summary-flat-area')).toContainText('68,1');
+  expect(await page.evaluate(()=>window.viewerData.openings.some(o=>o.mark==='Д4'))).toBe(false);
   await expect(page.locator('.room-row[data-room="26-34"]')).toContainText('8,0');
   await page.locator('.room-row[data-room="26-34"]').click();
   await expect(page.locator('#detail-name')).toHaveText('Кабинет');
   await expect(page.locator('#detail-area')).toHaveText('8,0 м²');
   await page.locator('.plan-room[data-room="26-33"]').click();
   await expect(page.locator('#detail-name')).toHaveText('Кухня');
-  await page.locator('#dimensions').click();await expect(page.locator('.dimension-text')).toHaveCount(38);
+  await page.locator('#dimensions').click();await expect(page.locator('.dimension-text')).toHaveCount(40);
   const original=await page.locator('#floorplan').getAttribute('viewBox');
   await page.locator('#zoom-in').click();const zoomed=await page.locator('#floorplan').getAttribute('viewBox');expect(zoomed).not.toBe(original);
   await page.locator('#project-existing').click();await expect(page.locator('#project-title')).toHaveText('Исходное состояние');

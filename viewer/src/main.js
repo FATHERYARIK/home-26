@@ -49,7 +49,7 @@ async function setProject(id){
   state.project=id;state.room=null;const expected=id;
   if(!cache.has(id)){const response=await fetch(`/assets/${id}.json`);if(!response.ok)throw new Error('Не удалось загрузить проект');cache.set(id,await response.json())}
   if(state.project!==expected)return;
-  data=cache.get(id);window.viewerData=data;
+  data=cache.get(id);window.viewerData=data;$('summary-flat-area').innerHTML=`${format(data.flatArea)} <small>м²</small>`;
   document.querySelectorAll('[data-project]').forEach(b=>{const active=b.dataset.project===id;b.classList.toggle('active',active);b.setAttribute('aria-selected',active);b.tabIndex=active?0:-1});
   $('project-caption').textContent=id==='existing'?'БАЗОВАЯ ВЕРСИЯ':'ВАРИАНТ 01';$('project-title').textContent=id==='existing'?'Исходное состояние':'Перепланировка';
   $('variant-note').lastElementChild.innerHTML=id==='existing'?'Отправная точка проекта.<br>Сохранена для сравнения.':'Больше места для кухни.<br>Отдельное место для работы.';

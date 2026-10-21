@@ -11,8 +11,8 @@
     "id": "replanning",
     "title": "Перепланировка 01",
     "subtitle": "Кабинет и расширенная кухня",
-    "flatArea": 67.9,
+    "flatArea": 68.1,
     "model": "/assets/replanning.glb",
-    "meshCount": 37
+    "meshCount": 38
   }
 ]

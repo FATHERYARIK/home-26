@@ -96,6 +96,30 @@
       "ok": true
     },
     {
+      "check": "wall kitchen_n_left: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall kitchen_n_left: confirmed gypsum material",
+      "ok": true
+    },
+    {
+      "check": "wall kitchen_n_left: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall kitchen_n_duct: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall kitchen_n_duct: confirmed gypsum material",
+      "ok": true
+    },
+    {
+      "check": "wall kitchen_n_duct: thickness and height",
+      "ok": true
+    },
+    {
       "check": "wall dining_kitchen: unique position",
       "ok": true
     },
@@ -229,18 +253,6 @@
     },
     {
       "check": "Д3: swing",
-      "ok": true
-    },
-    {
-      "check": "Д4: unique position",
-      "ok": true
-    },
-    {
-      "check": "Д4: size and library part",
-      "ok": true
-    },
-    {
-      "check": "Д4: swing",
       "ok": true
     },
     {
@@ -432,7 +444,7 @@
       "ok": true
     },
     {
-      "check": "flat: total area matches BTI",
+      "check": "flat: total area matches planned geometry",
       "ok": true
     },
     {
@@ -440,19 +452,19 @@
       "ok": true
     },
     {
-      "check": "flat with balcony: total area matches BTI",
+      "check": "flat with balcony: total area matches planned geometry",
       "ok": true
     }
   ],
   "areas": {
     "26-32": {
-      "model_m2": 13.803299999999997,
-      "planned_m2": 13.8,
+      "model_m2": 14.084654519999994,
+      "planned_m2": 14.1,
       "baseline_m2": 13.8
     },
     "26-33": {
-      "model_m2": 16.622300000000003,
-      "planned_m2": 16.6,
+      "model_m2": 16.474678570000002,
+      "planned_m2": 16.5,
       "baseline_m2": 14.7
     },
     "26-34": {
@@ -482,11 +494,13 @@
     }
   },
   "totals": {
-    "flat_m2": 67.92394944,
+    "flat_m2": 68.05768253,
     "balcony_m2": 3.0549999999999997,
-    "with_balcony_m2": 68.84044944,
+    "with_balcony_m2": 68.97418253,
     "bti_flat_m2": 67.9,
-    "bti_with_balcony_m2": 68.8
+    "planned_flat_m2": 68.1,
+    "bti_with_balcony_m2": 68.8,
+    "planned_with_balcony_m2": 69.0
   },
   "comparison_precision_m2": 0.1,
   "limitations": [

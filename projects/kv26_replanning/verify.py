@@ -29,7 +29,7 @@ def main():
     assert g.DINING_RIGHT[1][0] - g.X_DINING_LEFT == 1880
     assert g.ROOMS["26-34"]["name"] == "Кабинет"
     assert g.ROOMS["26-34"]["area"] == 8.0
-    assert g.ROOMS["26-33"]["area"] == 16.6
+    assert g.ROOMS["26-33"]["area"] == 16.5
     assert not any(d.wall == "dining_kitchen" for d in g.DOORS)
     entry = [d for d in g.DOORS if d.wall == "dining_n"]
     assert len(entry) == 1 and entry[0].leaf and entry[0].b - entry[0].a == 800
@@ -44,7 +44,7 @@ def main():
     assert len(windows) == 1 and g.DINING_RIGHT[0][0] == windows[0].b
     for key, room in g.ROOMS.items():
         assert round(Polygon(room["poly"]).area / 1e6, 1) == room["area"]
-        if key not in ("26-33", "26-34"):
+        if key not in ("26-32", "26-33", "26-34"):
             assert room["poly"] == existing.ROOMS[key]["poly"]
     rooms = unary_union([Polygon(r["poly"]) for r in g.ROOMS.values()])
     walls = unary_union(
@@ -55,9 +55,21 @@ def main():
     target = Polygon(g.OUTLINE).difference(rooms)
     assert target.difference(walls).area < 1000
     assert walls.intersection(rooms).area < 1000
-    assert round(rooms.area / 1e6, 1) == 67.9
-    print("Verified: unchanged baseline, office 1.86–1.88 m / 8.0 m², kitchen 16.6 m²;")
-    print("solid partition, hall entrance, unchanged windows/ducts and no room-wall overlaps.")
+    assert round(rooms.area / 1e6, 1) == g.FLAT_AREA == 68.1
+    assert not any(d.mark == "Д4" or d.wall.startswith("kitchen_n") for d in g.DOORS)
+    assert g.KITCHEN_SCREEN_START == 10360
+    assert g.X_KITCHEN_RIGHT - g.KITCHEN_SCREEN_START == 825
+    assert g.KITCHEN_SCREEN_START - g.KITCHEN_OPENING_START == 1275
+    wall_map = {w.key: w for w in g.WALLS}
+    left = wall_map["kitchen_n_left"]
+    assert left.p1[1] == left.p2[1] == g.DUCTS["duct_top"][1][1]
+    assert left.far == 105
+    opening = box(g.KITCHEN_OPENING_START + 1, 4261, g.KITCHEN_SCREEN_START - 1, g.Y_HALL - 1)
+    assert walls.intersection(opening).is_empty
+    assert opening.difference(rooms).is_empty
+    assert Polygon(g.ROOMS["26-32"]["poly"]).covers(box(7200, 4100, 8000, 4365))
+    print("Verified: unchanged baseline, office 1.86–1.88 m / 8.0 m², kitchen 16.5 m²;")
+    print("office partition solid; open kitchen 1275 mm, screen 825 mm, hall niche; ducts unchanged.")
 
 
 if __name__ == "__main__":
