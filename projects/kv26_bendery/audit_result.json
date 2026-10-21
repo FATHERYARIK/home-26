@@ -292,7 +292,7 @@
       "ok": true
     },
     {
-      "check": "zone 26-32: outline and BTI area",
+      "check": "zone 26-32: outline and declared model area",
       "ok": true
     },
     {
@@ -300,7 +300,7 @@
       "ok": true
     },
     {
-      "check": "zone 26-33: outline and BTI area",
+      "check": "zone 26-33: outline and declared model area",
       "ok": true
     },
     {
@@ -308,7 +308,7 @@
       "ok": true
     },
     {
-      "check": "zone 26-34: outline and BTI area",
+      "check": "zone 26-34: outline and declared model area",
       "ok": true
     },
     {
@@ -316,7 +316,7 @@
       "ok": true
     },
     {
-      "check": "zone 26-35: outline and BTI area",
+      "check": "zone 26-35: outline and declared model area",
       "ok": true
     },
     {
@@ -324,7 +324,7 @@
       "ok": true
     },
     {
-      "check": "zone 36: outline and BTI area",
+      "check": "zone 36: outline and declared model area",
       "ok": true
     },
     {
@@ -332,7 +332,7 @@
       "ok": true
     },
     {
-      "check": "zone 37: outline and BTI area",
+      "check": "zone 37: outline and declared model area",
       "ok": true
     },
     {
@@ -340,7 +340,7 @@
       "ok": true
     },
     {
-      "check": "zone 38: outline and BTI area",
+      "check": "zone 38: outline and declared model area",
       "ok": true
     },
     {
@@ -358,7 +358,7 @@
       "bti_m2": 14.7
     },
     "26-34": {
-      "model_m2": 9.9724,
+      "model_m2": 9.54460116,
       "bti_m2": 10.0
     },
     "26-35": {
@@ -376,6 +376,12 @@
     "38": {
       "model_m2": 4.34675,
       "bti_m2": 4.3
+    }
+  },
+  "bti_area_discrepancies": {
+    "26-34": {
+      "model_m2": 9.54460116,
+      "bti_m2": 10.0
     }
   },
   "failures": [],

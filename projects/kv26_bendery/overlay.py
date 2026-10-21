@@ -7,13 +7,12 @@ source/overlay.png (весь план) и source/overlay_<n>.png (фрагмен
 
 from __future__ import annotations
 
-from PIL import Image, ImageDraw
-from shapely.geometry import Polygon
-from shapely.ops import unary_union
-
 import geometry as g
 from build import frame, offset_along, quad
+from PIL import Image, ImageDraw
 from rectify import OUT, mm_to_img
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
 
 HERE = OUT.parent
 PARTS = {

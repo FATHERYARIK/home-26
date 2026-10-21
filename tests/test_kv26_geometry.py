@@ -16,9 +16,19 @@ WALLS = {w.key: w for w in g.WALLS}
 
 
 @pytest.mark.parametrize("num", list(g.ROOMS))
-def test_room_area_matches_bti(num):
+def test_room_area_matches_declared_geometry(num):
     r = g.ROOMS[num]
-    assert round(Polygon(r["poly"]).area / 1e6, 1) == r["area"]
+    assert round(Polygon(r["poly"]).area / 1e6, 1) == r.get("model_area", r["area"])
+
+
+def test_equal_kitchen_partitions_and_explicit_bti_conflict():
+    target = thickness(WALLS["kitchen_n"])[0]
+    assert thickness(WALLS["dining_kitchen"]) == pytest.approx((target, target), abs=0.01)
+    differences = {
+        num for num, r in g.ROOMS.items() if round(Polygon(r["poly"]).area / 1e6, 1) != r["area"]
+    }
+    assert differences == {"26-34"}
+    assert g.ROOMS["26-34"]["area"] == 10.0  # исходный БТИ не переписывается
 
 
 def test_walls_fill_outline_and_stay_out_of_rooms():

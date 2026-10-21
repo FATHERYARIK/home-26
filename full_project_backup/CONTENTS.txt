@@ -154,10 +154,13 @@
 .venv/lib/python3.12/site-packages/PIL/__pycache__/Image.cpython-312.pyc
 .venv/lib/python3.12/site-packages/PIL/__pycache__/ImageChops.cpython-312.pyc
 .venv/lib/python3.12/site-packages/PIL/__pycache__/ImageColor.cpython-312.pyc
+.venv/lib/python3.12/site-packages/PIL/__pycache__/ImageDraw.cpython-312.pyc
 .venv/lib/python3.12/site-packages/PIL/__pycache__/ImageFile.cpython-312.pyc
+.venv/lib/python3.12/site-packages/PIL/__pycache__/ImageFont.cpython-312.pyc
 .venv/lib/python3.12/site-packages/PIL/__pycache__/ImageMode.cpython-312.pyc
 .venv/lib/python3.12/site-packages/PIL/__pycache__/ImagePalette.cpython-312.pyc
 .venv/lib/python3.12/site-packages/PIL/__pycache__/ImageSequence.cpython-312.pyc
+.venv/lib/python3.12/site-packages/PIL/__pycache__/ImageText.cpython-312.pyc
 .venv/lib/python3.12/site-packages/PIL/__pycache__/JpegImagePlugin.cpython-312.pyc
 .venv/lib/python3.12/site-packages/PIL/__pycache__/JpegPresets.cpython-312.pyc
 .venv/lib/python3.12/site-packages/PIL/__pycache__/PaletteFile.cpython-312.pyc
@@ -3251,6 +3254,7 @@ projects/.DS_Store
 projects/kv26_bendery/BTI_REVIEW.md
 projects/kv26_bendery/__pycache__/build.cpython-312.pyc
 projects/kv26_bendery/__pycache__/geometry.cpython-312.pyc
+projects/kv26_bendery/__pycache__/rectify.cpython-312.pyc
 projects/kv26_bendery/audit_before.json
 projects/kv26_bendery/audit_live.py
 projects/kv26_bendery/audit_result.json
@@ -3262,6 +3266,7 @@ projects/kv26_bendery/kv26.bpn
 projects/kv26_bendery/kv26.pln
 projects/kv26_bendery/kv26.pln.lck
 projects/kv26_bendery/kv26_before_bti_fix.pln
+projects/kv26_bendery/match_kitchen_partition.py
 projects/kv26_bendery/measure.py
 projects/kv26_bendery/overlay.py
 projects/kv26_bendery/preview_3d_north.png

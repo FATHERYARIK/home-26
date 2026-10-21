@@ -33,8 +33,9 @@ def main() -> int:
     ok = True
     for num, r in g.ROOMS.items():
         area = Polygon(r["poly"]).area / 1e6
-        flag = "OK" if round(area, 1) == r["area"] else "!!"
-        ok &= flag == "OK"
+        matches_model = round(area, 1) == r.get("model_area", r["area"])
+        flag = "OK" if round(area, 1) == r["area"] else "БТИ≠"
+        ok &= matches_model
         print(f"{flag} {num:6} {r['name']:15} {area:6.2f} м² (БТИ {r['area']})")
 
     missing = target.difference(model)

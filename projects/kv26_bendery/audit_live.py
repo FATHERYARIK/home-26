@@ -105,20 +105,27 @@ def main():
         target = Polygon([(x * 0.001, y * 0.001) for x, y in room["poly"]])
         areas[num] = {"model_m2": actual.area, "bti_m2": room["area"]}
         check(
-            f"zone {num}: outline and BTI area",
+            f"zone {num}: outline and declared model area",
             actual.symmetric_difference(target).area < 0.00001
-            and round(actual.area, 1) == room["area"],
+            and round(actual.area, 1) == room.get("model_area", room["area"]),
         )
     check("slabs: floor, ceiling, balcony", len(data["Slab"]) == 3)
     report = {
         "project": info,
         "checks": checks,
         "areas": areas,
+        "bti_area_discrepancies": {
+            num: values
+            for num, values in areas.items()
+            if round(values["model_m2"], 1) != values["bti_m2"]
+        },
         "failures": failures,
         "scope": "Element parameters, not GDL symbol or wall-hole dimensions",
     }
     (HERE / "audit_result.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print(f"{len(checks) - len(failures)}/{len(checks)} checks passed")
+    for num, values in report["bti_area_discrepancies"].items():
+        print(f"BTI MISMATCH {num}: model {values['model_m2']:.3f}, BTI {values['bti_m2']} m2")
     for failure in failures:
         print("FAIL", failure)
     return bool(failures)
