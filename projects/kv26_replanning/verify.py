@@ -33,6 +33,8 @@ def main():
     assert not any(d.wall == "dining_kitchen" for d in g.DOORS)
     entry = [d for d in g.DOORS if d.wall == "dining_n"]
     assert len(entry) == 1 and entry[0].leaf and entry[0].b - entry[0].a == 800
+    assert entry[0].b == g.DINING_RIGHT[1][0] - 200
+    assert entry[0].hinge == "high" and entry[0].swing == "low"
     assert g.X_DINING_LEFT < entry[0].a < entry[0].b < g.DINING_RIGHT[1][0]
     assert g.DUCTS == existing.DUCTS
     assert g.SHAFT == existing.SHAFT

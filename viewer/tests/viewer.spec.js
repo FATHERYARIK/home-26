@@ -4,6 +4,9 @@ test('2D: variants, room selection, dimensions, zoom and keyboard',async({page})
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('/');await expect(page.locator('.room-row')).toHaveCount(7);
   await expect(page.locator('#project-title')).toHaveText('Перепланировка');
+  const entry=await page.evaluate(()=>window.viewerData.openings.find(o=>o.mark==='Д7'));
+  expect(entry.a[0]).toBeCloseTo(6.14,5);expect(entry.b[0]).toBeCloseTo(6.94,5);
+  expect(entry.hinge[0]).toBeCloseTo(6.94,5);expect(entry.opened[1]).toBeGreaterThan(entry.hinge[1]);
   await expect(page.locator('.room-row[data-room="26-34"]')).toContainText('8,6');
   await page.locator('.room-row[data-room="26-34"]').click();
   await expect(page.locator('#detail-name')).toHaveText('Кабинет');
