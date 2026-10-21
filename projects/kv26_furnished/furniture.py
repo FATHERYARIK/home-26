@@ -180,6 +180,15 @@ part(o,.03,.02,.1,2.12,1.76,.23,'oak');part(o,.04,.025,.33,2.04,1.75,.22,'white'
 part(o,.04,.04,.55,1.48,1.72,.055,'linen','rounded');part(o,.08,.04,.605,.52,1.72,.035,'sage')
 part(o,2.12,-.02,.15,.08,1.84,.78,'oak','rounded')
 for y in [.13,.98]:part(o,1.57,y,.55,.44,.68,.14,'cream','rounded')
+# Overall bed envelope is exactly 1800 × 2000 mm, including the schematic frame.
+xmin=min(p['x'] for p in o['parts']);xmax=max(p['x']+p['w'] for p in o['parts'])
+ymin=min(p['y'] for p in o['parts']);ymax=max(p['y']+p['d'] for p in o['parts'])
+for p in o['parts']:
+    p['x']=round((p['x']-xmin)*2.0/(xmax-xmin),4);p['w']=round(p['w']*2.0/(xmax-xmin),4)
+    p['y']=round((p['y']-ymin)*1.8/(ymax-ymin),4);p['d']=round(p['d']*1.8/(ymax-ymin),4)
+o['footprints']=[[[o['x'],o['y']],[o['x']+2.0,o['y']],[o['x']+2.0,o['y']+1.8],[o['x'],o['y']+1.8]]]
+o['w']=2.0
+o['name']='Кровать — габарит 1800 × 2000 мм'
 cabinet('bedroom-wardrobe','Шкаф напротив балкона 2750 × 600','26-35',.15,3.84,2.75,.6,2.4,'cream')
 # One shallow stepped composition along the headboard wall, clear of the balcony leaf.
 o=item('bedside','Низкая тумбочка справа от кровати','26-35','cabinet',4.32,1.05,.30,.32,.525)
@@ -273,7 +282,7 @@ shift('office-console',-.07)
 shift('office-tv',-.05)
 shift('office-pouf',.04)
 shift('cat-litter',-.05,.13)
-shift('bed',.07,.25)
+shift('bed',.27,.25)
 shift('bedroom-art',0,.25)
 shift('bedroom-wardrobe',-.14,.035)
 for id in ['bedroom-desk','bedroom-monitor','bedroom-lamp']:shift(id,0,-.05)
@@ -379,6 +388,7 @@ def validate():
     assert box(*(v/1000 for v in g.DUCTS['duct_bottom'][1])).contains(Polygon([(connection['point'][0]-.005,connection['point'][1]-.005),(connection['point'][0]+.005,connection['point'][1]-.005),(connection['point'][0],connection['point'][1]+.005)]))
     shoes=by_id['hall-shoes'];assert shoes['x']-wardrobe['x']-wardrobe['w']>=1.0
     assert by_id['hall-coats']['y']==shoes['y']
+    assert by_id['bed']['w']==2.0 and by_id['bed']['d']==1.8
     # Rear faces meet the measured room boundaries, with small fitting gaps.
     assert .009<=4.63-(by_id['bed']['x']+by_id['bed']['w'])<=.021
     assert .009<=3.97-(sofa['y']+sofa['d'])<=.021
