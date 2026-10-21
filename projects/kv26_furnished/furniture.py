@@ -99,13 +99,14 @@ for id,x,y,w,d in [('duct-east',10.86,1.52,.22,2.42),('duct-cross',8.91,3.74,2.1
     part(o,0,0,2.42,w,d,.18,'cream')
 
 
-# Independent conceptual flue from the gas water heater to the existing shaft block.
-o=item('boiler-flue','Труба газовой колонки к блоку — отдельный канал','26-33','flue',8.95,.63,2.08,3.40,.30,False,'Условная трасса к существующему блоку; назначение канала, подключение и ревизии должен подтвердить специалист. С вытяжкой не объединена.')
-part(o,1.96,0,2.16,.12,.12,.18,'metal','round')
-part(o,1.96,.06,2.22,.12,3.34,.12,'metal','frontRound')
-part(o,0,3.28,2.22,2.08,.12,.12,'metal','pipeX')
-part(o,1.95,-.01,2.21,.14,.14,.14,'metal','sphere')
-part(o,1.95,3.27,2.21,.14,.14,.14,'metal','sphere')
+# Owner-confirmed destination: the existing shaft behind the kitchen TV.
+o=item('boiler-flue','Труба котла к воздуховоду за телевизором','26-33','flue',8.69,.21,2.34,.54,.30,False,'По уточнению владельца трасса идёт к коробу за ТВ у окна. Назначение конкретного канала, узел подключения и ревизии предварительные; с кухонной вытяжкой не объединена.')
+o['connection']={'duct':'duct_bottom','point':[8.75,.27,2.28],'destination_confirmed_by_owner':True,'channel_verified':False}
+part(o,2.22,.42,2.16,.12,.12,.18,'metal','round')
+part(o,0,.42,2.22,2.34,.12,.12,'metal','pipeX')
+part(o,0,0,2.22,.12,.48,.12,'metal','frontRound')
+part(o,2.21,.41,2.21,.14,.14,.14,'metal','sphere')
+part(o,-.01,.41,2.21,.14,.14,.14,'metal','sphere')
 
 # TV on the duct near facade. 77-inch screen overhangs duct width, not the window.
 o=item('tv','Телевизор 77″','26-33','tv',7.4625,.35,1.705,.065,.96,False,'Условное крепление к коробу: основание и допустимую нагрузку проверить.')
@@ -361,6 +362,8 @@ def validate():
     assert by_id['bath']['d']==1.6 and by_id['bath']['w']==.75 and by_id['bath']['x']>8
     assert by_id['bedroom-desk']['y']<.1 and by_id['vanity']['y']<.1
     assert 'boiler-flue' in by_id
+    connection=by_id['boiler-flue']['connection'];assert connection['duct']=='duct_bottom'
+    assert box(*(v/1000 for v in g.DUCTS['duct_bottom'][1])).contains(Polygon([(connection['point'][0]-.005,connection['point'][1]-.005),(connection['point'][0]+.005,connection['point'][1]-.005),(connection['point'][0],connection['point'][1]+.005)]))
     shoes=by_id['hall-shoes'];assert shoes['x']-wardrobe['x']-wardrobe['w']>=1.0
     assert by_id['hall-coats']['y']==shoes['y']
     # Rear faces meet the measured room boundaries, with small fitting gaps.

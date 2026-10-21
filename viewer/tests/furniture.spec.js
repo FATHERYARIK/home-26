@@ -12,7 +12,7 @@ test('furniture: all requested zones, clear aisles and safe room spawn points',(
   const byId=Object.fromEntries(data.furniture.items.map(o=>[o.id,o]));
   expect(byId['hall-niche'].d).toBe(2);expect(byId['hall-niche'].h).toBe(2.6);expect(byId['hall-niche'].w).toBe(.75);
   expect(byId.bath.d).toBe(1.6);expect(byId.bath.w).toBe(.75);expect(byId['bedroom-desk'].y).toBeLessThan(.1);
-  expect(byId['vanity'].y).toBeLessThan(.1);expect(byId['boiler-flue']).toBeTruthy();
+  expect(byId['vanity'].y).toBeLessThan(.1);expect(byId['boiler-flue'].connection.duct).toBe('duct_bottom');
   expect(byId['office-desk'].d).toBe(1.4);expect(byId['office-desk'].w).toBe(.6);
   expect(data.furniture.items.filter(o=>o.kind==='ceiling')).toHaveLength(7);
   expect(data.furniture.items.filter(o=>o.kind==='ceiling-light')).toHaveLength(10);
