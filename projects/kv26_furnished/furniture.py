@@ -135,7 +135,7 @@ o=item('laundry','Стиральная и сушильная машины в к�
 for z in [.08,.94]:
     part(o,0,0,z,.65,.68,.82,'white','rounded');part(o,.1,-.018,z+.17,.45,.028,.45,'dark','frontRound');part(o,.15,-.035,z+.22,.35,.02,.35,'metal','frontRound');part(o,.05,-.02,z+.69,.55,.025,.06,'stone')
 part(o,0,0,.9,.65,.68,.04,'oak')
-cabinet('laundry-tower','Высокий хозяйственный шкаф','36',3.99,5.91,.6,.68,2.4,'cream')
+cabinet('laundry-tower','Высокий хозяйственный шкаф','36',3.92,5.94,.7,.68,2.4,'cream')
 
 # Office: desk along the west wall, separate lounge / console corner.
 desk('office-desk','Стол вдоль боковой стены 1400 × 600','26-34',5.20,.55,.6,1.4)
@@ -209,6 +209,40 @@ o=item('office-plant','Зелень на столе кабинета','26-34','p
 part(o,0,0,.76,.16,.16,.14,'clay','round');part(o,-.025,-.025,.9,.21,.21,.23,'sage','sphere')
 
 
+# Final wall alignment: 10–20 mm furniture gaps, appliance service gaps retained.
+def shift(id,dx=0,dy=0):
+    o=next(o for o in items if o['id']==id)
+    o['x']=round(o['x']+dx,4);o['y']=round(o['y']+dy,4)
+    o['footprints']=[[[round(x+dx,4),round(y+dy,4)] for x,y in ring] for ring in o['footprints']]
+
+for id in ['office-desk','office-monitor','office-lamp','office-plant','office-chair']:
+    shift(id,-.07,-.54)
+shift('office-shelf',-.05,-.54)
+shift('office-bookcase',-.07,.25)
+shift('office-media',-.07)
+shift('office-console',-.07)
+shift('office-tv',-.05)
+shift('office-pouf',.04)
+shift('cat-litter',-.05,.13)
+shift('bed',.07)
+shift('bedroom-wardrobe',-.14,.035)
+for id in ['bedroom-desk','bedroom-monitor','bedroom-lamp']:shift(id,0,-.05)
+shift('bedroom-chair',0,-.05)
+for id in ['vanity','vanity-chair','vanity-lamp']:shift(id,0,-.07)
+shift('vanity-mirror',0,-.015)
+shift('cat-scratcher',-.34)
+shift('cat-water',-1.44,.37)
+shift('sofa',-.10,.11)
+shift('tv',0,-.01)
+shift('media',0,-.06)
+shift('cat-food',-.095)
+shift('hall-bench',-.04,-.005)
+shift('hall-niche',0,.015)
+shift('laundry',-.024,.03)
+shift('bath',.025,.115)
+shift('bath-vanity',-.035)
+shift('bath-tower',-.035,.005)
+
 # Matte ceilings follow the room outline; native layer can be enabled separately.
 for room,r in g.ROOMS.items():
     poly=Polygon([(x/1000,y/1000) for x,y in r['poly']])
@@ -278,10 +312,17 @@ def validate():
     assert 0<window.b/1000-(counter['x']+top['x'])<.08
     assert counter['y']<.02
     wardrobe=by_id['hall-niche'];assert wardrobe['d']==2.0 and wardrobe['w']==.75 and wardrobe['h']==2.6
-    assert wardrobe['x']==9.07 and wardrobe['y']==5.8
+    assert wardrobe['x']==9.07 and wardrobe['y']==5.815
     assert by_id['bath']['d']==1.7 and by_id['bath']['w']==.75 and by_id['bath']['x']>8
     assert by_id['bedroom-desk']['y']<.1 and by_id['vanity']['y']<.1
     assert 'boiler-flue' in by_id
+    # Rear faces meet the measured room boundaries, with small fitting gaps.
+    assert .009<=4.63-(by_id['bed']['x']+by_id['bed']['w'])<=.021
+    assert .009<=3.97-(sofa['y']+sofa['d'])<=.021
+    assert .009<=by_id['office-desk']['x']-5.12<=.021
+    assert .009<=by_id['office-desk']['y']<=.021
+    assert .009<=8.965-(by_id['bath']['x']+by_id['bath']['w'])<=.021
+    assert .009<=7.805-(by_id['bath']['y']+by_id['bath']['d'])<=.021
 
     assert max(x for poly in sofa['footprints'] for x,y in poly)<=g.X_DUCT_R/1000
     assert table['w']<=.6 and table['d']>table['w']
