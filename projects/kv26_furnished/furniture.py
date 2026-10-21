@@ -128,6 +128,26 @@ o=cabinet('hall-niche','Шкаф в нише у входа 2000 × 750 × 2600',
 o['notes']='На всю глубину ниши, вдоль стены ванной, до потолка; фактические размеры перед изготовлением проверить.'
 o=item('mirror-hall','Большое зеркало — видно из коридора','26-32','mirror',11.095,4.75,.045,1.4,2.0,False)
 part(o,0,0,.2,.045,1.4,2.,'oak');part(o,-.008,.035,.235,.012,1.33,1.93,'metal')
+# Everyday arrival zone on the east wall, opposite the built-in wardrobe.
+o=item('hall-shoes','Обувница напротив шкафа 1200 × 290 мм','26-32','cabinet',10.85,6.42,.29,1.2,.87,notes='Неглубокая обувница с откидными фасадами; напротив шкафа остаётся около метра прохода.')
+part(o,.015,0,.08,.275,1.2,.75,'cream')
+for y in [.012,.612]:
+    for z in [.12,.48]:
+        part(o,-.008,y,z,.025,.576,.325,'cream')
+        part(o,-.025,y+.09,z+.27,.018,.38,.012,'metal')
+part(o,-.01,-.005,.83,.30,1.21,.04,'oak')
+o=item('hall-coats','Панель для повседневных курток и полка','26-32','coatrack',10.91,6.42,.23,1.2,1.30,False,'Настенная панель над обувницей с четырьмя крючками и верхней полкой. Ежедневные куртки доступны сразу у входа; зеркало сохранено рядом.')
+part(o,.19,0,.98,.04,1.2,1.27,'oak')
+for y in [.12,.42,.72,1.02]:
+    part(o,.13,y,1.78,.065,.022,.018,'dark')
+    part(o,.13,y,1.78,.018,.022,.055,'dark')
+part(o,0,0,2.18,.23,1.2,.03,'oak')
+# Two schematic jackets hang over the cabinet, clear of the walking route.
+for y,color in [(.18,'sage'),(.72,'clay')]:
+    part(o,.045,y,1.10,.14,.28,.60,color,'rounded')
+    for sleeve in [y-.055,y+.275]:part(o,.07,sleeve,1.28,.10,.065,.36,color,'rounded')
+    part(o,.035,y+.135,1.12,.008,.01,.51,'metal')
+
 o=item('hall-bench','Банкетка в небольшой нише у кухни','26-32','bench',7.16,4.09,.86,.32,.45)
 part(o,0,0,.1,.86,.32,.25,'oak');part(o,0,0,.35,.86,.32,.1,'linen','rounded')
 # Corridor laundry stack at far end: no narrowing along bedroom-to-hall passage.
@@ -341,6 +361,8 @@ def validate():
     assert by_id['bath']['d']==1.6 and by_id['bath']['w']==.75 and by_id['bath']['x']>8
     assert by_id['bedroom-desk']['y']<.1 and by_id['vanity']['y']<.1
     assert 'boiler-flue' in by_id
+    shoes=by_id['hall-shoes'];assert shoes['x']-wardrobe['x']-wardrobe['w']>=1.0
+    assert by_id['hall-coats']['y']==shoes['y']
     # Rear faces meet the measured room boundaries, with small fitting gaps.
     assert .009<=4.63-(by_id['bed']['x']+by_id['bed']['w'])<=.021
     assert .009<=3.97-(sofa['y']+sofa['d'])<=.021
