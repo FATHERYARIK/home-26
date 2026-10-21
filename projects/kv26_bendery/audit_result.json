@@ -44,11 +44,19 @@
       "ok": true
     },
     {
+      "check": "wall corr_w: confirmed gypsum material",
+      "ok": true
+    },
+    {
       "check": "wall corr_w: thickness and height",
       "ok": true
     },
     {
       "check": "wall corr_n: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall corr_n: confirmed gypsum material",
       "ok": true
     },
     {
@@ -68,6 +76,10 @@
       "ok": true
     },
     {
+      "check": "wall dining_n: confirmed gypsum material",
+      "ok": true
+    },
+    {
       "check": "wall dining_n: thickness and height",
       "ok": true
     },
@@ -76,11 +88,19 @@
       "ok": true
     },
     {
+      "check": "wall kitchen_n: confirmed gypsum material",
+      "ok": true
+    },
+    {
       "check": "wall kitchen_n: thickness and height",
       "ok": true
     },
     {
       "check": "wall dining_kitchen: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall dining_kitchen: confirmed gypsum material",
       "ok": true
     },
     {
@@ -100,6 +120,10 @@
       "ok": true
     },
     {
+      "check": "wall wet_s: confirmed gypsum material",
+      "ok": true
+    },
+    {
       "check": "wall wet_s: thickness and height",
       "ok": true
     },
@@ -108,11 +132,19 @@
       "ok": true
     },
     {
+      "check": "wall wc_bath: confirmed gypsum material",
+      "ok": true
+    },
+    {
       "check": "wall wc_bath: thickness and height",
       "ok": true
     },
     {
       "check": "wall bath_e: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall bath_e: confirmed gypsum material",
       "ok": true
     },
     {
@@ -410,6 +442,11 @@
     "bti_with_balcony_m2": 68.8
   },
   "comparison_precision_m2": 0.1,
+  "limitations": [
+    "Partition thicknesses 70/50 mm were rejected by owner and remain unresolved.",
+    "Photo line separation suggests about 150 mm; not a measured thickness.",
+    "Passing checks validates stored geometry and areas, not survey accuracy."
+  ],
   "bti_area_discrepancies": {},
   "failures": [],
   "scope": "Element parameters, not GDL symbol or wall-hole dimensions"

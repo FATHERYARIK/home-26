@@ -167,6 +167,7 @@
 .venv/lib/python3.12/site-packages/PIL/__pycache__/PngImagePlugin.cpython-312.pyc
 .venv/lib/python3.12/site-packages/PIL/__pycache__/PpmImagePlugin.cpython-312.pyc
 .venv/lib/python3.12/site-packages/PIL/__pycache__/TiffTags.cpython-312.pyc
+.venv/lib/python3.12/site-packages/PIL/__pycache__/WebPImagePlugin.cpython-312.pyc
 .venv/lib/python3.12/site-packages/PIL/__pycache__/__init__.cpython-312.pyc
 .venv/lib/python3.12/site-packages/PIL/__pycache__/_binary.cpython-312.pyc
 .venv/lib/python3.12/site-packages/PIL/__pycache__/_deprecate.cpython-312.pyc

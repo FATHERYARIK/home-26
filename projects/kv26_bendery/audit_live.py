@@ -15,7 +15,7 @@ sys.path.insert(0, str(HERE.parents[1] / "tools"))
 
 import geometry as g
 from ac import AC
-from build import door_flags, offset_along, thickness
+from build import MATERIAL, door_flags, offset_along, thickness
 
 
 def main():
@@ -44,6 +44,12 @@ def main():
 
     check("walls: no duplicate segments", len(data["Wall"]) == len(g.WALLS) + len(g.DUCTS) + 1 + 3)
     check("zones: one per room plus balcony", len(data["Zone"]) == len(g.ROOMS) + 1)
+    materials = {
+        row["name"].strip(): row["attributeId"]
+        for row in ac.tapir("GetAttributesByType", {"attributeType": "BuildingMaterial"})[
+            "attributes"
+        ]
+    }
     owners = {}
     for wall in g.WALLS:
         found = [
@@ -56,6 +62,11 @@ def main():
         if len(found) != 1:
             continue
         element, details = found[0]
+        if wall.kind == "partition":
+            check(
+                f"wall {wall.key}: confirmed gypsum material",
+                details["buildingMaterialId"] == materials[MATERIAL["partition"]],
+            )
         owners[wall.key] = element["elementId"]
         t1, t2 = thickness(wall)
         check(
@@ -141,6 +152,11 @@ def main():
             "bti_with_balcony_m2": g.TOTAL_AREA,
         },
         "comparison_precision_m2": 0.1,
+        "limitations": [
+            "Partition thicknesses 70/50 mm were rejected by owner and remain unresolved.",
+            "Photo line separation suggests about 150 mm; not a measured thickness.",
+            "Passing checks validates stored geometry and areas, not survey accuracy.",
+        ],
         "bti_area_discrepancies": {
             num: values
             for num, values in areas.items()
@@ -151,6 +167,7 @@ def main():
     }
     (HERE / "audit_result.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print(f"{len(checks) - len(failures)}/{len(checks)} checks passed")
+    print("UNRESOLVED: partition thicknesses; see BTI_REVIEW.md")
     for num, values in report["bti_area_discrepancies"].items():
         print(f"BTI MISMATCH {num}: model {values['model_m2']:.3f}, BTI {values['bti_m2']} m2")
     for failure in failures:
