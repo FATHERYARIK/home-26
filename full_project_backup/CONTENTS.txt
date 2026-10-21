@@ -15282,6 +15282,8 @@ viewer/test-results/furnished-bedroom-walk.png
 viewer/test-results/furnished-kitchen-walk.png
 viewer/test-results/furnished-office-walk.png
 viewer/test-results/furnished-plan.png
+viewer/test-results/zefirchik-drive.png
+viewer/test-results/zefirchik-mobile.png
 viewer/tests
 viewer/tests/drive.spec.js
 viewer/tests/furniture.spec.js

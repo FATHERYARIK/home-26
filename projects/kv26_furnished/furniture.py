@@ -181,11 +181,22 @@ part(o,.04,.04,.55,1.48,1.72,.055,'linen','rounded');part(o,.08,.04,.605,.52,1.7
 part(o,2.12,-.02,.15,.08,1.84,.78,'oak','rounded')
 for y in [.13,.98]:part(o,1.57,y,.55,.44,.68,.14,'cream','rounded')
 cabinet('bedroom-wardrobe','Шкаф напротив балкона 2750 × 600','26-35',.15,3.84,2.75,.6,2.4,'cream')
-desk('vanity','Туалетный столик со стороны балкона','26-35',2.2,.08,.8,.42)
-o=item('vanity-chair','Пуф туалетного столика','26-35','stool',2.4,.64,.4,.4,.45)
-legs(o,.4,.4,.38);part(o,0,0,.38,.4,.4,.07,'linen','rounded')
-o=item('vanity-mirror','Зеркало туалетного столика','26-35','mirror',2.25,.025,.7,.025,.7,False)
-part(o,0,0,.95,.7,.025,.7,'oak','rounded');part(o,.025,.026,.975,.65,.008,.65,'metal')
+# One shallow stepped composition along the headboard wall, clear of the balcony leaf.
+o=item('bedside','Низкая тумбочка справа от кровати','26-35','cabinet',4.32,1.05,.30,.32,.525)
+part(o,.018,0,.08,.282,.32,.42,'cream');part(o,0,.008,.12,.018,.304,.36,'cream');part(o,-.001,.08,.40,.003,.16,.008,'dark')
+part(o,0,0,.50,.30,.32,.025,'oak')
+o=item('vanity','Туалетный столик в ступенчатой композиции','26-35','desk',4.32,.32,.30,.72,.78,notes='Подвесная столешница 720 × 300 мм с ящиком; единая линия с тумбочкой и высоким шкафом. Неглубокая конструкция оставляет свободным открывание балконной двери.')
+part(o,.035,0,.68,.265,.72,.06,'cream');part(o,0,0,.74,.30,.72,.04,'oak')
+part(o,0,.02,.68,.018,.68,.06,'cream');part(o,-.001,.30,.70,.003,.12,.012,'metal')
+o=item('vanity-chair','Задвижной пуф туалетного столика','26-35','stool',4.33,.52,.28,.32,.45,notes='В хранении полностью под столиком. Перед открыванием балконной двери задвинуть пуф.')
+legs(o,.28,.32,.38);part(o,0,0,.38,.28,.32,.07,'linen','rounded')
+o=item('vanity-mirror','Зеркало над столиком на стене изголовья','26-35','mirror',4.59,.37,.03,.62,.76,False)
+part(o,0,0,.98,.03,.62,.76,'oak','rounded');part(o,-.008,.025,1.005,.012,.57,.71,'metal')
+o=item('vanity-tower','Высокий шкаф с полками у балкона','26-35','cabinet',4.32,.01,.30,.30,2.6,notes='Продолжение туалетного столика: закрытый низ и открытые верхние полки. Боковина на 30 мм дальше правого края балконного проёма; створка открывается свободно.')
+for y in [0,.282]:part(o,0,y,.08,.30,.018,2.52,'cream')
+part(o,.282,.018,.08,.018,.264,2.52,'cream')
+for z in [.08,.85,1.2,1.55,1.9,2.25,2.575]:part(o,0,.018,z,.282,.264,.025,'oak')
+part(o,0,.025,.12,.018,.25,.69,'cream');part(o,-.001,.22,.40,.003,.012,.14,'metal')
 desk('bedroom-desk','Рабочее место у окна на стене с балконом','26-35',.55,.06,1.45,.6)
 chair('bedroom-chair','26-35',1.0,.9,.55,.55)
 o=item('bedroom-monitor','Монитор у окна','26-35','monitor',1.0,.2,.56,.07,.4,False)
@@ -226,7 +237,7 @@ for x in [.10,.70]:
 o=item('cat-food','Место кормления кота','26-33','cat-food',7.2,.88,.42,.32,.1)
 part(o,0,0,.005,.42,.32,.012,'sand','rounded')
 for x in [.04,.23]:part(o,x,.08,.025,.15,.15,.05,'white','round')
-o=item('cat-water','Вода для кота','26-35','cat-water',1.45,2.73,.24,.24,.12)
+o=item('cat-water','Вода для Зефирчика в тихом углу прихожей','26-32','cat-water',8.45,5.53,.24,.24,.12)
 part(o,0,0,.01,.24,.24,.09,'white','round');part(o,.03,.03,.105,.18,.18,.005,'blue','round')
 o=item('cat-litter','Лоток кота — тихий угол кабинета','26-34','cat-litter',5.18,3.68,.6,.46,.22,notes='Сохранить постоянный доступ: дверь кабинета приоткрыта либо предусмотреть кошачью дверцу.')
 part(o,0,0,.01,.6,.46,.16,'stone','rounded');part(o,.035,.035,.17,.53,.39,.008,'sand','rounded')
@@ -234,7 +245,7 @@ o=item('cat-scratcher','Когтеточка и лежанка у окна','26-
 part(o,0,0,0,.52,.52,.05,'oak','rounded');part(o,.19,.19,.05,.14,.14,.85,'sand','round');part(o,.03,.03,.9,.46,.46,.12,'linen','rounded')
 
 # Small accessories, all on supporting surfaces.
-for id,room,x,y,z in [('office-lamp','26-34',5.45,.62,.76),('bedroom-lamp','26-35',.65,.2,.76),('vanity-lamp','26-35',2.8,.16,.76)]:
+for id,room,x,y,z in [('office-lamp','26-34',5.45,.62,.76),('bedroom-lamp','26-35',.65,.2,.76),('vanity-lamp','26-35',4.41,.83,.78)]:
     o=item(id,'Настольный светильник',room,'lamp',x,y,.14,.14,.4,False)
     part(o,0,0,z,.14,.14,.025,'dark','round');part(o,.06,.06,z+.025,.02,.02,.26,'dark');part(o,-.03,-.03,z+.28,.2,.2,.11,'sand','round')
 
@@ -262,14 +273,12 @@ shift('office-console',-.07)
 shift('office-tv',-.05)
 shift('office-pouf',.04)
 shift('cat-litter',-.05,.13)
-shift('bed',.07)
+shift('bed',.07,.25)
+shift('bedroom-art',0,.25)
 shift('bedroom-wardrobe',-.14,.035)
 for id in ['bedroom-desk','bedroom-monitor','bedroom-lamp']:shift(id,0,-.05)
 shift('bedroom-chair',0,-.05)
-for id in ['vanity','vanity-chair','vanity-lamp']:shift(id,0,-.07)
-shift('vanity-mirror',0,-.015)
 shift('cat-scratcher',-.34)
-shift('cat-water',-1.44,.37)
 shift('sofa',-.10,.11)
 shift('tv',-.25,-.01)
 shift('media',-.25,-.06)
@@ -339,7 +348,7 @@ def validate():
     for a,pa in footprints.items():
         for b,pb in footprints.items():
             if a<b and pa.intersection(pb).area>=.001:
-                if (a=='dining' and b.startswith('dining-chair')) or (b=='dining' and a.startswith('dining-chair')):
+                if (a=='dining' and b.startswith('dining-chair')) or (b=='dining' and a.startswith('dining-chair')) or {a,b}=={'vanity','vanity-chair'}:
                     oa=next(o for o in items if o['id']==a);ob=next(o for o in items if o['id']==b)
                     # Seats are partly tucked under the tabletop, clear of its legs.
                     for p in oa['parts']:
@@ -360,7 +369,11 @@ def validate():
     wardrobe=by_id['hall-niche'];assert wardrobe['d']==2.0 and wardrobe['w']==.75 and wardrobe['h']==2.6
     assert wardrobe['x']==9.07 and wardrobe['y']==5.815
     assert by_id['bath']['d']==1.6 and by_id['bath']['w']==.75 and by_id['bath']['x']>8
-    assert by_id['bedroom-desk']['y']<.1 and by_id['vanity']['y']<.1
+    assert by_id['bedroom-desk']['y']<.1
+    assert all(by_id[id]['x']==4.32 for id in ['bedside','vanity','vanity-tower'])
+    assert by_id['bedside']['h']<by_id['vanity']['h']<by_id['vanity-tower']['h']
+    assert by_id['cat-water']['room']=='26-32'
+    assert min(by_id[id]['x']+p['x'] for id in ['bedside','vanity','vanity-chair','vanity-tower'] for p in by_id[id]['parts'])>=4.318
     assert 'boiler-flue' in by_id
     connection=by_id['boiler-flue']['connection'];assert connection['duct']=='duct_bottom'
     assert box(*(v/1000 for v in g.DUCTS['duct_bottom'][1])).contains(Polygon([(connection['point'][0]-.005,connection['point'][1]-.005),(connection['point'][0]+.005,connection['point'][1]-.005),(connection['point'][0],connection['point'][1]+.005)]))
