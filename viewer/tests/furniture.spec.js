@@ -9,6 +9,14 @@ test('furniture: all requested zones, clear aisles and safe room spawn points',(
   for(const id of ['fridge','oven','sink','dishwasher','prep','upper-a','boiler','meter','tv','sofa','dining','hall-niche','mirror-hall','office-desk','bed','bedroom-wardrobe','vanity','bedroom-desk','toilet','wc-basin','bath','bath-tower','bath-vanity','laundry','laundry-tower','cat-food','cat-water','cat-litter','cat-scratcher'])expect(ids.has(id),id).toBe(true);
   for(const [room,spawn] of Object.entries(data.furniture.spawns))expect(canStand(data,spawn.point[0],-spawn.point[1]),room).toBe(true);
   const sofa=data.furniture.items.find(o=>o.id==='sofa'),table=data.furniture.items.find(o=>o.id==='dining'),tv=data.furniture.items.find(o=>o.id==='tv');
+  const byId=Object.fromEntries(data.furniture.items.map(o=>[o.id,o]));
+  expect(byId['hall-niche'].d).toBe(2);expect(byId['hall-niche'].h).toBe(2.6);expect(byId['hall-niche'].w).toBe(.75);
+  expect(byId.bath.d).toBe(1.7);expect(byId.bath.w).toBe(.75);expect(byId['bedroom-desk'].y).toBeLessThan(.1);
+  expect(byId['vanity'].y).toBeLessThan(.1);expect(byId['boiler-flue']).toBeTruthy();
+  const windowOpening=data.openings.find(o=>o.mark==='ОК4');
+  expect(Math.max(windowOpening.a[0],windowOpening.b[0])).toBeCloseTo(10.635);
+  for(const o of data.furniture.items.filter(o=>o.id.startsWith('dining-chair')))expect(o.h).toBeLessThan(.6);
+
   expect(Math.max(...sofa.footprints.flat().map(p=>p[0]))).toBeLessThanOrEqual(9.085);
   expect(table.w).toBe(.45);expect(table.d).toBe(1.2);expect(table.x).toBeGreaterThan(tv.x+tv.w);
   expect(canStand(data,8.6,-3.35)).toBe(false); // sofa
@@ -20,7 +28,7 @@ test('furniture: all requested zones, clear aisles and safe room spawn points',(
 
 test('furnished 2D / 3D, furniture toggle, room walks and downloadable model',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('/?project=furnished');await expect(page.locator('.furniture-item')).toHaveCount(54);
+  await page.goto('/?project=furnished');await expect(page.locator('.furniture-item')).toHaveCount(55);
   await page.screenshot({path:'test-results/furnished-plan.png',fullPage:true});
   await page.locator('#mode-3d').click();await page.waitForFunction(()=>window.modelReady===true);
   await expect(page.locator('#model-fallback')).toBeHidden();

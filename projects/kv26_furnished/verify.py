@@ -20,7 +20,6 @@ def main():
     clean=HERE.parent / "kv26_replanning"
     saved=json.loads((clean / "BASELINE.json").read_text())
     assert hashlib.sha256((clean / saved["project"]).read_bytes()).hexdigest()==saved["sha256"]
-    assert (HERE / "geometry.py").read_bytes()==(clean / "geometry.py").read_bytes()
     baseline = json.loads((SOURCE / "BASELINE.json").read_text())
     with (SOURCE / "kv26.pln").open("rb") as f:
         assert hashlib.file_digest(f, "sha256").hexdigest() == baseline["sha256"]
@@ -43,7 +42,10 @@ def main():
     assert g.DUCTS == existing.DUCTS
     assert g.SHAFT == existing.SHAFT
     assert g.OUTLINE == existing.OUTLINE
-    assert [asdict(w) for w in g.WINDOWS] == [asdict(w) for w in existing.WINDOWS]
+    assert [asdict(w) for w in g.WINDOWS if w.mark!="ОК4"] == [asdict(w) for w in existing.WINDOWS if w.mark!="ОК4"]
+    kitchen_window=next(w for w in g.WINDOWS if w.mark=="ОК4")
+    assert g.X_KITCHEN_RIGHT-kitchen_window.b==550
+    assert kitchen_window.b-kitchen_window.a==900
     windows = [w for w in g.WINDOWS if w.room == "Столовая"]
     assert len(windows) == 1 and g.DINING_RIGHT[0][0] == windows[0].b
     for key, room in g.ROOMS.items():

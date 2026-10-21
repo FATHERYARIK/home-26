@@ -42,9 +42,9 @@ export function buildFurniture(data){
     root.position.set(item.x,0,-item.y);group.add(root);
     for(const p of item.parts){
       let geometry;
-      if(p.shape==='round'||p.shape==='frontRound'){
+      if(p.shape==='round'||p.shape==='frontRound'||p.shape==='pipeX'){
         geometry=new THREE.CylinderGeometry(.5,.5,1,28);
-        if(p.shape==='frontRound')geometry.rotateX(Math.PI/2);
+        if(p.shape==='frontRound')geometry.rotateX(Math.PI/2);if(p.shape==='pipeX')geometry.rotateZ(Math.PI/2);
         geometry.scale(p.w,p.h,p.d);
       }else if(p.shape==='sphere')geometry=new THREE.SphereGeometry(.5,16,12).scale(p.w,p.h,p.d);
       else if(p.shape==='rounded')geometry=new RoundedBoxGeometry(p.w,p.h,p.d,3,Math.min(.045,p.w*.18,p.h*.18,p.d*.18));

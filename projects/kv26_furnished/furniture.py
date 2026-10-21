@@ -35,6 +35,8 @@ def cabinet(id,name,room,x,y,w,d,h=2.4,color='cream',front='south'):
             a=w/n;part(o,i*a+.008,-.008,.12,a-.016,.025,h-.15,color);part(o,(i+.86)*a,-.034,h*.5,.012,.018,.16,'dark')
         else:
             a=d/n;part(o,-.008,i*a+.008,.12,.025,a-.016,h-.15,color);part(o,-.033,(i+.86)*a,h*.5,.018,.012,.16,'dark')
+    if front=='east':
+        for p in o['parts']:p['x']=round(w-p['x']-p['w'],4)
     return o
 
 def desk(id,name,room,x,y,w,d,front='north'):
@@ -55,11 +57,11 @@ def chair(id,room,x,y,w=.48,d=.5,front='south'):
 
 # Kitchen: right wall, continuous base units, eye-level storage, service access.
 for id,name,y,length,kind in [
- ('prep-window','Рабочая поверхность у окна',.45,.5,'prep'),('sink','Мойка',.95,.6,'sink'),
+ ('prep-window','Рабочая поверхность у окна',.015,.935,'prep'),('sink','Мойка',.95,.6,'sink'),
  ('dishwasher','Встроенная посудомойка',1.55,.6,'dishwasher'),('prep','Зона подготовки 600 мм',2.15,.6,'prep'),
  ('oven','Духовой шкаф и варочная панель',2.75,.6,'oven')]:
-    o=cabinet(id,name,'26-33',10.535,y,.6,length,.88,'sage','west');o['kind']=kind
-    part(o,-.025,-.006,.88,.63,length+.012,.035,'stone')
+    o=cabinet(id,name,'26-33',10.605,y,.56,length,.88,'sage','west');o['kind']=kind
+    part(o,-.02,-.006,.88,.6,length+.012,.035,'stone')
     if kind=='sink':
         part(o,.12,.09,.916,.37,.42,.012,'metal','rounded');part(o,.15,.12,.924,.31,.36,.008,'dark','rounded')
         part(o,.47,.27,.92,.025,.025,.25,'metal');part(o,.37,.27,1.145,.12,.025,.025,'metal')
@@ -72,12 +74,12 @@ for id,name,y,length,kind in [
 fridge=cabinet('fridge','Холодильник','26-33',10.485,3.4,.65,.7,2.15,'cream','west')
 part(fridge,-.035,.02,.68,.025,.66,.012,'dark')
 for id,y,d in [('upper-a',1.55,.6),('upper-b',2.15,.6)]:
-    o=item(id,'Навесной шкаф','26-33','upper',10.805,y,.33,d,.72,False)
+    o=item(id,'Навесной шкаф','26-33','upper',10.845,y,.33,d,.72,False)
     part(o,0,0,1.48,.33,d,.72,'cream');part(o,-.01,.02,1.48,.02,d-.04,.7,'cream')
     part(o,-.018,.04,1.48,.015,d-.08,.015,'oak')
 o=item('hood','Вытяжка','26-33','hood',10.71,2.79,.4,.52,.52,False)
 part(o,0,0,1.58,.4,.52,.1,'metal');part(o,.17,.14,1.68,.2,.24,.55,'cream')
-o=item('boiler','Котёл у окна — условное место','26-33','boiler',10.82,.47,.3,.44,.75,False,'Подбор по паспорту прибора; отдельный дымоход и доступ для обслуживания.')
+o=item('boiler','Газовая колонка у окна — условное место','26-33','boiler',10.82,.47,.3,.44,.75,False,'Подбор по паспорту прибора; отдельный дымоход и доступ для обслуживания.')
 part(o,0,0,1.3,.3,.44,.75,'white','rounded');part(o,-.012,.11,1.46,.015,.22,.12,'dark')
 o=item('meter','Шкаф счётчика — сервисный доступ','26-33','meter',10.8,1.03,.33,.44,.6,False,'Вентилируемый съёмный фасад; положение счётчика уточнить.')
 part(o,0,0,1.62,.33,.44,.6,'oak')
@@ -87,6 +89,15 @@ for z in [1.68,2.12]:
 for id,x,y,w,d in [('duct-east',10.86,1.52,.22,2.42),('duct-cross',8.91,3.74,2.17,.22),('duct-link',8.91,3.91,.22,.25)]:
     o=item(id,'Потолочный короб вентиляции — эскиз','26-33','duct',x,y,w,d,.18,False,'Трасса вытяжки, ревизии и сечения уточняются; дымоход котла отдельно.')
     part(o,0,0,2.42,w,d,.18,'cream')
+
+
+# Independent conceptual flue from the gas water heater to the existing shaft block.
+o=item('boiler-flue','Труба газовой колонки к блоку — отдельный канал','26-33','flue',8.95,.63,2.08,3.40,.30,False,'Условная трасса к существующему блоку; назначение канала, подключение и ревизии должен подтвердить специалист. С вытяжкой не объединена.')
+part(o,1.96,0,2.04,.12,.12,.30,'metal','round')
+part(o,1.96,.06,2.22,.12,3.34,.12,'metal','frontRound')
+part(o,0,3.28,2.22,2.08,.12,.12,'metal','pipeX')
+part(o,1.95,-.01,2.21,.14,.14,.14,'metal','sphere')
+part(o,1.95,3.27,2.21,.14,.14,.14,'metal','sphere')
 
 # TV on the duct near facade. 77-inch screen overhangs duct width, not the window.
 o=item('tv','Телевизор 77″','26-33','tv',7.4625,.35,1.705,.065,.96,False,'Условное крепление к коробу: основание и допустимую нагрузку проверить.')
@@ -100,16 +111,17 @@ part(o,.13,.07,.39,.59,1.38,.16,'linen','rounded');part(o,.07,2.12,.42,1.65,.18,
 part(o,0,.04,.39,.13,2.12,.28,'sage','rounded');part(o,1.67,1.42,.39,.13,.75,.28,'sage','rounded')
 for x in [.25,1.1]:part(o,x,1.95,.55,.36,.13,.28,'sand','rounded')
 o=desk('dining','Узкий стол 450 × 1200 вдоль кухни','26-33',9.2,.95,.45,1.2);o['kind']='table'
-chair('dining-chair-north','26-33',9.185,2.28)
-chair('dining-chair-south','26-33',9.185,.32,front='north')
+for id,y in [('dining-chair-north',1.06),('dining-chair-south',1.68)]:
+    o=item(id,'Низкое сиденье без спинки — к столу','26-33','stool',8.82,y,.35,.35,.46)
+    legs(o,.35,.35,.39);part(o,0,0,.39,.35,.35,.07,'linen','rounded')
 
 # Hall niche: depth only 290 mm, so shallow storage rather than a 600-mm wardrobe.
-o=cabinet('hall-niche','Шкаф в нише прихожей 860 × 280','26-32',7.16,4.085,.86,.28,2.4,'oak')
-o['notes']='Неглубокое хранение: обувь, сумки, аксессуары; не поперечная штанга 600 мм.'
+o=cabinet('hall-niche','Шкаф в нише у входа 2000 × 750 × 2600','26-32',9.07,5.80,.75,2.0,2.6,'oak','east')
+o['notes']='На всю глубину ниши, вдоль стены ванной, до потолка; фактические размеры перед изготовлением проверить.'
 o=item('mirror-hall','Большое зеркало — видно из коридора','26-32','mirror',11.095,4.75,.045,1.4,2.0,False)
 part(o,0,0,.2,.045,1.4,2.,'oak');part(o,-.008,.035,.235,.012,1.33,1.93,'metal')
-o=item('hall-bench','Банкетка','26-32','bench',9.18,6.35,.4,1.,.45)
-part(o,0,0,.1,.4,1,.25,'oak');part(o,0,0,.35,.4,1,.1,'linen','rounded')
+o=item('hall-bench','Банкетка в небольшой нише у кухни','26-32','bench',7.16,4.09,.86,.32,.45)
+part(o,0,0,.1,.86,.32,.25,'oak');part(o,0,0,.35,.86,.32,.1,'linen','rounded')
 # Corridor laundry stack at far end: no narrowing along bedroom-to-hall passage.
 o=item('laundry','Стиральная и сушильная машины в колонне','36','laundry',3.28,5.91,.65,.68,1.8)
 for z in [.08,.94]:
@@ -136,26 +148,29 @@ part(o,.04,.04,.55,1.48,1.72,.055,'linen','rounded');part(o,.08,.04,.605,.52,1.7
 part(o,2.12,-.02,.15,.08,1.84,.78,'oak','rounded')
 for y in [.13,.98]:part(o,1.57,y,.55,.44,.68,.14,'cream','rounded')
 cabinet('bedroom-wardrobe','Шкаф напротив балкона 2750 × 600','26-35',.15,3.84,2.75,.6,2.4,'cream')
-desk('vanity','Туалетный столик','26-35',4.16,3.02,.43,.62)
-chair('vanity-chair','26-35',3.62,3.1,.4,.43,front='east')
-o=item('vanity-mirror','Зеркало туалетного столика','26-35','mirror',4.57,3.06,.025,.5,.7,False);part(o,0,0,.9,.025,.5,.7,'metal','rounded')
-desk('bedroom-desk','Рабочее место у левого окна','26-35',.06,.65,.6,1.25)
-chair('bedroom-chair','26-35',.84,1.02,.55,.55,front='west')
-o=item('bedroom-monitor','Монитор у окна','26-35','monitor',.15,1.02,.07,.5,.38,False);part(o,0,.21,.76,.07,.07,.12,'dark');part(o,0,0,.88,.05,.5,.32,'dark','rounded');part(o,.051,.014,.895,.006,.472,.29,'blue')
+desk('vanity','Туалетный столик со стороны балкона','26-35',2.2,.08,.8,.42)
+o=item('vanity-chair','Пуф туалетного столика','26-35','stool',2.4,.64,.4,.4,.45)
+legs(o,.4,.4,.38);part(o,0,0,.38,.4,.4,.07,'linen','rounded')
+o=item('vanity-mirror','Зеркало туалетного столика','26-35','mirror',2.25,.025,.7,.025,.7,False)
+part(o,0,0,.95,.7,.025,.7,'oak','rounded');part(o,.025,.026,.975,.65,.008,.65,'metal')
+desk('bedroom-desk','Рабочее место у окна на стене с балконом','26-35',.55,.06,1.45,.6)
+chair('bedroom-chair','26-35',1.0,.9,.55,.55)
+o=item('bedroom-monitor','Монитор у окна','26-35','monitor',1.0,.2,.56,.07,.4,False)
+part(o,.24,0,.76,.08,.07,.12,'dark');part(o,0,0,.88,.56,.06,.34,'dark','rounded');part(o,.014,.061,.9,.532,.007,.31,'blue')
 
 # WC and bathroom. Bath 1700 x 750, adjacent tall storage, 900-mm basin.
 o=item('toilet','Унитаз','37','toilet',5.45,6.72,.46,.67,.85)
 part(o,.04,.17,0,.38,.38,.38,'white','rounded');part(o,0,0,.38,.46,.55,.09,'white','rounded');part(o,.055,.06,.475,.35,.39,.015,'stone','rounded');part(o,.035,.5,.1,.39,.17,.75,'white','rounded')
 o=item('wc-basin','Мини-раковина 400 × 230','37','basin',5.99,6.06,.23,.4,.83)
 part(o,0,0,.75,.23,.4,.08,'white','rounded');part(o,.035,.05,.83,.16,.27,.005,'stone','rounded');part(o,.19,.32,.83,.02,.02,.13,'metal')
-o=item('bath','Ванна 1700 × 750','38','bath',6.4,6.62,1.7,.75,.59)
-part(o,0,0,.05,1.7,.75,.5,'white','rounded');part(o,.065,.065,.555,1.57,.62,.022,'stone','rounded');part(o,.09,.09,.575,1.52,.57,.008,'#dce4df','rounded')
-part(o,1.5,.7,.65,.08,.025,.025,'metal')
-o=cabinet('bath-vanity','Раковина с тумбой 900 мм','38',8.36,5.98,.57,.9,.77,'oak','west');o['kind']='basin'
-part(o,-.02,0,.77,.6,.9,.07,'white');part(o,.05,.15,.85,.4,.6,.008,'stone','rounded');part(o,.5,.4,.85,.02,.02,.16,'metal')
-cabinet('bath-tower','Шкаф в остатке у ванны — полотенца','38',8.18,6.96,.75,.65,2.35,'cream')
-o=item('bath-mirror','Зеркальный шкаф ванной','38','mirror',8.85,6.01,.08,.84,.83,False)
-part(o,0,0,1.1,.08,.84,.83,'oak');part(o,-.012,.02,1.12,.015,.8,.79,'metal')
+o=item('bath','Ванна 1700 × 750 вдоль правой стены','38','bath',8.18,5.98,.75,1.7,.59)
+part(o,0,0,.05,.75,1.7,.5,'white','rounded');part(o,.065,.065,.555,.62,1.57,.022,'stone','rounded');part(o,.09,.09,.575,.57,1.52,.008,'#dce4df','rounded')
+part(o,.7,1.5,.65,.025,.08,.025,'metal')
+o=cabinet('bath-vanity','Раковина с тумбой 900 мм напротив ванны','38',6.39,6.09,.55,.9,.77,'oak','east');o['kind']='basin'
+part(o,0,0,.77,.57,.9,.07,'white');part(o,.07,.15,.85,.4,.6,.008,'stone','rounded');part(o,.03,.4,.85,.02,.02,.16,'metal')
+cabinet('bath-tower','Шкаф для полотенец у раковины','38',6.39,7.04,.6,.35,2.35,'cream','east')
+o=item('bath-mirror','Зеркальный шкаф ванной','38','mirror',6.35,6.12,.08,.84,.83,False)
+part(o,0,0,1.1,.08,.84,.83,'oak');part(o,.081,.02,1.12,.008,.8,.79,'metal')
 
 # Cat resources in separate places, away from laundry noise.
 o=item('cat-food','Место кормления кота','26-33','cat-food',7.2,.88,.42,.32,.1)
@@ -169,7 +184,7 @@ o=item('cat-scratcher','Когтеточка и лежанка у окна','26-
 part(o,0,0,0,.52,.52,.05,'oak','rounded');part(o,.19,.19,.05,.14,.14,.85,'sand','round');part(o,.03,.03,.9,.46,.46,.12,'linen','rounded')
 
 # Small accessories, all on supporting surfaces.
-for id,room,x,y,z in [('office-lamp','26-34',6.5,.22,.76),('bedroom-lamp','26-35',.3,1.67,.76),('vanity-lamp','26-35',4.35,3.12,.76)]:
+for id,room,x,y,z in [('office-lamp','26-34',6.5,.22,.76),('bedroom-lamp','26-35',.65,.2,.76),('vanity-lamp','26-35',2.8,.16,.76)]:
     o=item(id,'Настольный светильник',room,'lamp',x,y,.14,.14,.4,False)
     part(o,0,0,z,.14,.14,.025,'dark','round');part(o,.06,.06,z+.025,.02,.02,.26,'dark');part(o,-.03,-.03,z+.28,.2,.2,.11,'sand','round')
 
@@ -196,7 +211,7 @@ def layout():
           'Котёл, счётчик, вытяжка и потолочные короба — только места и объёмы. Дымоход котла не соединяется с вытяжкой.',
           'Фасад счётчика условно вентилируемый и съёмный. Реальные зазоры и ревизии — по паспорту и инженерному проекту.',
           '77-дюймовый ТВ шире грани короба: крепление требует отдельной проверки.',
-          'Шкаф прихожей неглубокий: ниша 290 мм, полноценный гардероб 600 мм в ней не помещается.',
+          'Шкаф 2000 × 750 × 2600 расположен в большой нише слева от входа вдоль ванной.',
           'Лоток в кабинете требует постоянного доступа кота.'
         ])
 
@@ -215,16 +230,28 @@ def validate():
         for b,pb in footprints.items():
             if a<b:assert pa.intersection(pb).area<.001,(a,b,'overlap')
     # Keep the cooking aisle and the bedroom-to-hall route free.
-    assert not unary_union(list(footprints.values())).intersects(box(9.69,.7,10.47,3.37))
+    assert not unary_union(list(footprints.values())).intersects(box(9.68,.7,10.56,3.37))
     assert not unary_union(list(footprints.values())).intersects(box(3.95,4.76,4.59,5.73))
     by_id={o['id']:o for o in items}
     sofa=by_id['sofa'];table=by_id['dining'];tv=by_id['tv']
+    counter=by_id['prep-window'];top=next(p for p in counter['parts'] if p['color']==C['stone'] and p['z']==.88)
+    window=next(w for w in g.WINDOWS if w.mark=='ОК4')
+    assert abs(top['w']-.6)<1e-9
+    assert 0<window.b/1000-(counter['x']+top['x'])<.08
+    assert counter['y']<.02
+    wardrobe=by_id['hall-niche'];assert wardrobe['d']==2.0 and wardrobe['w']==.75 and wardrobe['h']==2.6
+    assert wardrobe['x']==9.07 and wardrobe['y']==5.8
+    assert by_id['bath']['d']==1.7 and by_id['bath']['w']==.75 and by_id['bath']['x']>8
+    assert by_id['bedroom-desk']['y']<.1 and by_id['vanity']['y']<.1
+    assert 'boiler-flue' in by_id
+
     assert max(x for poly in sofa['footprints'] for x,y in poly)<=g.X_DUCT_R/1000
     assert table['w']<=.6 and table['d']>table['w']
     tv_view=unary_union([Polygon(poly) for poly in sofa['footprints']]+[box(tv['x'],tv['y'],tv['x']+tv['w'],tv['y']+tv['d'])]).convex_hull
     for o in items:
-        if o['id']=='dining' or o['id'].startswith('dining-chair'):
-            assert tv_view.intersection(footprints[o['id']]).area<.00001,'table/chair crosses TV view'
+        if o['id']=='dining':
+            assert tv_view.intersection(footprints[o['id']]).area<.00001,'table crosses TV view'
+        if o['id'].startswith('dining-chair'):assert o['h']<min(p['z'] for p in tv['parts'])
     # Door sweeps use the project parameters, not the library's simplified drawing.
     wall_map={w.key:w for w in g.WALLS}
     from build import frame,offset_along
