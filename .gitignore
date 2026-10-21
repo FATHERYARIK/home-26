@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+vendor/
+# Файлы Archicad: проект .pln воспроизводится build.py, резервные копии и блокировки не нужны
+*.pln
+*.bpn
+*.BPN
+*.lck
+*.bak

@@ -1,0 +1,18 @@
+# Archicad-MCP
+
+Проекты Archicad 29, которые Claude Code строит и правит через JSON API Archicad и аддон Tapir.
+
+## Как продолжить работу с другого аккаунта Claude
+1. Откройте Archicad 29 и проект, например `projects/kv26_bendery/kv26.pln`.
+2. Откройте эту папку в Claude Code (desktop → Code → выбрать папку `~/Desktop/Archicad-MCP`).
+3. Claude прочитает `CLAUDE.md` и `docs/HISTORY.md` — там всё, что нужно знать.
+
+## Что установлено
+- `archicad-mcp-server` (MCP-сервер, `~/.local/bin/archicad-mcp`), подключён в `.mcp.json`.
+- Аддон Tapir 1.7.2 в `/Applications/Graphisoft/Archicad 29/Расширения Archicad/Tapir/`.
+- Python-окружение: `uv sync`.
+
+## Проекты
+| Папка | Объект | Что есть |
+|---|---|---|
+| `projects/kv26_bendery` | кв. 26, ул. Московская, 30, г. Бендеры | модель (стены, проёмы, зоны, перекрытия, размеры), превью плана и 3D |

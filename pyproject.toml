@@ -1,0 +1,19 @@
+[project]
+name = "archicad-projects"
+version = "0.1.0"
+description = "Проекты Archicad 29, управляемые из Claude Code через JSON API + Tapir"
+requires-python = ">=3.11"
+dependencies = ["shapely>=2.0", "matplotlib>=3.8"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["vendor"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
