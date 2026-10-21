@@ -105,15 +105,40 @@ def main():
         target = Polygon([(x * 0.001, y * 0.001) for x, y in room["poly"]])
         areas[num] = {"model_m2": actual.area, "bti_m2": room["area"]}
         check(
-            f"zone {num}: outline and declared model area",
+            f"zone {num}: outline and BTI area",
             actual.symmetric_difference(target).area < 0.00001
-            and round(actual.area, 1) == room.get("model_area", room["area"]),
+            and round(actual.area, 1) == room["area"],
         )
     check("slabs: floor, ceiling, balcony", len(data["Slab"]) == 3)
+    flat_area = sum(values["model_m2"] for values in areas.values())
+    balcony = [r["details"] for _, r in data["Zone"] if r["details"]["numberStr"] == ""]
+    check("balcony: unique zone", len(balcony) == 1)
+    balcony_area = (
+        Polygon([(p["x"], p["y"]) for p in balcony[0]["polygonOutline"]]).area
+        if len(balcony) == 1
+        else 0
+    )
+    check(
+        "flat: total area matches BTI",
+        len(areas) == len(g.ROOMS) and round(flat_area, 1) == g.FLAT_AREA,
+    )
+    check("balcony: area matches BTI", round(balcony_area, 1) == g.BALCONY_AREA)
+    check(
+        "flat with balcony: total area matches BTI",
+        round(flat_area + balcony_area * 0.3, 1) == g.TOTAL_AREA,
+    )
     report = {
         "project": info,
         "checks": checks,
         "areas": areas,
+        "totals": {
+            "flat_m2": flat_area,
+            "balcony_m2": balcony_area,
+            "with_balcony_m2": flat_area + balcony_area * 0.3,
+            "bti_flat_m2": g.FLAT_AREA,
+            "bti_with_balcony_m2": g.TOTAL_AREA,
+        },
+        "comparison_precision_m2": 0.1,
         "bti_area_discrepancies": {
             num: values
             for num, values in areas.items()

@@ -33,14 +33,18 @@ def main() -> int:
     ok = True
     for num, r in g.ROOMS.items():
         area = Polygon(r["poly"]).area / 1e6
-        matches_model = round(area, 1) == r.get("model_area", r["area"])
         flag = "OK" if round(area, 1) == r["area"] else "БТИ≠"
-        ok &= matches_model
+        ok &= round(area, 1) == r["area"]
         print(f"{flag} {num:6} {r['name']:15} {area:6.2f} м² (БТИ {r['area']})")
 
     missing = target.difference(model)
     into_rooms = model.intersection(rooms)
     outside = model.difference(Polygon(g.OUTLINE))
+    flat_area = rooms.area / 1e6
+    total_area = flat_area + Polygon(g.BALCONY).area / 1e6 * 0.3
+    ok &= round(flat_area, 1) == g.FLAT_AREA and round(total_area, 1) == g.TOTAL_AREA
+    print(f"Квартира: {flat_area:.4f} → {flat_area:.1f} м² (БТИ {g.FLAT_AREA})")
+    print(f"Общая с балконом k=0,3: {total_area:.4f} → {total_area:.1f} м² (БТИ {g.TOTAL_AREA})")
     print(f"не заполнено стенами: {missing.area:9.0f} мм²")
     print(f"стены заходят в помещения: {into_rooms.area:9.0f} мм²")
     print(f"стены за контуром: {outside.area:9.0f} мм²")

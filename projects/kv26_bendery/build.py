@@ -416,8 +416,6 @@ class Builder:
             h, ha = g.TAG_TEXT["big" if num.startswith("26") else "small"]
             step = h * g.SCALE * 1.7  # мм модели между строками
             area = f"{room['area']:.1f}".replace(".", ",") + " м²"
-            if "model_area" in room:
-                area = (f"{room['model_area']:.1f} м² (БТИ {room['area']:.1f})").replace(".", ",")
             lines = [(num, h, True), (room["name"], h, False), (area, ha, False)]
             if not num:
                 lines = lines[1:]

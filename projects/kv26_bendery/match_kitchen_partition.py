@@ -1,7 +1,7 @@
 """Применить равенство двух кухонных перегородок без полной пересборки проекта.
 
-Расширяет перегородку в столовую и обновляет её зону, размеры и подписи.
-Расхождение площади столовой с БТИ сохраняется явно в geometry.py.
+Сохраняет ширины и площадь столовой по БТИ, исправляя её левую привязку.
+Кухонная перегородка остаётся той же толщины, что кухня/прихожая.
 """
 
 import shutil
@@ -13,7 +13,7 @@ sys.path.insert(0, str(HERE.parents[1] / "tools"))
 
 import geometry as g
 from ac import AC
-from build import GENERAL_HEIGHT, Builder, offset_along, poly, pt
+from build import GENERAL_HEIGHT, Builder, offset_along, poly, pt, thickness
 
 
 def successful(result):
@@ -29,7 +29,7 @@ def main():
     if path.resolve() != (HERE / "kv26.pln").resolve():
         raise RuntimeError("Откройте kv26.pln")
     ac.tapir("SaveProject")
-    shutil.copy2(path, "/tmp/kv26_before_partition_fix.pln")
+    shutil.copy2(path, "/tmp/kv26_before_bti_area_restore.pln")
     builder = Builder(ac)
 
     def elements(kind):
@@ -56,6 +56,63 @@ def main():
     zone = [(e, r) for e, r in elements("Zone") if r["details"]["numberStr"] == "26-34"]
     if len(zone) != 1:
         raise RuntimeError("Ожидалась одна зона столовой")
+    live_walls = elements("Wall")
+    additional = {}
+    for key in ("bear", "dining_n"):
+        expected = next(w for w in g.WALLS if w.key == key)
+        matches = (
+            [
+                e
+                for e, r in live_walls
+                if abs(r["details"]["begCoordinate"]["y"] - expected.p1[1] * 0.001) < 0.00001
+                and abs(r["details"]["endCoordinate"]["y"] - expected.p2[1] * 0.001) < 0.00001
+                and abs(r["details"]["endCoordinate"]["x"] - expected.p2[0] * 0.001) < 0.00001
+            ]
+            if key == "dining_n"
+            else [
+                e
+                for e, r in live_walls
+                if abs(r["details"]["begCoordinate"]["x"] - g.X_BEAR * 0.001) < 0.00001
+                and abs(r["details"]["begCoordinate"]["y"] - g.Y_BREAK_BEAR * 0.001) < 0.00001
+            ]
+        )
+        if len(matches) != 1:
+            raise RuntimeError(f"Не удалось однозначно определить стену {key}")
+        additional[key] = matches[0]["elementId"]
+    lower = next(w for w in g.WALLS if w.key == "bear_dining")
+    lower_matches = [
+        e
+        for e, r in live_walls
+        if abs(r["details"]["begCoordinate"]["x"] - lower.p1[0] * 0.001) < 0.00001
+        and abs(r["details"]["begCoordinate"]["y"] - lower.p1[1] * 0.001) < 0.00001
+        and abs(r["details"]["endCoordinate"]["y"]) < 0.00001
+    ]
+    if len(lower_matches) > 1:
+        raise RuntimeError("Найдены дубликаты нижней толстой стены")
+    wall_changes = []
+    for key in ("bear", "dining_n"):
+        expected = next(w for w in g.WALLS if w.key == key)
+        wall_changes.append(
+            {
+                "elementId": additional[key],
+                "begCoordinate": pt(expected.p1),
+                "endCoordinate": pt(expected.p2),
+                "thickness": thickness(expected)[0] * 0.001,
+            }
+        )
+    successful(ac.tapir("ModifyWalls", {"wallsWithDetails": wall_changes}))
+    if not lower_matches:
+        result = successful(
+            ac.tapir(
+                "CreateWalls",
+                {
+                    "wallsData": [
+                        builder.wall_data(lower.p1, lower.p2, g.T_BEARING_DINING, lower.kind),
+                    ]
+                },
+            )
+        )
+        builder.set_layer([result["elements"][0]["elementId"]], "bearing")
     successful(
         ac.tapir(
             "ModifyWalls",
@@ -63,10 +120,29 @@ def main():
                 "wallsWithDetails": [
                     {
                         "elementId": host["elementId"],
-                        "geometryType": "Straight",
+                        "geometryType": "Trapezoid",
                         "begCoordinate": pt(wall.p1),
                         "endCoordinate": pt(wall.p2),
                         "thickness": g.T_DINING_KITCHEN * 0.001,
+                    }
+                ]
+            },
+        )
+    )
+    t1, t2 = thickness(wall)
+    successful(
+        ac.tapir(
+            "SetDetailsOfElements",
+            {
+                "elementsWithDetails": [
+                    {
+                        "elementId": host["elementId"],
+                        "details": {
+                            "typeSpecificDetails": {
+                                "begThickness": t1 * 0.001,
+                                "endThickness": t2 * 0.001,
+                            }
+                        },
                     }
                 ]
             },
@@ -146,7 +222,7 @@ def main():
     ac.tapir("UpdateZones")
     ac.tapir("RebuildView")
     ac.tapir("SaveProject")
-    print("Перегородка: 170 мм. Столовая: 9,5 м²; БТИ: 10,0 м². Проект сохранён.")
+    print("Перегородка: около 170 мм. Столовая: 2,32/2,34 м, 10,0 м² по точности БТИ.")
 
 
 if __name__ == "__main__":

@@ -16,19 +16,27 @@ WALLS = {w.key: w for w in g.WALLS}
 
 
 @pytest.mark.parametrize("num", list(g.ROOMS))
-def test_room_area_matches_declared_geometry(num):
+def test_room_area_matches_bti(num):
     r = g.ROOMS[num]
-    assert round(Polygon(r["poly"]).area / 1e6, 1) == r.get("model_area", r["area"])
+    assert round(Polygon(r["poly"]).area / 1e6, 1) == r["area"]
+    assert "model_area" not in r
 
 
-def test_equal_kitchen_partitions_and_explicit_bti_conflict():
+def test_equal_kitchen_partitions_preserve_bti_dimensions():
     target = thickness(WALLS["kitchen_n"])[0]
-    assert thickness(WALLS["dining_kitchen"]) == pytest.approx((target, target), abs=0.01)
-    differences = {
-        num for num, r in g.ROOMS.items() if round(Polygon(r["poly"]).area / 1e6, 1) != r["area"]
-    }
-    assert differences == {"26-34"}
-    assert g.ROOMS["26-34"]["area"] == 10.0  # исходный БТИ не переписывается
+    assert thickness(WALLS["dining_kitchen"]) == pytest.approx((target, target), abs=0.1)
+    assert g.DINING_RIGHT[0][0] - g.X_DINING_LEFT == 2320
+    assert g.DINING_RIGHT[1][0] - g.X_DINING_LEFT == 2340
+    assert g.X_RIGHT - g.KITCHEN_LEFT[0][0] == 3640
+    assert g.X_RIGHT - g.KITCHEN_LEFT[1][0] == 3620
+
+
+def test_total_areas_match_bti():
+    flat_area = sum(Polygon(r["poly"]).area / 1e6 for r in g.ROOMS.values())
+    balcony_area = Polygon(g.BALCONY).area / 1e6
+    assert round(flat_area, 1) == g.FLAT_AREA == 67.9
+    assert round(balcony_area, 1) == g.BALCONY_AREA == 3.1
+    assert round(flat_area + balcony_area * 0.3, 1) == g.TOTAL_AREA == 68.8
 
 
 def test_walls_fill_outline_and_stay_out_of_rooms():

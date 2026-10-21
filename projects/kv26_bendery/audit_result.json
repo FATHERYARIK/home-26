@@ -56,6 +56,14 @@
       "ok": true
     },
     {
+      "check": "wall bear_dining: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall bear_dining: thickness and height",
+      "ok": true
+    },
+    {
       "check": "wall dining_n: unique position",
       "ok": true
     },
@@ -292,7 +300,7 @@
       "ok": true
     },
     {
-      "check": "zone 26-32: outline and declared model area",
+      "check": "zone 26-32: outline and BTI area",
       "ok": true
     },
     {
@@ -300,7 +308,7 @@
       "ok": true
     },
     {
-      "check": "zone 26-33: outline and declared model area",
+      "check": "zone 26-33: outline and BTI area",
       "ok": true
     },
     {
@@ -308,7 +316,7 @@
       "ok": true
     },
     {
-      "check": "zone 26-34: outline and declared model area",
+      "check": "zone 26-34: outline and BTI area",
       "ok": true
     },
     {
@@ -316,7 +324,7 @@
       "ok": true
     },
     {
-      "check": "zone 26-35: outline and declared model area",
+      "check": "zone 26-35: outline and BTI area",
       "ok": true
     },
     {
@@ -324,7 +332,7 @@
       "ok": true
     },
     {
-      "check": "zone 36: outline and declared model area",
+      "check": "zone 36: outline and BTI area",
       "ok": true
     },
     {
@@ -332,7 +340,7 @@
       "ok": true
     },
     {
-      "check": "zone 37: outline and declared model area",
+      "check": "zone 37: outline and BTI area",
       "ok": true
     },
     {
@@ -340,11 +348,27 @@
       "ok": true
     },
     {
-      "check": "zone 38: outline and declared model area",
+      "check": "zone 38: outline and BTI area",
       "ok": true
     },
     {
       "check": "slabs: floor, ceiling, balcony",
+      "ok": true
+    },
+    {
+      "check": "balcony: unique zone",
+      "ok": true
+    },
+    {
+      "check": "flat: total area matches BTI",
+      "ok": true
+    },
+    {
+      "check": "balcony: area matches BTI",
+      "ok": true
+    },
+    {
+      "check": "flat with balcony: total area matches BTI",
       "ok": true
     }
   ],
@@ -358,7 +382,7 @@
       "bti_m2": 14.7
     },
     "26-34": {
-      "model_m2": 9.54460116,
+      "model_m2": 9.972400000000004,
       "bti_m2": 10.0
     },
     "26-35": {
@@ -378,12 +402,15 @@
       "bti_m2": 4.3
     }
   },
-  "bti_area_discrepancies": {
-    "26-34": {
-      "model_m2": 9.54460116,
-      "bti_m2": 10.0
-    }
+  "totals": {
+    "flat_m2": 67.933405655,
+    "balcony_m2": 3.0549999999999997,
+    "with_balcony_m2": 68.849905655,
+    "bti_flat_m2": 67.9,
+    "bti_with_balcony_m2": 68.8
   },
+  "comparison_precision_m2": 0.1,
+  "bti_area_discrepancies": {},
   "failures": [],
   "scope": "Element parameters, not GDL symbol or wall-hole dimensions"
 }
