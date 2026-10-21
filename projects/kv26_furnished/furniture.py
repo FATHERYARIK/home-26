@@ -170,19 +170,36 @@ chair('bedroom-chair','26-35',1.0,.9,.55,.55)
 o=item('bedroom-monitor','Монитор у окна','26-35','monitor',1.0,.2,.56,.07,.4,False)
 part(o,.24,0,.76,.08,.07,.12,'dark');part(o,0,0,.88,.56,.06,.34,'dark','rounded');part(o,.014,.061,.9,.532,.007,.31,'blue')
 
-# WC and bathroom. Bath 1700 x 750, adjacent tall storage, 900-mm basin.
+# WC and bathroom. Bath 1600 x 750, adjacent tall storage, 900-mm basin.
 o=item('toilet','Унитаз','37','toilet',5.45,6.72,.46,.67,.85)
 part(o,.04,.17,0,.38,.38,.38,'white','rounded');part(o,0,0,.38,.46,.55,.09,'white','rounded');part(o,.055,.06,.475,.35,.39,.015,'stone','rounded');part(o,.035,.5,.1,.39,.17,.75,'white','rounded')
 o=item('wc-basin','Мини-раковина 400 × 230','37','basin',5.99,6.06,.23,.4,.83)
 part(o,0,0,.75,.23,.4,.08,'white','rounded');part(o,.035,.05,.83,.16,.27,.005,'stone','rounded');part(o,.19,.32,.83,.02,.02,.13,'metal')
-o=item('bath','Ванна 1700 × 750 вдоль правой стены','38','bath',8.18,5.98,.75,1.7,.59)
-part(o,0,0,.05,.75,1.7,.5,'white','rounded');part(o,.065,.065,.555,.62,1.57,.022,'stone','rounded');part(o,.09,.09,.575,.57,1.52,.008,'#dce4df','rounded')
-part(o,.7,1.5,.65,.025,.08,.025,'metal')
+o=item('bath','Ванна 1600 × 750 — предварительно','38','bath',8.18,5.98,.75,1.6,.59)
+part(o,0,0,.05,.75,1.6,.5,'white','rounded');part(o,.065,.065,.555,.62,1.47,.022,'stone','rounded');part(o,.09,.09,.575,.57,1.42,.008,'#dce4df','rounded')
+part(o,.7,1.4,.65,.025,.08,.025,'metal')
 o=cabinet('bath-vanity','Раковина с тумбой 900 мм напротив ванны','38',6.39,6.09,.55,.9,.77,'oak','east');o['kind']='basin'
 part(o,0,0,.77,.57,.9,.07,'white');part(o,.07,.15,.85,.4,.6,.008,'stone','rounded');part(o,.03,.4,.85,.02,.02,.16,'metal')
 cabinet('bath-tower','Шкаф для полотенец у раковины','38',6.39,7.04,.6,.35,2.35,'cream','east')
 o=item('bath-mirror','Зеркальный шкаф ванной','38','mirror',6.35,6.12,.08,.84,.83,False)
 part(o,0,0,1.1,.08,.84,.83,'oak');part(o,.081,.02,1.12,.008,.8,.79,'metal')
+
+# Fill the remaining stepped recess with an integrated storage wall.
+o=item('bath-niche-storage','Встроенный шкаф и полки в нише за ванной','38','cabinet',7.755,7.555,1.2,.24,2.6,notes='Эскиз: ниша глубиной 240 мм после ванны 1600 мм. Закрытые шкафчики выше борта ванны и открытые верхние полки; влагостойкое исполнение, размеры уточнить по обмеру.')
+# White side reveals and back visually continue the wall, flush to the ceiling.
+for x in [0,1.175]:part(o,x,0,0,.025,.24,2.6,'white')
+part(o,.025,.225,0,1.15,.015,2.6,'white')
+part(o,.025,0,0,1.15,.025,.70,'white')
+for z in [.70,1.475,1.825,2.175,2.575]:part(o,.025,0,z,1.15,.225,.025,'oak')
+for x in [.03,.605]:
+    part(o,x,-.005,.75,.565,.025,.70,'cream')
+    part(o,x+.49,-.022,1.0,.012,.018,.15,'metal')
+part(o,.59,0,1.5,.02,.225,1.075,'white')
+# Folded towels on the open shelves.
+for x in [.10,.70]:
+    for z in [1.50,1.85,2.20]:
+        part(o,x,.045,z,.38,.14,.075,'linen','rounded')
+        part(o,x,.045,z+.076,.38,.14,.06,'white','rounded')
 
 # Cat resources in separate places, away from laundry noise.
 o=item('cat-food','Место кормления кота','26-33','cat-food',7.2,.88,.42,.32,.1)
@@ -239,7 +256,7 @@ shift('cat-food',-.095)
 shift('hall-bench',-.04,-.005)
 shift('hall-niche',0,.015)
 shift('laundry',-.024,.03)
-shift('bath',.025,.115)
+shift('bath',.025,-.035)
 shift('bath-vanity',-.035)
 shift('bath-tower',-.035,.005)
 
@@ -321,7 +338,7 @@ def validate():
     assert counter['y']<.02
     wardrobe=by_id['hall-niche'];assert wardrobe['d']==2.0 and wardrobe['w']==.75 and wardrobe['h']==2.6
     assert wardrobe['x']==9.07 and wardrobe['y']==5.815
-    assert by_id['bath']['d']==1.7 and by_id['bath']['w']==.75 and by_id['bath']['x']>8
+    assert by_id['bath']['d']==1.6 and by_id['bath']['w']==.75 and by_id['bath']['x']>8
     assert by_id['bedroom-desk']['y']<.1 and by_id['vanity']['y']<.1
     assert 'boiler-flue' in by_id
     # Rear faces meet the measured room boundaries, with small fitting gaps.
@@ -330,7 +347,8 @@ def validate():
     assert .009<=by_id['office-desk']['x']-5.12<=.021
     assert .009<=by_id['office-desk']['y']<=.021
     assert .009<=8.965-(by_id['bath']['x']+by_id['bath']['w'])<=.021
-    assert .009<=7.805-(by_id['bath']['y']+by_id['bath']['d'])<=.021
+    assert .009<=by_id['bath']['y']-5.935<=.021
+    assert abs(by_id['bath-niche-storage']['y']-(by_id['bath']['y']+by_id['bath']['d'])-.01)<1e-6
 
     assert max(x for poly in sofa['footprints'] for x,y in poly)<=g.X_DUCT_R/1000
     assert table['w']<=.6 and table['d']>table['w']
