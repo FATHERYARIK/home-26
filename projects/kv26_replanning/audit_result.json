@@ -451,13 +451,13 @@
       "baseline_m2": 13.8
     },
     "26-33": {
-      "model_m2": 16.025900000000004,
-      "planned_m2": 16.0,
+      "model_m2": 16.622300000000003,
+      "planned_m2": 16.6,
       "baseline_m2": 14.7
     },
     "26-34": {
-      "model_m2": 8.602799999999998,
-      "planned_m2": 8.6,
+      "model_m2": 8.0036,
+      "planned_m2": 8.0,
       "baseline_m2": 10.0
     },
     "26-35": {
@@ -482,9 +482,9 @@
     }
   },
   "totals": {
-    "flat_m2": 67.92674944,
+    "flat_m2": 67.92394944,
     "balcony_m2": 3.0549999999999997,
-    "with_balcony_m2": 68.84324944,
+    "with_balcony_m2": 68.84044944,
     "bti_flat_m2": 67.9,
     "bti_with_balcony_m2": 68.8
   },

@@ -5,12 +5,19 @@ test('2D: variants, room selection, dimensions, zoom and keyboard',async({page})
   await page.goto('/');await expect(page.locator('.room-row')).toHaveCount(7);
   await expect(page.locator('#project-title')).toHaveText('Перепланировка');
   const entry=await page.evaluate(()=>window.viewerData.openings.find(o=>o.mark==='Д7'));
-  expect(entry.a[0]).toBeCloseTo(6.14,5);expect(entry.b[0]).toBeCloseTo(6.94,5);
-  expect(entry.hinge[0]).toBeCloseTo(6.94,5);expect(entry.opened[1]).toBeGreaterThan(entry.hinge[1]);
-  await expect(page.locator('.room-row[data-room="26-34"]')).toContainText('8,6');
+  expect(entry.a[0]).toBeCloseTo(6.0,5);expect(entry.b[0]).toBeCloseTo(6.8,5);
+  expect(entry.hinge[0]).toBeCloseTo(6.8,5);expect(entry.opened[1]).toBeGreaterThan(entry.hinge[1]);
+  const alignment=await page.evaluate(()=>{
+    const room=window.viewerData.rooms.find(r=>r.id==='26-34');
+    const windowOpening=window.viewerData.openings.find(o=>o.mark==='ОК3');
+    return {officeEdge:Math.max(...room.polygon.filter(p=>Math.abs(p[1])<1e-6).map(p=>p[0])),windowEdge:Math.max(windowOpening.a[0],windowOpening.b[0])};
+  });
+  expect(alignment.officeEdge).toBeCloseTo(alignment.windowEdge,5);
+  await expect(page.locator('#summary-room-area')).toContainText('16,6');
+  await expect(page.locator('.room-row[data-room="26-34"]')).toContainText('8,0');
   await page.locator('.room-row[data-room="26-34"]').click();
   await expect(page.locator('#detail-name')).toHaveText('Кабинет');
-  await expect(page.locator('#detail-area')).toHaveText('8,6 м²');
+  await expect(page.locator('#detail-area')).toHaveText('8,0 м²');
   await page.locator('.plan-room[data-room="26-33"]').click();
   await expect(page.locator('#detail-name')).toHaveText('Кухня');
   await page.locator('#dimensions').click();await expect(page.locator('.dimension-text')).toHaveCount(38);
