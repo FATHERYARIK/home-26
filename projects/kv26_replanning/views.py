@@ -55,11 +55,6 @@ def main() -> None:
         },
     )
     ac.tapir("ChangeWindow", {"navigatorItemId": plan_view(ac)})  # 1:50, размеры в мм
-    # Saved navigator views can hide newly created furniture layers.
-    ac.tapir("CreateLayers", {"layerDataArray": [
-        {"name": "КВ26 - Мебель (эскиз)", "isHidden": False},
-        {"name": "КВ26 - Потолочные короба (эскиз)", "isHidden": False},
-    ], "overwriteExisting": True})
     zones = ac.tapir("GetElementsByType", {"elementType": "Zone"})["elements"]
     ac.tapir("FitInWindow", {"elements": zones})
     time.sleep(1)

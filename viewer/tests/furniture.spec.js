@@ -3,11 +3,14 @@ import {canStand} from '../src/walk.js';
 import {readFileSync} from 'node:fs';
 
 test('furniture: all requested zones, clear aisles and safe room spawn points',()=>{
-  const data=JSON.parse(readFileSync(new URL('../public/assets/replanning.json',import.meta.url)));
-  data.furniture=JSON.parse(readFileSync(new URL('../public/assets/replanning-furniture.json',import.meta.url)));
+  const data=JSON.parse(readFileSync(new URL('../public/assets/furnished.json',import.meta.url)));
+  data.furniture=JSON.parse(readFileSync(new URL('../public/assets/furnished-furniture.json',import.meta.url)));
   const ids=new Set(data.furniture.items.map(o=>o.id));
   for(const id of ['fridge','oven','sink','dishwasher','prep','upper-a','boiler','meter','tv','sofa','dining','hall-niche','mirror-hall','office-desk','bed','bedroom-wardrobe','vanity','bedroom-desk','toilet','wc-basin','bath','bath-tower','bath-vanity','laundry','laundry-tower','cat-food','cat-water','cat-litter','cat-scratcher'])expect(ids.has(id),id).toBe(true);
   for(const [room,spawn] of Object.entries(data.furniture.spawns))expect(canStand(data,spawn.point[0],-spawn.point[1]),room).toBe(true);
+  const sofa=data.furniture.items.find(o=>o.id==='sofa'),table=data.furniture.items.find(o=>o.id==='dining'),tv=data.furniture.items.find(o=>o.id==='tv');
+  expect(Math.max(...sofa.footprints.flat().map(p=>p[0]))).toBeLessThanOrEqual(9.085);
+  expect(table.w).toBe(.45);expect(table.d).toBe(1.2);expect(table.x).toBeGreaterThan(tv.x+tv.w);
   expect(canStand(data,8.6,-3.35)).toBe(false); // sofa
   expect(canStand(data,10.01,-2.25)).toBe(true); // cooking aisle
   expect(canStand(data,3.6,-6.2)).toBe(false); // laundry
@@ -17,7 +20,7 @@ test('furniture: all requested zones, clear aisles and safe room spawn points',(
 
 test('furnished 2D / 3D, furniture toggle, room walks and downloadable model',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('/');await expect(page.locator('.furniture-item')).toHaveCount(54);
+  await page.goto('/?project=furnished');await expect(page.locator('.furniture-item')).toHaveCount(54);
   await page.screenshot({path:'test-results/furnished-plan.png',fullPage:true});
   await page.locator('#mode-3d').click();await page.waitForFunction(()=>window.modelReady===true);
   await expect(page.locator('#model-fallback')).toBeHidden();
@@ -32,7 +35,9 @@ test('furnished 2D / 3D, furniture toggle, room walks and downloadable model',as
   await page.locator('#export').click();
   const downloadPromise=page.waitForEvent('download',{timeout:30000});
   await page.locator('#download-model').click();
-  const download=await downloadPromise;expect(download.suggestedFilename()).toBe('replanning-furnished.glb');
+  const download=await downloadPromise;expect(download.suggestedFilename()).toBe('kv26-furnished.glb');
+  await page.locator('#project-replanning').click();await expect(page.locator('#furniture')).toBeHidden();
+  expect(await page.evaluate(()=>Boolean(window.viewerData.furniture))).toBe(false);
   await page.locator('#project-existing').click();await expect(page.locator('#furniture')).toBeHidden();
   await expect(page.locator('#model-fallback')).toBeHidden();expect(errors).toEqual([]);
 });

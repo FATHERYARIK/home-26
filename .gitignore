@@ -12,3 +12,5 @@ vendor/
 # Полный снимок всех исключённых файлов хранится в full_project_backup/.
 !projects/kv26_bendery/kv26.bpn
 !projects/kv26_replanning/kv26_replanning.bpn
+
+!projects/kv26_furnished/kv26_furnished.bpn

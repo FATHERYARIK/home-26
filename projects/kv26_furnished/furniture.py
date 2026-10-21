@@ -44,6 +44,8 @@ def desk(id,name,room,x,y,w,d,front='north'):
 def chair(id,room,x,y,w=.48,d=.5,front='south'):
     o=item(id,'Стул' if room=='26-33' else 'Рабочее кресло',room,'chair',x,y,w,d,.85)
     legs(o,w,d,.43);part(o,0,0,.43,w,d,.09,'linen','rounded');part(o,.02,d-.07,.52,w-.04,.07,.33,'sage','rounded')
+    if front=='north':
+        for p in o['parts']:p.update(x=round(w-p['x']-p['w'],4),y=round(d-p['y']-p['d'],4))
     if front in ('east','west'):
         for p in o['parts']:
             px,py,pw,pd=p['x'],p['y'],p['w'],p['d']
@@ -91,14 +93,15 @@ o=item('tv','Телевизор 77″','26-33','tv',7.4625,.35,1.705,.065,.96,Fa
 part(o,0,0,.79,1.705,.065,.96,'dark','rounded');part(o,.018,.066,.81,1.669,.008,.924,'blue')
 o=item('media','Низкая тумба под ТВ','26-33','media',7.47,.4,1.68,.32,.32)
 part(o,0,0,.08,1.68,.32,.24,'oak');part(o,.84,-.006,.1,.008,.012,.19,'dark')
-o=item('sofa','Угловой диван 2300 × 1900','26-33','sofa',7.25,1.95,2.3,1.9,.83,footprints=[[[7.25,2.95],[9.55,2.95],[9.55,3.85],[7.25,3.85]],[[7.25,1.95],[8.15,1.95],[8.15,2.95],[7.25,2.95]]])
-part(o,0,1,.12,2.3,.9,.27,'linen','rounded');part(o,0,0,.12,.9,1,.27,'linen','rounded')
-for x,w in [(.15,.68),(.85,.68),(1.55,.6)]:part(o,x,1.05,.39,w,.63,.16,'linen','rounded')
-part(o,.13,.07,.39,.64,.98,.16,'linen','rounded');part(o,.07,1.72,.42,2.15,.18,.41,'sage','rounded')
-part(o,0,.04,.39,.13,1.72,.28,'sage','rounded');part(o,2.17,1.02,.39,.13,.75,.28,'sage','rounded')
-for x in [.25,1.15,1.8]:part(o,x,1.55,.55,.36,.13,.28,'sand','rounded')
-o=desk('dining','Обеденный стол 1200 × 700','26-33',8.35,1.1,1.2,.7);o['kind']='table'
-for x in [8.43,9.05]:chair('dining-chair-'+str(x),'26-33',x,1.95)
+o=item('sofa','Угловой диван 1800 × 2300','26-33','sofa',7.22,1.55,1.8,2.3,.83,footprints=[[[7.22,2.95],[9.02,2.95],[9.02,3.85],[7.22,3.85]],[[7.22,1.55],[8.07,1.55],[8.07,2.95],[7.22,2.95]]])
+part(o,0,1.4,.12,1.8,.9,.27,'linen','rounded');part(o,0,0,.12,.85,1.4,.27,'linen','rounded')
+for x,w in [(.14,.72),(.89,.76)]:part(o,x,1.45,.39,w,.63,.16,'linen','rounded')
+part(o,.13,.07,.39,.59,1.38,.16,'linen','rounded');part(o,.07,2.12,.42,1.65,.18,.41,'sage','rounded')
+part(o,0,.04,.39,.13,2.12,.28,'sage','rounded');part(o,1.67,1.42,.39,.13,.75,.28,'sage','rounded')
+for x in [.25,1.1]:part(o,x,1.95,.55,.36,.13,.28,'sand','rounded')
+o=desk('dining','Узкий стол 450 × 1200 вдоль кухни','26-33',9.2,.95,.45,1.2);o['kind']='table'
+chair('dining-chair-north','26-33',9.185,2.28)
+chair('dining-chair-south','26-33',9.185,.32,front='north')
 
 # Hall niche: depth only 290 mm, so shallow storage rather than a 600-mm wardrobe.
 o=cabinet('hall-niche','Шкаф в нише прихожей 860 × 280','26-32',7.16,4.085,.86,.28,2.4,'oak')
@@ -171,7 +174,7 @@ for id,room,x,y,z in [('office-lamp','26-34',6.5,.22,.76),('bedroom-lamp','26-35
     part(o,0,0,z,.14,.14,.025,'dark','round');part(o,.06,.06,z+.025,.02,.02,.26,'dark');part(o,-.03,-.03,z+.28,.2,.2,.11,'sand','round')
 
 
-o=item('kitchen-pendant','Подвес над обеденным столом','26-33','lamp',8.82,1.32,.26,.26,.36,False)
+o=item('kitchen-pendant','Подвес над обеденным столом','26-33','lamp',9.295,1.42,.26,.26,.36,False)
 part(o,.12,.12,2.08,.012,.012,.51,'dark');part(o,0,0,1.88,.26,.26,.2,'sand','round')
 o=item('bedroom-art','Картина над изголовьем','26-35','art',4.59,1.55,.02,1.,.65,False)
 part(o,0,0,1.25,.02,1,.65,'oak');part(o,-.008,.035,1.285,.012,.93,.58,'clay')
@@ -212,8 +215,16 @@ def validate():
         for b,pb in footprints.items():
             if a<b:assert pa.intersection(pb).area<.001,(a,b,'overlap')
     # Keep the cooking aisle and the bedroom-to-hall route free.
-    assert not unary_union(list(footprints.values())).intersects(box(9.57,.7,10.47,3.37))
+    assert not unary_union(list(footprints.values())).intersects(box(9.69,.7,10.47,3.37))
     assert not unary_union(list(footprints.values())).intersects(box(3.95,4.76,4.59,5.73))
+    by_id={o['id']:o for o in items}
+    sofa=by_id['sofa'];table=by_id['dining'];tv=by_id['tv']
+    assert max(x for poly in sofa['footprints'] for x,y in poly)<=g.X_DUCT_R/1000
+    assert table['w']<=.6 and table['d']>table['w']
+    tv_view=unary_union([Polygon(poly) for poly in sofa['footprints']]+[box(tv['x'],tv['y'],tv['x']+tv['w'],tv['y']+tv['d'])]).convex_hull
+    for o in items:
+        if o['id']=='dining' or o['id'].startswith('dining-chair'):
+            assert tv_view.intersection(footprints[o['id']]).area<.00001,'table/chair crosses TV view'
     # Door sweeps use the project parameters, not the library's simplified drawing.
     wall_map={w.key:w for w in g.WALLS}
     from build import frame,offset_along
@@ -234,12 +245,12 @@ def validate():
 def write():
     validate();data=layout()
     (HERE/'furniture.json').write_text(json.dumps(data,ensure_ascii=False,indent=2))
-    (ROOT/'viewer/public/assets/replanning-furniture.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')))
+    (ROOT/'viewer/public/assets/furnished-furniture.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')))
 
 
 def apply_archicad():
     from ac import AC
-    ac=AC();assert Path(ac.tapir('GetProjectInfo')['projectPath']).resolve()==HERE/'kv26_replanning.pln'
+    ac=AC();assert Path(ac.tapir('GetProjectInfo')['projectPath']).resolve()==HERE/'kv26_furnished.pln'
     baseline=json.loads((HERE.parent/'kv26_bendery/BASELINE.json').read_text())
     assert hashlib.sha256((HERE.parent/'kv26_bendery/kv26.pln').read_bytes()).hexdigest()==baseline['sha256']
     layers=['КВ26 - Мебель (эскиз)','КВ26 - Потолочные короба (эскиз)']
@@ -270,7 +281,7 @@ def apply_archicad():
 
 def check_live():
     from ac import AC
-    ac=AC();assert Path(ac.tapir('GetProjectInfo')['projectPath']).resolve()==HERE/'kv26_replanning.pln'
+    ac=AC();assert Path(ac.tapir('GetProjectInfo')['projectPath']).resolve()==HERE/'kv26_furnished.pln'
     elements=json.loads((HERE/'furniture_elements.json').read_text())['elements']
     parts=[(o,p) for o in items for p in o['parts']];assert len(elements)==len(parts)
     checked=0

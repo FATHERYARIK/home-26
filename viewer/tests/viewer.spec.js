@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('2D: variants, room selection, dimensions, zoom and keyboard',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('/');await expect(page.locator('.room-row')).toHaveCount(7);
+  await page.goto('/?project=replanning');await expect(page.locator('.room-row')).toHaveCount(7);
   await expect(page.locator('#project-title')).toHaveText('Перепланировка');
   const entry=await page.evaluate(()=>window.viewerData.openings.find(o=>o.mark==='Д7'));
   expect(entry.a[0]).toBeCloseTo(6.0,5);expect(entry.b[0]).toBeCloseTo(6.8,5);
@@ -20,7 +20,6 @@ test('2D: variants, room selection, dimensions, zoom and keyboard',async({page})
   await page.locator('.room-row[data-room="26-34"]').click();
   await expect(page.locator('#detail-name')).toHaveText('Кабинет');
   await expect(page.locator('#detail-area')).toHaveText('8,0 м²');
-  await page.locator('#furniture').click();
   await page.locator('.plan-room[data-room="26-33"]').click();
   await expect(page.locator('#detail-name')).toHaveText('Кухня');
   await page.locator('#dimensions').click();await expect(page.locator('.dimension-text')).toHaveCount(40);
@@ -57,7 +56,7 @@ test('3D: actual IFC geometry renders and project changes preserve a working mod
 });
 
 test('mobile: responsive page and room controls stay within viewport',async({page})=>{
-  await page.setViewportSize({width:390,height:844});await page.goto('/');
+  await page.setViewportSize({width:390,height:844});await page.goto('/?project=replanning');
   await expect(page.locator('.room-row')).toHaveCount(7);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   await page.locator('.room-row[data-room="26-34"]').click();await expect(page.locator('#detail-name')).toHaveText('Кабинет');

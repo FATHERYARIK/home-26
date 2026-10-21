@@ -26,7 +26,8 @@ def rings(geom):
 projects=[]
 for key, folder, title, subtitle in [
     ('existing','kv26_bendery','Исходное состояние','Принятая базовая версия'),
-    ('replanning','kv26_replanning','Перепланировка 01','Кабинет и расширенная кухня'),
+    ('replanning','kv26_replanning','Перепланировка без мебели','Кабинет и расширенная кухня'),
+    ('furnished','kv26_furnished','Меблировка 01','Отдельный вариант с мебелью'),
 ]:
     path=ROOT/'projects'/folder
     sys.path.insert(0,str(path))
@@ -64,7 +65,7 @@ for key, folder, title, subtitle in [
         rooms.append({'id':num,'name':r['name'],'area':r['area'],'baselineArea':r.get('baseline_area',r['area']),
                       'polygon':rings(Polygon(r['poly']))[0]['outer'],
                       'label':[g.TAGS[num][0]/1000,-g.TAGS[num][1]/1000],
-                      'changed':key=='replanning' and num in ('26-32','26-33','26-34')})
+                      'changed':key in ('replanning','furnished') and num in ('26-32','26-33','26-34')})
     data={'id':key,'title':title,'subtitle':subtitle,'walls':rings(solid),'rooms':rooms,
           'balcony':rings(Polygon(g.BALCONY)),'openings':openings,
           'dimensions':[{'a':[a[0]/1000,-a[1]/1000],'b':[z[0]/1000,-z[1]/1000],'offset':offset/1000,
@@ -96,4 +97,4 @@ for key, folder, title, subtitle in [
 
 # Furniture is a separate, switchable sketch layer; keep the structural GLB unchanged.
 import subprocess
-subprocess.run([sys.executable,str(ROOT/"projects/kv26_replanning/furniture.py")],check=True)
+subprocess.run([sys.executable,str(ROOT/"projects/kv26_furnished/furniture.py")],check=True)

@@ -18,11 +18,10 @@ test('walk collision: doors and open kitchen connect rooms, walls and outside bl
 
 test('walk: room jump, keyboard movement, wall collision, mouse look, exit and project change',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('/?view=walk');await page.waitForFunction(()=>window.modelReady===true);
+  await page.goto('/?project=replanning&view=walk');await page.waitForFunction(()=>window.modelReady===true);
   await expect(page.locator('#mode-walk')).toHaveAttribute('aria-selected','true');
   await expect(page.locator('#walk-hud')).toBeVisible();
   expect(await page.evaluate(()=>window.viewerCamera.position.y)).toBeCloseTo(1.6);
-  await page.locator('#furniture').click();
   await page.locator('.room-row[data-room="26-34"]').click();
   await expect(page.locator('#walk-room')).toHaveText('Кабинет');
   const before=await page.evaluate(()=>window.viewerCamera.position.toArray());
@@ -49,9 +48,8 @@ test('walk: room jump, keyboard movement, wall collision, mouse look, exit and p
 });
 
 test('mobile walk: touch buttons move and exit stays accessible',async({page})=>{
-  await page.setViewportSize({width:390,height:844});await page.goto('/?view=walk');
+  await page.setViewportSize({width:390,height:844});await page.goto('/?project=replanning&view=walk');
   await page.waitForFunction(()=>window.modelReady===true);
-  await page.locator('#furniture').click();
   await page.locator('.room-row[data-room="26-34"]').click();
   const before=await page.evaluate(()=>window.viewerCamera.position.z);
   const button=page.getByRole('button',{name:'Шаг вперёд'});const box=await button.boundingBox();

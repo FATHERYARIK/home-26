@@ -9,10 +9,18 @@
   },
   {
     "id": "replanning",
-    "title": "Перепланировка 01",
+    "title": "Перепланировка без мебели",
     "subtitle": "Кабинет и расширенная кухня",
     "flatArea": 68.1,
     "model": "/assets/replanning.glb",
+    "meshCount": 38
+  },
+  {
+    "id": "furnished",
+    "title": "Меблировка 01",
+    "subtitle": "Отдельный вариант с мебелью",
+    "flatArea": 68.1,
+    "model": "/assets/furnished.glb",
     "meshCount": 38
   }
 ]
