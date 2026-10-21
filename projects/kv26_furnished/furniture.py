@@ -137,17 +137,21 @@ for z in [.08,.94]:
 part(o,0,0,.9,.65,.68,.04,'oak')
 cabinet('laundry-tower','Высокий хозяйственный шкаф','36',3.99,5.91,.6,.68,2.4,'cream')
 
-# Office.
-desk('office-desk','Стол кабинета 1400 × 600','26-34',5.32,.08,1.4,.6)
-chair('office-chair','26-34',5.77,.94,.58,.58)
-o=item('office-monitor','Монитор кабинета','26-34','monitor',5.78,.25,.56,.08,.4,False)
-part(o,.24,0,.76,.08,.07,.12,'dark');part(o,0,0,.88,.56,.06,.34,'dark','rounded');part(o,.014,.061,.9,.532,.007,.31,'blue')
-o=item('office-bookcase','Стеллаж кабинета','26-34','cabinet',5.17,2.03,.32,1.25,2.1)
-part(o,0,0,.05,.035,1.25,2.05,'oak')
-for y in [0,1.215]:part(o,.035,y,.05,.285,.035,2.05,'oak')
-for z in [.08,.48,.88,1.28,1.68,2.06]:part(o,0,0,z,.32,1.25,.035,'oak')
-for i in range(10):part(o,.06,.08+i*.085,.52,.2,.05,.24,['sage','cream','clay'][i%3])
-o=item('office-shelf','Настенная полка','26-34','upper',5.35,1.96,1.05,.22,.08,False);part(o,0,0,1.75,1.05,.22,.04,'oak')
+# Office: desk along the west wall, separate lounge / console corner.
+desk('office-desk','Стол вдоль боковой стены 1400 × 600','26-34',5.20,.55,.6,1.4)
+chair('office-chair','26-34',5.98,.98,.58,.58,front='west')
+o=item('office-monitor','Монитор на столе вдоль стены','26-34','monitor',5.28,.96,.08,.56,.46,False)
+part(o,0,.24,.76,.08,.08,.12,'dark');part(o,0,0,.88,.06,.56,.34,'dark','rounded');part(o,.061,.014,.9,.007,.532,.31,'blue')
+o=cabinet('office-bookcase','Низкий стеллаж кабинета','26-34',5.20,3.05,.32,.5,1.45,'oak','east')
+o=item('office-shelf','Полка над рабочим столом','26-34','upper',5.18,.72,.24,1.05,.08,False);part(o,0,0,1.75,.24,1.05,.04,'oak')
+o=item('office-pouf','Пуфик для отдыха и игры','26-34','pouf',6.29,2.65,.65,.65,.45)
+part(o,.03,.03,.04,.59,.59,.12,'oak','rounded');part(o,0,0,.16,.65,.65,.29,'sage','rounded')
+o=item('office-tv','Телевизор кабинета 43″','26-34','tv',5.18,2.10,.065,.95,.55,False)
+part(o,0,0,1.1,.065,.95,.55,'dark','rounded');part(o,.066,.018,1.12,.008,.914,.51,'blue')
+o=cabinet('office-media','Тумба под ТВ кабинета','26-34',5.20,2.10,.32,.9,.48,'cream','east')
+o=item('office-console','Игровая приставка','26-34','console',5.26,2.35,.22,.34,.1,False)
+part(o,0,0,.49,.22,.34,.07,'dark','rounded');part(o,.02,.03,.56,.18,.28,.018,'white','rounded')
+part(o,.03,.06,.58,.14,.09,.035,'dark','rounded')
 
 # Bedroom. Headboard east, clear balcony door and northern wardrobe approach.
 o=item('bed','Кровать 1800 × 2000','26-35','bed',2.35,1.15,2.2,1.8,.93)
@@ -192,7 +196,7 @@ o=item('cat-scratcher','Когтеточка и лежанка у окна','26-
 part(o,0,0,0,.52,.52,.05,'oak','rounded');part(o,.19,.19,.05,.14,.14,.85,'sand','round');part(o,.03,.03,.9,.46,.46,.12,'linen','rounded')
 
 # Small accessories, all on supporting surfaces.
-for id,room,x,y,z in [('office-lamp','26-34',6.5,.22,.76),('bedroom-lamp','26-35',.65,.2,.76),('vanity-lamp','26-35',2.8,.16,.76)]:
+for id,room,x,y,z in [('office-lamp','26-34',5.45,.62,.76),('bedroom-lamp','26-35',.65,.2,.76),('vanity-lamp','26-35',2.8,.16,.76)]:
     o=item(id,'Настольный светильник',room,'lamp',x,y,.14,.14,.4,False)
     part(o,0,0,z,.14,.14,.025,'dark','round');part(o,.06,.06,z+.025,.02,.02,.26,'dark');part(o,-.03,-.03,z+.28,.2,.2,.11,'sand','round')
 
@@ -201,8 +205,34 @@ o=item('kitchen-pendant','Подвес над обеденным столом','
 part(o,.12,.12,2.08,.012,.012,.51,'dark');part(o,0,0,1.88,.26,.26,.2,'sand','round')
 o=item('bedroom-art','Картина над изголовьем','26-35','art',4.59,1.55,.02,1.,.65,False)
 part(o,0,0,1.25,.02,1,.65,'oak');part(o,-.008,.035,1.285,.012,.93,.58,'clay')
-o=item('office-plant','Зелень на столе кабинета','26-34','plant',5.4,.2,.16,.16,.36,False)
+o=item('office-plant','Зелень на столе кабинета','26-34','plant',5.4,1.65,.16,.16,.36,False)
 part(o,0,0,.76,.16,.16,.14,'clay','round');part(o,-.025,-.025,.9,.21,.21,.23,'sage','sphere')
+
+
+# Matte ceilings follow the room outline; native layer can be enabled separately.
+for room,r in g.ROOMS.items():
+    poly=Polygon([(x/1000,y/1000) for x,y in r['poly']])
+    x0,y0,x1,y1=poly.bounds
+    o=item('ceiling-'+room,'Матовый белый потолок — '+r['name'],room,'ceiling',x0,y0,x1-x0,y1-y0,.01,False)
+    xs=sorted({x for x,y in poly.exterior.coords});ys=sorted({y for x,y in poly.exterior.coords})
+    for xa,xb in zip(xs,xs[1:]):
+        for ya,yb in zip(ys,ys[1:]):
+            if poly.covers(box(xa,ya,xb,yb)):part(o,xa-x0,ya-y0,2.60,xb-xa,yb-ya,.01,'white')
+# Recessed linear profiles, warm neutral white; schematic fixture dimensions.
+for id,room,x,y,w,d in [
+    ('office','26-34',6.10,.65,.035,2.8),
+    ('kitchen-work','26-33',10.20,.65,.035,2.75),
+    ('kitchen-living','26-33',8.35,.65,.035,2.75),
+    ('bedroom-a','26-35',1.2,.70,.035,2.8),
+    ('bedroom-b','26-35',3.85,.70,.035,2.8),
+    ('hall','26-32',6.0,4.80,4.5,.035),
+    ('entrance','26-32',10.5,5.35,.035,2.35),
+    ('corridor','36',3.85,5.25,.035,1.1),
+    ('bath','38',7.45,6.12,.035,1.25),
+    ('wc','37',5.68,6.35,.035,.95)]:
+    o=item('linear-'+id,'Линейный свет — 3000 K',room,'ceiling-light',x,y,w,d,.019,False,'Встраиваемый профиль с рассеивателем. Схема освещения предварительная, без светотехнического расчёта.')
+    part(o,-.006,-.006,2.585,w+.012,d+.012,.015,'dark')
+    part(o,0,0,2.581,w,d,.004,'#fff1d6','light')
 
 
 def layout():
@@ -210,7 +240,7 @@ def layout():
         palette=C,spawns={
           '26-33':{'point':[10.01,2.25],'target':[8.3,.4]},
           '26-35':{'point':[1.9,2.4],'target':[3.6,2.05]},
-          '26-34':{'point':[6.1,2.6],'target':[6.02,.4]},
+          '26-34':{'point':[6.18,2.15],'target':[5.2,2.55]},
           '36':{'point':[4.15,5.35],'target':[3.6,6.25]},
           '37':{'point':[5.65,6.3],'target':[5.68,7.12]},
           '38':{'point':[7.55,6.18],'target':[7.5,7.0]},
@@ -230,7 +260,7 @@ def validate():
     for o in items:
         assert o['id'] not in ids;ids.add(o['id'])
         assert o['parts']
-        for p in o['parts']:assert min(p['w'],p['d'],p['h'])>0 and p['z']+p['h']<=2.601,(o['id'],p)
+        for p in o['parts']:assert min(p['w'],p['d'],p['h'])>0 and p['z']+p['h']<=2.611,(o['id'],p)
         if not o['block']:continue
         poly=unary_union([Polygon(p) for p in o['footprints']]);footprints[o['id']]=poly
         assert poly.difference(rooms[o['room']]).area<.001,(o['id'],'outside room')
@@ -288,8 +318,8 @@ def apply_archicad():
     ac=AC();assert Path(ac.tapir('GetProjectInfo')['projectPath']).resolve()==HERE/'kv26_furnished.pln'
     baseline=json.loads((HERE.parent/'kv26_bendery/BASELINE.json').read_text())
     assert hashlib.sha256((HERE.parent/'kv26_bendery/kv26.pln').read_bytes()).hexdigest()==baseline['sha256']
-    layers=['КВ26 - Мебель (эскиз)','КВ26 - Потолочные короба (эскиз)']
-    ac.tapir('CreateLayers',{'layerDataArray':[{'name':n,'isHidden':False,'intersectionGroupNr':0} for n in layers],'overwriteExisting':True})
+    layers=['КВ26 - Мебель (эскиз)','КВ26 - Потолочные короба (эскиз)','КВ26 - Матовые потолки и свет']
+    ac.tapir('CreateLayers',{'layerDataArray':[{'name':n,'isHidden':n==layers[2],'intersectionGroupNr':0} for n in layers],'overwriteExisting':True})
     attrs=ac.tapir('GetAttributesByType',{'attributeType':'Layer'})['attributes'];layer_ids={r['name']:r['index'] for r in attrs}
     surfaces={r['name']:r['attributeId'] for r in ac.tapir('GetAttributesByType',{'attributeType':'Surface'})['attributes']}
     surf={C['oak']:surfaces['Дерево - Орех Горизонтальный'],C['dark']:surfaces['Краска - Антрацит'],C['white']:surfaces['Керамика - Фарфор'],C['metal']:surfaces['Металл - Сталь Нержавеющая'],C['linen']:surfaces['Ткань - 01'],C['blue']:surfaces['Стекло - Голубое']}
@@ -310,7 +340,7 @@ def apply_archicad():
         # Save each batch immediately so interrupted runs remain safely idempotent.
         created.extend(e['elementId'] for e in es)
         manifest.write_text(json.dumps({'elements':created},indent=2))
-        result=ac.tapir('SetDetailsOfElements',{'elementsWithDetails':[dict(elementId=e['elementId'],details=dict(layerIndex=layer_ids[layers[1 if o['kind']=='duct' else 0]])) for e,o in zip(es,meta[start:start+50])]})
+        result=ac.tapir('SetDetailsOfElements',{'elementsWithDetails':[dict(elementId=e['elementId'],details=dict(layerIndex=layer_ids[layers[2 if o['kind'] in ('ceiling','ceiling-light') else 1 if o['kind']=='duct' else 0]])) for e,o in zip(es,meta[start:start+50])]})
         assert all(r.get('success') for r in result['executionResults']),result
     print(ac.tapir('SaveProject'));print('Archicad furniture created:',len(created))
 
