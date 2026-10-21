@@ -153,8 +153,8 @@ def main():
         },
         "comparison_precision_m2": 0.1,
         "limitations": [
-            "Partition thicknesses 70/50 mm were rejected by owner and remain unresolved.",
-            "Photo line separation suggests about 150 mm; not a measured thickness.",
+            "Kitchen partitions set to approximately 105 mm, based on owner clarification.",
+            "Kitchen right interior face offset 35 mm and outer-wall thickness 465 mm are calculated, not measured.",
             "Passing checks validates stored geometry and areas, not survey accuracy.",
         ],
         "bti_area_discrepancies": {
@@ -167,7 +167,7 @@ def main():
     }
     (HERE / "audit_result.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print(f"{len(checks) - len(failures)}/{len(checks)} checks passed")
-    print("UNRESOLVED: partition thicknesses; see BTI_REVIEW.md")
+    print("Kitchen partitions: approx. 105 mm per owner; right-wall alignment remains calculated.")
     for num, values in report["bti_area_discrepancies"].items():
         print(f"BTI MISMATCH {num}: model {values['model_m2']:.3f}, BTI {values['bti_m2']} m2")
     for failure in failures:

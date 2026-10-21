@@ -24,11 +24,17 @@ def test_room_area_matches_bti(num):
 
 def test_equal_kitchen_partitions_preserve_bti_dimensions():
     target = thickness(WALLS["kitchen_n"])[0]
+    assert target == g.T_WET_PART == 105
     assert thickness(WALLS["dining_kitchen"]) == pytest.approx((target, target), abs=0.1)
     assert g.DINING_RIGHT[0][0] - g.X_DINING_LEFT == 2320
     assert g.DINING_RIGHT[1][0] - g.X_DINING_LEFT == 2340
-    assert g.X_RIGHT - g.KITCHEN_LEFT[0][0] == 3640
-    assert g.X_RIGHT - g.KITCHEN_LEFT[1][0] == 3620
+    assert g.X_KITCHEN_RIGHT - g.KITCHEN_LEFT[0][0] == 3640
+    assert g.X_KITCHEN_RIGHT - g.KITCHEN_LEFT[1][0] == 3620
+
+
+def test_kitchen_outer_wall_retains_exterior_alignment():
+    assert g.X_KITCHEN_RIGHT + g.T_RIGHT_KITCHEN == g.X_RIGHT + g.T_RIGHT
+    assert g.X_RIGHT - g.X_B2 == 6030
 
 
 def test_total_areas_match_bti():

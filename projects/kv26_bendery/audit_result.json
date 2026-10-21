@@ -116,6 +116,14 @@
       "ok": true
     },
     {
+      "check": "wall right_kitchen: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall right_kitchen: thickness and height",
+      "ok": true
+    },
+    {
       "check": "wall wet_s: unique position",
       "ok": true
     },
@@ -426,11 +434,11 @@
       "bti_m2": 2.7
     },
     "37": {
-      "model_m2": 1.6390500000000001,
+      "model_m2": 1.639050000000001,
       "bti_m2": 1.6
     },
     "38": {
-      "model_m2": 4.346749999999998,
+      "model_m2": 4.34675,
       "bti_m2": 4.3
     }
   },
@@ -443,8 +451,8 @@
   },
   "comparison_precision_m2": 0.1,
   "limitations": [
-    "Partition thicknesses 70/50 mm were rejected by owner and remain unresolved.",
-    "Photo line separation suggests about 150 mm; not a measured thickness.",
+    "Kitchen partitions set to approximately 105 mm, based on owner clarification.",
+    "Kitchen right interior face offset 35 mm and outer-wall thickness 465 mm are calculated, not measured.",
     "Passing checks validates stored geometry and areas, not survey accuracy."
   ],
   "bti_area_discrepancies": {},
