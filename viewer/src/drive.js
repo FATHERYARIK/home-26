@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {WalkController,canStand} from './walk.js';
 import {ToyBalls} from './toy-balls.js';
-import {CarPhysics} from './drive-physics.js';
+import {RigidCarPhysics} from './rigid-car.js';
 
 // A toy-sized convertible fits the apartment's real doorways. Front is local -Z.
 export function createZefirCar(){
@@ -15,7 +15,7 @@ export function createZefirCar(){
   for(const x of [-.124,.124])box(.024,.065,.21,'white',x,.175,.02);
   box(.16,.1,.045,'black',0,.20,.105);box(.15,.025,.13,'black',0,.16,.025);
   car.userData.wheels=[];
-  for(const x of [-.139,.139])for(const z of [-.135,.135]){const wheel=mesh(new THREE.CylinderGeometry(.055,.055,.028,24),'black',x,.072,z);wheel.rotation.z=Math.PI/2;car.userData.wheels.push(wheel);const hub=mesh(new THREE.CylinderGeometry(.027,.027,.03,16),'metal',x,.072,z);hub.rotation.z=Math.PI/2;}
+  for(const x of [-.139,.139])for(const z of [-.135,.135]){const group=new THREE.Group();group.position.set(x,.072,z);car.add(group);const tire=mesh(new THREE.CylinderGeometry(.055,.055,.028,24),'black',0,0,0,group);tire.rotation.z=Math.PI/2;const hub=mesh(new THREE.CylinderGeometry(.027,.027,.03,16),'metal',0,0,0,group);hub.rotation.z=Math.PI/2;car.userData.wheels.push(group)}
   for(const x of [-.085,.085]){box(.048,.024,.012,'white',x,.145,-.224);box(.04,.017,.012,'pink',x,.144,.224)}
   const glass=new THREE.Mesh(new THREE.BoxGeometry(.23,.07,.009),new THREE.MeshStandardMaterial({color:'#b9e2de',transparent:true,opacity:.35,roughness:.15}));glass.position.set(0,.235,-.083);glass.rotation.x=-.22;car.add(glass);
   for(const x of [-.12,.12])box(.01,.08,.012,'metal',x,.235,-.083);
@@ -38,7 +38,7 @@ export function createZefirCar(){
 
 export class DriveController extends WalkController{
   constructor(camera,canvas,getData,onRoom,scene){
-    super(camera,canvas,getData,onRoom);this.balls=new ToyBalls(scene,getData);this.mouseMode='camera';this.physics=new CarPhysics();this.vehicle=new THREE.Group();this.model=createZefirCar();this.vehicle.add(this.model);scene.add(this.vehicle);this.vehicle.visible=false;
+    super(camera,canvas,getData,onRoom);this.balls=new ToyBalls(scene,getData);this.mouseMode='camera';this.headlights=true;this.physics=new RigidCarPhysics(getData());this.physicsData=getData();this.physicsFurnitureVisible=getData().furnitureVisible;this.vehicle=new THREE.Group();this.model=createZefirCar();this.vehicle.add(this.model);scene.add(this.vehicle);this.vehicle.visible=false;
     this.orbitYaw=0;this.cameraSnap=true;this.lastHud=0;this.lastRoomCheck=0;this.steering=0;this.cameraPoint=new THREE.Vector3();this.ray=new THREE.Raycaster();this.ground=new THREE.Plane(new THREE.Vector3(0,1,0),0);
     this.targetMarker=new THREE.Mesh(new THREE.RingGeometry(.07,.09,32),new THREE.MeshBasicMaterial({color:'#65bca2',transparent:true,opacity:.8,depthWrite:false,side:THREE.DoubleSide}));this.targetMarker.rotation.x=-Math.PI/2;this.targetMarker.visible=false;scene.add(this.targetMarker);
     this.shadow=new THREE.Mesh(new THREE.CircleGeometry(.23,32),new THREE.MeshBasicMaterial({color:'#2b3934',transparent:true,opacity:.16,depthWrite:false}));this.shadow.rotation.x=-Math.PI/2;this.shadow.visible=false;scene.add(this.shadow);
@@ -46,7 +46,7 @@ export class DriveController extends WalkController{
     canvas.addEventListener('keydown',e=>{
       if(!this.active||e.ctrlKey||e.metaKey||e.altKey)return;
       if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){this.mouseDrive=null;this.mouseTarget=null;this.targetMarker.visible=false}
-      if(['Space','ShiftLeft','ShiftRight','KeyR','KeyB','KeyF','KeyZ','KeyX','KeyC'].includes(e.code)){e.preventDefault();e.stopPropagation();this.keys.add(e.code);if(e.code==='Space'&&!e.repeat)this.jump();if(e.code==='KeyR'&&!e.repeat)this.reset();if(e.code==='KeyF'&&!e.repeat)this.toggleFlight();if(e.code==='KeyC')this.shoot()}
+      if(['Space','ShiftLeft','ShiftRight','KeyR','KeyB','KeyF','KeyZ','KeyX','KeyC','KeyV','KeyL'].includes(e.code)){e.preventDefault();e.stopPropagation();this.keys.add(e.code);if(e.code==='Space'&&!e.repeat)this.jump();if(e.code==='KeyR'&&!e.repeat)this.reset();if(e.code==='KeyF'&&!e.repeat)this.toggleFlight();if(e.code==='KeyC')this.shoot();if(e.code==='KeyV'&&!e.repeat)this.recover();if(e.code==='KeyL'&&!e.repeat)this.toggleHeadlights()}
     });
     document.querySelectorAll('[data-drive-action]').forEach(button=>{
       button.addEventListener('pointerdown',e=>{if(!this.active)return;e.preventDefault();button.setPointerCapture(e.pointerId);if(['brake','boost','up','down'].includes(button.dataset.driveAction))this.held.set(e.pointerId,{brake:'ShiftLeft',boost:'KeyB',up:'KeyZ',down:'KeyX'}[button.dataset.driveAction]);else this.action(button.dataset.driveAction)});
@@ -60,17 +60,20 @@ export class DriveController extends WalkController{
   toggleFlight(){this.physics.toggleFlight();this.updateFlightUI()}
   updateFlightUI(){document.querySelector('[data-drive-action=flight]')?.setAttribute('aria-pressed',String(this.physics.flying));document.querySelectorAll('[data-drive-action=up],[data-drive-action=down]').forEach(b=>b.hidden=!this.physics.flying)}
   shoot(){return this.active&&this.balls.fire(this.vehicle.position,this.yaw,performance.now())}
-  action(action){if(action==='shoot')this.shoot();if(action==='mouse'){this.mouseMode=this.mouseMode==='camera'?'drive':'camera';const button=document.querySelector('[data-drive-action=mouse]');button.textContent=this.mouseMode==='camera'?'Мышь: камера':'Мышь: ехать';button.setAttribute('aria-pressed',String(this.mouseMode==='drive'))}if(action==='flight')this.toggleFlight();if(action==='jump')this.jump();if(action==='reset')this.reset();if(action==='camera'){this.orbitYaw=0;this.pitch=0}}
+  recover(){this.physics.recover();this.cameraSnap=true}
+  toggleHeadlights(){this.headlights=!this.headlights;document.querySelector('[data-drive-action=lights]')?.setAttribute('aria-pressed',String(this.headlights))}
+  action(action){if(action==='lights')this.toggleHeadlights();if(action==='recover')this.recover();if(action==='shoot')this.shoot();if(action==='mouse'){this.mouseMode=this.mouseMode==='camera'?'drive':'camera';const button=document.querySelector('[data-drive-action=mouse]');button.textContent=this.mouseMode==='camera'?'Мышь: камера':'Мышь: ехать';button.setAttribute('aria-pressed',String(this.mouseMode==='drive'))}if(action==='flight')this.toggleFlight();if(action==='jump')this.jump();if(action==='reset')this.reset();if(action==='camera'){this.orbitYaw=0;this.pitch=0}}
   jump(){return this.active&&this.physics.jump()}
   reset(){if(this.currentRoom)this.teleport(this.currentRoom)}
   enter(room){this.active=true;this.clear();this.vehicle.visible=true;this.shadow.visible=true;this.camera.fov=65;this.camera.near=.025;this.camera.updateProjectionMatrix();this.teleport(room);this.canvas.focus({preventScroll:true})}
   leave(){super.leave();this.vehicle.visible=false;this.shadow.visible=false;this.targetMarker.visible=false;this.camera.near=.1;this.camera.updateProjectionMatrix()}
   teleport(room){
+    if(this.physicsData!==this.getData()||this.physicsFurnitureVisible!==this.getData().furnitureVisible){this.physics=new RigidCarPhysics(this.getData());this.physicsData=this.getData();this.physicsFurnitureVisible=this.getData().furnitureVisible}
     this.clear();this.teleporting=true;super.teleport(room);this.teleporting=false;const data=this.getData();let x=this.camera.position.x,z=this.camera.position.z;
     if(!canStand(data,x,z,.26)){const candidates=[];const xs=room.polygon.map(p=>p[0]),zs=room.polygon.map(p=>p[1]);for(let a=Math.min(...xs)+.28;a<Math.max(...xs);a+=.12)for(let b=Math.min(...zs)+.28;b<Math.max(...zs);b+=.12)if(canStand(data,a,b,.26))candidates.push([a,b]);candidates.sort((a,b)=>Math.hypot(a[0]-x,a[1]-z)-Math.hypot(b[0]-x,b[1]-z));if(candidates.length)[x,z]=candidates[0];}
     const clearance=yaw=>{let d=0;for(let step=.04;step<=1.2;step+=.04){if(!canStand(data,x-Math.sin(yaw)*step,z-Math.cos(yaw)*step,.26))break;d=step}return d};
     if(clearance(this.yaw)<.55){const headings=Array.from({length:24},(_,i)=>this.yaw+i*Math.PI/12);headings.sort((a,b)=>clearance(b)-clearance(a));this.yaw=headings[0];}
-    this.lastRoomCheck=0;this.physics.reset(x,z,this.yaw);this.updateFlightUI();this.vehicle.position.set(x,0,z);this.orbitYaw=0;this.pitch=0;this.cameraSnap=true;this.currentRoom=room;this.look();
+    this.lastRoomCheck=0;this.physics.reset(x,z,this.yaw);this.updateFlightUI();this.syncVisual(.016,0,0);this.orbitYaw=0;this.pitch=0;this.cameraSnap=true;this.currentRoom=room;this.look();
   }
   pointerDown(e){
     if(!this.active||![0,2].includes(e.button))return;e.preventDefault();this.canvas.focus({preventScroll:true});this.canvas.setPointerCapture(e.pointerId);
@@ -97,10 +100,9 @@ export class DriveController extends WalkController{
   moveBy(key,distance){if(['KeyA','ArrowLeft','KeyQ'].includes(key))this.yaw+=distance*1.8;else if(['KeyD','ArrowRight','KeyE'].includes(key))this.yaw-=distance*1.8;else this.advance(['KeyS','ArrowDown'].includes(key)?-distance:distance);this.physics.yaw=this.yaw;this.look()}
   advance(distance){this.physics.x=this.vehicle.position.x;this.physics.z=this.vehicle.position.z;this.physics.yaw=this.yaw;this.physics.move(-Math.sin(this.yaw)*distance,-Math.cos(this.yaw)*distance,(x,z,height=0)=>canStand(this.getData(),x,z,.26,height));this.syncVisual(.016,0,0)}
   syncVisual(dt,steer,throttle){
-    const state=this.physics;this.model.userData.flame.visible=state.boostActive;this.model.userData.flame.scale.z=1+Math.min(1,Math.abs(this.speed))*.25;this.yaw=state.yaw;this.vehicle.position.set(state.x,state.height,state.z);this.vehicle.rotation.y=this.yaw;
-    const spring=Math.sin(state.landing*16)*state.landing*.035;
-    this.model.position.y=spring;this.model.rotation.z=THREE.MathUtils.damp(this.model.rotation.z,-steer*Math.min(.10,Math.abs(this.speed)*.07),10,dt);this.model.rotation.x=THREE.MathUtils.damp(this.model.rotation.x,-throttle*.035+state.impact*.10,12,dt);
-    for(const wheel of this.model.userData.wheels)wheel.rotation.x=-state.travel/.055;
+    const state=this.physics;this.model.userData.flame.visible=state.boostActive;this.model.userData.flame.scale.z=1+Math.min(1,Math.abs(this.speed))*.25;this.yaw=state.yaw;this.vehicle.position.copy(state.chassis.position);this.vehicle.quaternion.copy(state.chassis.quaternion);this.model.position.y=-.13;this.model.rotation.set(0,0,0);
+    const inverse=state.chassis.quaternion.conjugate();
+    for(let i=0;i<this.model.userData.wheels.length;i++){state.vehicle.updateWheelTransform(i);const t=state.vehicle.wheelInfos[i].worldTransform,local=state.chassis.pointToLocalFrame(t.position),q=inverse.mult(t.quaternion),wheel=this.model.userData.wheels[i];wheel.position.set(local.x,local.y+.13,local.z);wheel.quaternion.copy(q)}
     this.model.userData.tail.rotation.y=Math.sin(state.travel*10)*.15;
     this.shadow.position.set(state.x,.008,state.z);this.shadow.scale.setScalar(1+state.height*.4);this.shadow.material.opacity=.16/(1+state.height*3);
     // Room labels change only when the room changes, at most 7 times a second.
@@ -117,6 +119,6 @@ export class DriveController extends WalkController{
     if(this.mouseDrive&&this.mouseTarget&&!throttle&&!steer){const dx=this.mouseTarget.x-this.physics.x,dz=this.mouseTarget.z-this.physics.z,angle=Math.atan2(-dx,-dz);const diff=Math.atan2(Math.sin(angle-this.yaw),Math.cos(angle-this.yaw));steer=THREE.MathUtils.clamp(diff*2.3,-1,1);const distance=Math.hypot(dx,dz);throttle=distance>.24&&Math.abs(diff)<1.15?Math.min(.85,(distance-.20)*1.3)*Math.max(.25,Math.cos(diff)):0;brake=brake||distance<.24;this.orbitYaw=THREE.MathUtils.damp(this.orbitYaw,0,5,dt)}
     this.steering=THREE.MathUtils.damp(this.steering,steer,12,dt);steer=this.steering;
     this.physics.step(dt,{throttle,steer,brake,boost:keys.has('KeyB'),lift:Number(keys.has('KeyZ'))-Number(keys.has('KeyX'))},(x,z,height=0)=>canStand(this.getData(),x,z,.26,height));this.syncVisual(dt,steer,throttle);this.look(dt);this.balls.update(dt);if(keys.has('KeyC'))this.shoot();
-    if(time-this.lastHud>100){const hud=document.getElementById('drive-speed');if(hud)hud.textContent=this.physics.impact>.08?'Бум!':this.physics.flying?'Полёт · '+this.physics.height.toFixed(1)+' м':this.physics.boostActive?'Турбо!':!this.physics.grounded?'В воздухе':`${Math.abs(this.speed*3.6).toLocaleString('ru-RU',{maximumFractionDigits:1})} км/ч`;this.lastHud=time}
+    if(time-this.lastHud>100){const hud=document.getElementById('drive-speed');if(hud)hud.textContent=this.physics.overturned?'На боку · V':this.physics.impact>.08?'Бум!':this.physics.flying?'Полёт · '+this.physics.height.toFixed(1)+' м':this.physics.boostActive?'Турбо!':!this.physics.grounded?'В воздухе':`${Math.abs(this.speed*3.6).toLocaleString('ru-RU',{maximumFractionDigits:1})} км/ч`;this.lastHud=time}
   }
 }

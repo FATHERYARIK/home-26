@@ -31,7 +31,7 @@ test('Zefirchik: chase camera, steering, collision, room jumps and exit',async({
 test('mobile: gas and steering controls, no page overflow',async({page})=>{
   await page.setViewportSize({width:390,height:844});await page.goto('/?project=replanning&view=drive');await page.waitForFunction(()=>window.modelReady);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.locator('[data-drive-action=mouse]').click();const start=await page.evaluate(()=>window.viewerDriver.vehicle.position.toArray());const box=await page.getByRole('button',{name:'Газ',exact:true}).boundingBox();
+  await page.locator('#drive-more summary').click();await page.locator('[data-drive-action=mouse]').click();const start=await page.evaluate(()=>window.viewerDriver.vehicle.position.toArray());const box=await page.getByRole('button',{name:'Газ',exact:true}).boundingBox();
   await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();await page.waitForTimeout(550);await page.mouse.up();
   const end=await page.evaluate(()=>window.viewerDriver.vehicle.position.toArray());expect(Math.hypot(end[0]-start[0],end[2]-start[2])).toBeGreaterThan(.05);
   await expect(page.getByRole('button',{name:'Повернуть влево',exact:true})).toBeVisible();await page.screenshot({path:'test-results/zefirchik-mobile.png'});
@@ -39,13 +39,13 @@ test('mobile: gas and steering controls, no page overflow',async({page})=>{
 
 test('mouse driving, camera orbit, jump, impact and reset',async({page})=>{
   await page.goto('/?project=replanning&view=drive');await page.waitForFunction(()=>window.modelReady);await page.locator('.room-row[data-room="26-35"]').click();
-  await page.locator('[data-drive-action=mouse]').click();const start=await page.evaluate(()=>window.viewerDriver.vehicle.position.toArray());
+  await page.locator('#drive-more summary').click();await page.locator('[data-drive-action=mouse]').click();const start=await page.evaluate(()=>window.viewerDriver.vehicle.position.toArray());
   const target=await page.evaluate(()=>{const d=window.viewerDriver,c=window.viewerCamera,p=d.vehicle.position;const v=c.position.clone().set(p.x-Math.sin(d.yaw)*.8,0,p.z-Math.cos(d.yaw)*.8).project(c);const r=document.querySelector('#view-3d canvas').getBoundingClientRect();return {x:r.x+(v.x+1)*r.width/2,y:r.y+(1-v.y)*r.height/2}});
   await page.mouse.move(target.x,target.y);await page.mouse.down();await expect.poll(async()=>{const p=await page.evaluate(()=>window.viewerDriver.vehicle.position.toArray());return Math.hypot(p[0]-start[0],p[2]-start[2])},{timeout:10000}).toBeGreaterThan(.12);await page.mouse.up();
   const yaw=await page.evaluate(()=>window.viewerDriver.yaw);const box=await page.locator('#view-3d canvas').boundingBox();await page.mouse.move(box.x+box.width*.5,box.y+box.height*.5);await page.mouse.down({button:'right'});await page.mouse.move(box.x+box.width*.65,box.y+box.height*.5,{steps:8});await page.mouse.up({button:'right'});expect(Math.abs(await page.evaluate(()=>window.viewerDriver.orbitYaw))).toBeGreaterThan(.2);expect(await page.evaluate(()=>window.viewerDriver.yaw)).toBeCloseTo(yaw,2);
   await page.keyboard.press('Space');await expect.poll(()=>page.evaluate(()=>window.viewerDriver.physics.height),{timeout:10000}).toBeGreaterThan(.08);const jumps=await page.evaluate(()=>window.viewerDriver.physics.jumpCount);await page.keyboard.press('Space');expect(await page.evaluate(()=>window.viewerDriver.physics.jumpCount)).toBe(jumps);
   await page.screenshot({path:'test-results/zefirchik-jump.png'});await expect.poll(()=>page.evaluate(()=>window.viewerDriver.physics.grounded),{timeout:10000}).toBe(true);
-  await page.evaluate(()=>{const d=window.viewerDriver;d.physics.reset(4.25,-2.25,-Math.PI/2);d.syncVisual(.016,0,0)});await page.keyboard.down('w');await expect.poll(()=>page.evaluate(()=>window.viewerDriver.physics.hitCount),{timeout:10000}).toBeGreaterThan(0);await page.keyboard.up('w');expect(await page.evaluate(()=>window.viewerDriver.physics.x)).toBeLessThan(4.375);
+  await page.evaluate(()=>{const d=window.viewerDriver;d.physics.reset(4.25,-2.25,-Math.PI/2);d.syncVisual(.016,0,0)});await page.keyboard.down('w');await expect.poll(()=>page.evaluate(()=>window.viewerDriver.physics.hitCount),{timeout:10000}).toBeGreaterThan(0);await page.keyboard.up('w');expect(await page.evaluate(()=>{const b=window.viewerDriver.physics.chassis;b.updateAABB();return b.aabb.upperBound.x})).toBeLessThan(4.64);
   await page.keyboard.press('r');expect(await page.evaluate(()=>window.viewerDriver.physics.height)).toBe(0);expect(await page.evaluate(()=>window.viewerDriver.physics.hitCount)).toBe(0);await expect(page.locator('#drive-speed')).toBeVisible();
 });
 
@@ -58,7 +58,7 @@ test('mobile jump and brake buttons work and disappear outside driving mode',asy
 
 test('keyboard takes priority over mouse and camera can be reset',async({page})=>{
   await page.goto('/?project=furnished&view=drive');await page.waitForFunction(()=>window.modelReady);
-  await page.locator('[data-drive-action=mouse]').click();await page.locator('#view-3d canvas').scrollIntoViewIfNeeded();const box=await page.locator('#view-3d canvas').boundingBox();
+  await page.locator('#drive-more summary').click();await page.locator('[data-drive-action=mouse]').click();await page.locator('#view-3d canvas').scrollIntoViewIfNeeded();const box=await page.locator('#view-3d canvas').boundingBox();
   await page.mouse.move(box.x+box.width*.5,box.y+box.height*.5);await page.mouse.down();
   expect(await page.evaluate(()=>!!window.viewerDriver.mouseDrive)).toBe(true);
   await page.keyboard.down('w');expect(await page.evaluate(()=>window.viewerDriver.mouseDrive)).toBe(null);await page.keyboard.up('w');await page.mouse.up();
