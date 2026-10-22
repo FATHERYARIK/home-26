@@ -34,7 +34,7 @@ export function buildFurniture(data){
     const wood=['26-34','26-35'].includes(room.id);
     const floor=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({map:wood?textures.wood:textures.tile,roughness:.9,side:THREE.DoubleSide}));floor.position.y=.003;group.add(floor);
   }
-  const screen=screenTexture();
+  const screen=screenTexture(),materials=new Map();
   for(const item of data.furniture.items){
     const root=new THREE.Group();root.name=item.name;root.userData.itemId=item.id;
     root.position.set(item.x,0,-item.y);if(['ceiling','ceiling-light'].includes(item.kind)){root.userData.walkCeiling=true;root.visible=false}group.add(root);
@@ -47,7 +47,8 @@ export function buildFurniture(data){
       }else if(p.shape==='sphere')geometry=new THREE.SphereGeometry(.5,16,12).scale(p.w,p.h,p.d);
       else if(p.shape==='rounded')geometry=new RoundedBoxGeometry(p.w,p.h,p.d,3,Math.min(.045,p.w*.18,p.h*.18,p.d*.18));
       else geometry=new THREE.BoxGeometry(p.w,p.h,p.d);
-      const material=new THREE.MeshStandardMaterial({color:p.color,roughness:.76,metalness:p.color==='#9aa7a6'?.35:0});
+      const materialKey=[p.color,item.kind==='ceiling',p.shape==='light',item.kind==='tv'].join(':');
+      let material=materials.get(materialKey);if(!material){material=new THREE.MeshStandardMaterial({color:p.color,roughness:.76,metalness:p.color==='#9aa7a6'?.35:0});materials.set(materialKey,material)}
       if(item.kind==='ceiling')material.roughness=1;
       if(p.shape==='light'){material.emissive.set('#fff1d6');material.emissiveIntensity=2;material.roughness=1}
       if(item.kind==='tv'&&p.color==='#335468'){material.map=screen;material.color.set('#ffffff');material.emissive.set('#ffffff');material.emissiveMap=screen;material.emissiveIntensity=.28;material.roughness=.32}
@@ -64,12 +65,3 @@ export function buildFurniture(data){
   return group;
 }
 
-const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function furniturePlan(data){
-  if(data.furnitureVisible===false)return '';
-  return (data.furniture?.items||[]).filter(item=>item.kind!=='ceiling').map(item=>{
-    const overhead=!item.block;
-    const parts=overhead?[]:item.parts.filter(p=>p.w*p.d>.003&&p.z+p.h>.15).sort((a,b)=>(a.z+a.h)-(b.z+b.h));
-    return `<g data-item="${item.id}" class="furniture-item" tabindex="0" role="button" aria-label="${safe(item.name)}"><title>${safe(item.name)} · ${Math.round(item.w*1000)} × ${Math.round(item.d*1000)} мм</title>${overhead?`<rect x="${item.x}" y="${-item.y-item.d}" width="${item.w}" height="${item.d}" class="furniture-overhead"/>`:parts.map(p=>`<rect x="${item.x+p.x}" y="${-item.y-p.y-p.d}" width="${p.w}" height="${p.d}" rx="${p.shape==='rounded'?.045:p.shape?.includes('ound')?Math.min(p.w,p.d)/2:0}" fill="${p.color}" stroke="#766f604f" stroke-width=".01"/>`).join('')}</g>`;
-  }).join('');
-}

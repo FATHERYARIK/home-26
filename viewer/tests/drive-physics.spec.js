@@ -23,3 +23,15 @@ test('fixed substeps keep steering stable across frame rates and cap long pauses
   expect(a.x).toBeCloseTo(b.x,3);expect(a.z).toBeCloseTo(b.z,3);expect(a.yaw).toBeCloseTo(b.yaw,3);
   const x=a.x,z=a.z;a.step(10,{throttle:1},open);expect(Math.hypot(a.x-x,a.z-z)).toBeLessThan(.18);
 });
+
+test('boost accelerates faster, caps speed and yields to brakes',()=>{
+ const normal=new CarPhysics(),turbo=new CarPhysics();run(normal,1,{throttle:1});run(turbo,1,{throttle:1,boost:true});expect(turbo.speed).toBeGreaterThan(normal.speed+.6);expect(turbo.speed).toBeLessThanOrEqual(2.8);expect(turbo.boostActive).toBe(true);
+ run(turbo,.5,{throttle:1,boost:true,brake:true});expect(Math.abs(turbo.speed)).toBeLessThan(.01);expect(turbo.boostActive).toBe(false);
+});
+test('flight hovers, changes height and returns to the floor',()=>{
+ const car=new CarPhysics();car.toggleFlight();run(car,1,{});expect(car.height).toBeGreaterThan(1);expect(car.grounded).toBe(false);run(car,1,{lift:1});expect(car.height).toBeGreaterThan(1.5);expect(car.height).toBeLessThanOrEqual(1.8);car.toggleFlight();run(car,2,{});expect(car.height).toBe(0);expect(car.grounded).toBe(true);
+});
+test('flight cannot descend through furniture and walls still block horizontal movement',()=>{
+ const car=new CarPhysics();car.toggleFlight();run(car,1,{});car.toggleFlight();run(car,1,{},(x,z,height)=>height>.8);expect(car.height).toBeGreaterThan(.8);run(car,1,{},open);expect(car.grounded).toBe(true);
+ car.toggleFlight();run(car,2,{throttle:1},(x,z)=>z>-.5);expect(car.z).toBeGreaterThan(-.5);
+});

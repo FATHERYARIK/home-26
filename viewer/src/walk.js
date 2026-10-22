@@ -24,16 +24,16 @@ function navigation(data){
   n={walls:data.walls,rooms:data.rooms,furniture:data.furniture,
     floors:[...data.rooms.map(r=>bounded(r.polygon)),...data.balcony.map(b=>bounded(b.outer))],
     obstacles:data.walls.map(w=>({...bounded(w.outer),holes:w.holes})),
-    furnitureBounds:(data.furniture?.items||[]).filter(o=>o.block).flatMap(o=>o.footprints.map(r=>bounded(r.map(p=>[p[0],-p[1]]))))};
+    furnitureBounds:(data.furniture?.items||[]).filter(o=>o.block).flatMap(o=>o.footprints.map(r=>({...bounded(r.map(p=>[p[0],-p[1]])),top:Math.max(...o.parts.map(p=>p.z+p.h))})))};
   navigationCache.set(data,n);return n;
 }
-export function canStand(data,x,z,radius=.12) {
+export function canStand(data,x,z,radius=.12,height=0) {
   const n=navigation(data),p=[0,0];
   for(let i=-1;i<12;i++){
     p[0]=i<0?x:x+Math.cos(i*Math.PI/6)*radius;p[1]=i<0?z:z+Math.sin(i*Math.PI/6)*radius;
     if(!n.floors.some(b=>contains(p,b))&&!data.openings.some(o=>o.kind==='door'&&segmentDistance(p,o.a,o.b)<.65))return false;
     if(n.obstacles.some(b=>contains(p,b)&&!b.holes.some(h=>inside(p,h))))return false;
-    if(data.furnitureVisible!==false&&n.furnitureBounds.some(b=>contains(p,b)))return false;
+    if(data.furnitureVisible!==false&&n.furnitureBounds.some(b=>height<b.top+.025&&contains(p,b)))return false;
   }
   return true;
 }

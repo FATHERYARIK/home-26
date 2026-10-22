@@ -65,3 +65,10 @@ test('keyboard takes priority over mouse and camera can be reset',async({page})=
   await page.evaluate(()=>{window.viewerDriver.orbitYaw=1.2;window.viewerDriver.pitch=.3});
   await page.locator('[data-drive-action="camera"]').click();expect(await page.evaluate(()=>window.viewerDriver.orbitYaw)).toBe(0);
 });
+
+test('flight and turbo controls expose height and flame without leaving the apartment',async({page})=>{
+ await page.goto('/?project=furnished&view=drive');await page.waitForFunction(()=>window.modelReady);await page.locator('.room-row[data-room="26-35"]').click();
+ await page.locator('[data-drive-action=flight]').click();await expect(page.locator('[data-drive-action=flight]')).toHaveAttribute('aria-pressed','true');await expect(page.locator('[data-drive-action=up]')).toBeVisible();await expect.poll(()=>page.evaluate(()=>window.viewerDriver.physics.height)).toBeGreaterThan(.7);
+ await page.keyboard.down('b');await page.keyboard.down('w');await expect.poll(()=>page.evaluate(()=>window.viewerDriver.model.userData.flame.visible)).toBe(true);await page.keyboard.up('b');await page.keyboard.up('w');await expect.poll(()=>page.evaluate(()=>window.viewerDriver.model.userData.flame.visible)).toBe(false);
+ await page.locator('[data-drive-action=flight]').click();await expect(page.locator('[data-drive-action=up]')).toBeHidden();await page.keyboard.press('r');expect(await page.evaluate(()=>window.viewerDriver.physics.flying)).toBe(false);expect(await page.evaluate(()=>window.viewerDriver.physics.height)).toBe(0);
+});

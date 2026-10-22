@@ -63,3 +63,9 @@ test('mobile: responsive page and room controls stay within viewport',async({pag
   await page.locator('#clear-room').click();
   await page.screenshot({path:'test-results/mobile-2d.png',fullPage:true});
 });
+
+test('2D initial load defers the 3D engine and game',async({page})=>{
+ const requests=[];page.on('request',r=>requests.push(r.url()));await page.goto('/?project=furnished');await expect(page.locator('.furniture-item')).toHaveCount(82);
+ expect(requests.some(u=>/three[._]|\/three\/|\/src\/(drive|walk|furniture)\.js/.test(u))).toBe(false);
+ await page.locator('#mode-3d').click();await page.waitForFunction(()=>window.modelReady);expect(requests.some(u=>/three[._]|\/three\//.test(u))).toBe(true);
+});
