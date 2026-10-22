@@ -32,7 +32,7 @@ export function buildFurniture(data){
     const shape=new THREE.Shape();room.polygon.forEach((p,i)=>i?shape.lineTo(p[0],-p[1]):shape.moveTo(p[0],-p[1]));
     const geometry=new THREE.ShapeGeometry(shape);geometry.rotateX(-Math.PI/2);
     const wood=['26-34','26-35'].includes(room.id);
-    const floor=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({map:wood?textures.wood:textures.tile,roughness:.9,side:THREE.DoubleSide}));floor.position.y=.003;group.add(floor);
+    const floor=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({map:wood?textures.wood:textures.tile,roughness:.9,side:THREE.DoubleSide}));floor.receiveShadow=true;floor.position.y=.003;group.add(floor);
   }
   const screen=screenTexture(),materials=new Map();
   for(const item of data.furniture.items){
@@ -52,7 +52,7 @@ export function buildFurniture(data){
       if(item.kind==='ceiling')material.roughness=1;
       if(p.shape==='light'){material.emissive.set('#fff1d6');material.emissiveIntensity=2;material.roughness=1}
       if(item.kind==='tv'&&p.color==='#335468'){material.map=screen;material.color.set('#ffffff');material.emissive.set('#ffffff');material.emissiveMap=screen;material.emissiveIntensity=.28;material.roughness=.32}
-      const mesh=new THREE.Mesh(geometry,material);mesh.position.set(p.x+p.w/2,p.z+p.h/2,-p.y-p.d/2);mesh.userData.itemId=item.id;mesh.castShadow=true;root.add(mesh);
+      const mesh=new THREE.Mesh(geometry,material);mesh.position.set(p.x+p.w/2,p.z+p.h/2,-p.y-p.d/2);mesh.userData.itemId=item.id;mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);
     }
     if(item.kind==='ceiling-light'){
       const light=new THREE.PointLight('#fff1d6',.45,4,2);light.position.set(item.w/2,2.48,-item.d/2);root.add(light);

@@ -38,6 +38,8 @@ export function canStand(data,x,z,radius=.12,height=0) {
   return true;
 }
 
+export function roomAt(data,x,z){return data.rooms.find(r=>inside([x,z],r.polygon))}
+
 export class WalkController {
   constructor(camera,canvas,getData,onRoom) {
     Object.assign(this,{camera,canvas,getData,onRoom,active:false,yaw:0,pitch:0});
