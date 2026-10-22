@@ -1,0 +1,514 @@
+{
+  "project": {
+    "isUntitled": false,
+    "isTeamwork": false,
+    "projectLocation": "/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_furnished/kv26_furnished.pln",
+    "projectPath": "/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_furnished/kv26_furnished.pln",
+    "projectName": "kv26_furnished"
+  },
+  "checks": [
+    {
+      "check": "walls: no duplicate segments",
+      "ok": true
+    },
+    {
+      "check": "zones: one per room plus balcony",
+      "ok": true
+    },
+    {
+      "check": "wall facade: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall facade: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall end: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall end: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall living_n: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall living_n: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall corr_w: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall corr_w: confirmed gypsum material",
+      "ok": true
+    },
+    {
+      "check": "wall corr_w: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall corr_n: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall corr_n: confirmed gypsum material",
+      "ok": true
+    },
+    {
+      "check": "wall corr_n: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall bear: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall bear: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall dining_n: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall dining_n: confirmed gypsum material",
+      "ok": true
+    },
+    {
+      "check": "wall dining_n: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall kitchen_n: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall kitchen_n: confirmed gypsum material",
+      "ok": true
+    },
+    {
+      "check": "wall kitchen_n: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall kitchen_n_left: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall kitchen_n_left: confirmed gypsum material",
+      "ok": true
+    },
+    {
+      "check": "wall kitchen_n_left: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall kitchen_n_duct: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall kitchen_n_duct: confirmed gypsum material",
+      "ok": true
+    },
+    {
+      "check": "wall kitchen_n_duct: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall dining_kitchen: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall dining_kitchen: confirmed gypsum material",
+      "ok": true
+    },
+    {
+      "check": "wall dining_kitchen: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall right: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall right: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall right_kitchen: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall right_kitchen: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall wet_s: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall wet_s: confirmed gypsum material",
+      "ok": true
+    },
+    {
+      "check": "wall wet_s: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall wc_bath: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall wc_bath: confirmed gypsum material",
+      "ok": true
+    },
+    {
+      "check": "wall wc_bath: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall bath_e: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall bath_e: confirmed gypsum material",
+      "ok": true
+    },
+    {
+      "check": "wall bath_e: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall bath_n: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall bath_n: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall hall_n: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall hall_n: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall entry_w: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall entry_w: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "wall entry: unique position",
+      "ok": true
+    },
+    {
+      "check": "wall entry: thickness and height",
+      "ok": true
+    },
+    {
+      "check": "Door: count",
+      "ok": true
+    },
+    {
+      "check": "Д1: unique position",
+      "ok": true
+    },
+    {
+      "check": "Д1: size and library part",
+      "ok": true
+    },
+    {
+      "check": "Д1: swing",
+      "ok": true
+    },
+    {
+      "check": "Д2: unique position",
+      "ok": true
+    },
+    {
+      "check": "Д2: size and library part",
+      "ok": true
+    },
+    {
+      "check": "Д2: swing",
+      "ok": true
+    },
+    {
+      "check": "Д3: unique position",
+      "ok": true
+    },
+    {
+      "check": "Д3: size and library part",
+      "ok": true
+    },
+    {
+      "check": "Д3: swing",
+      "ok": true
+    },
+    {
+      "check": "Д5: unique position",
+      "ok": true
+    },
+    {
+      "check": "Д5: size and library part",
+      "ok": true
+    },
+    {
+      "check": "Д5: swing",
+      "ok": true
+    },
+    {
+      "check": "Д6: unique position",
+      "ok": true
+    },
+    {
+      "check": "Д6: size and library part",
+      "ok": true
+    },
+    {
+      "check": "Д6: swing",
+      "ok": true
+    },
+    {
+      "check": "П1: unique position",
+      "ok": true
+    },
+    {
+      "check": "П1: size and library part",
+      "ok": true
+    },
+    {
+      "check": "Д7: unique position",
+      "ok": true
+    },
+    {
+      "check": "Д7: size and library part",
+      "ok": true
+    },
+    {
+      "check": "Д7: swing",
+      "ok": true
+    },
+    {
+      "check": "Window: count",
+      "ok": true
+    },
+    {
+      "check": "ОК1: unique position",
+      "ok": true
+    },
+    {
+      "check": "ОК1: size and library part",
+      "ok": true
+    },
+    {
+      "check": "ОК1: sill",
+      "ok": true
+    },
+    {
+      "check": "ОК2: unique position",
+      "ok": true
+    },
+    {
+      "check": "ОК2: size and library part",
+      "ok": true
+    },
+    {
+      "check": "ОК2: sill",
+      "ok": true
+    },
+    {
+      "check": "ОК3: unique position",
+      "ok": true
+    },
+    {
+      "check": "ОК3: size and library part",
+      "ok": true
+    },
+    {
+      "check": "ОК3: sill",
+      "ok": true
+    },
+    {
+      "check": "ОК4: unique position",
+      "ok": true
+    },
+    {
+      "check": "ОК4: size and library part",
+      "ok": true
+    },
+    {
+      "check": "ОК4: sill",
+      "ok": true
+    },
+    {
+      "check": "zone 26-32: unique",
+      "ok": true
+    },
+    {
+      "check": "zone 26-32: planned name",
+      "ok": true
+    },
+    {
+      "check": "zone 26-32: outline and planned area",
+      "ok": true
+    },
+    {
+      "check": "zone 26-33: unique",
+      "ok": true
+    },
+    {
+      "check": "zone 26-33: planned name",
+      "ok": true
+    },
+    {
+      "check": "zone 26-33: outline and planned area",
+      "ok": true
+    },
+    {
+      "check": "zone 26-34: unique",
+      "ok": true
+    },
+    {
+      "check": "zone 26-34: planned name",
+      "ok": true
+    },
+    {
+      "check": "zone 26-34: outline and planned area",
+      "ok": true
+    },
+    {
+      "check": "zone 26-35: unique",
+      "ok": true
+    },
+    {
+      "check": "zone 26-35: planned name",
+      "ok": true
+    },
+    {
+      "check": "zone 26-35: outline and planned area",
+      "ok": true
+    },
+    {
+      "check": "zone 36: unique",
+      "ok": true
+    },
+    {
+      "check": "zone 36: planned name",
+      "ok": true
+    },
+    {
+      "check": "zone 36: outline and planned area",
+      "ok": true
+    },
+    {
+      "check": "zone 37: unique",
+      "ok": true
+    },
+    {
+      "check": "zone 37: planned name",
+      "ok": true
+    },
+    {
+      "check": "zone 37: outline and planned area",
+      "ok": true
+    },
+    {
+      "check": "zone 38: unique",
+      "ok": true
+    },
+    {
+      "check": "zone 38: planned name",
+      "ok": true
+    },
+    {
+      "check": "zone 38: outline and planned area",
+      "ok": true
+    },
+    {
+      "check": "slabs: floor, ceiling, balcony",
+      "ok": true
+    },
+    {
+      "check": "balcony: unique zone",
+      "ok": true
+    },
+    {
+      "check": "flat: total area matches planned geometry",
+      "ok": true
+    },
+    {
+      "check": "balcony: area matches BTI",
+      "ok": true
+    },
+    {
+      "check": "flat with balcony: total area matches planned geometry",
+      "ok": true
+    }
+  ],
+  "areas": {
+    "26-32": {
+      "model_m2": 14.084654519999994,
+      "planned_m2": 14.1,
+      "baseline_m2": 13.8
+    },
+    "26-33": {
+      "model_m2": 16.474678570000002,
+      "planned_m2": 16.5,
+      "baseline_m2": 14.7
+    },
+    "26-34": {
+      "model_m2": 8.0036,
+      "planned_m2": 8.0,
+      "baseline_m2": 10.0
+    },
+    "26-35": {
+      "model_m2": 20.7887,
+      "planned_m2": 20.8,
+      "baseline_m2": 20.8
+    },
+    "36": {
+      "model_m2": 2.720249439999999,
+      "planned_m2": 2.7,
+      "baseline_m2": 2.7
+    },
+    "37": {
+      "model_m2": 1.639050000000001,
+      "planned_m2": 1.6,
+      "baseline_m2": 1.6
+    },
+    "38": {
+      "model_m2": 4.34675,
+      "planned_m2": 4.3,
+      "baseline_m2": 4.3
+    }
+  },
+  "totals": {
+    "flat_m2": 68.05768253,
+    "balcony_m2": 3.0549999999999997,
+    "with_balcony_m2": 68.97418253,
+    "bti_flat_m2": 67.9,
+    "planned_flat_m2": 68.1,
+    "bti_with_balcony_m2": 68.8,
+    "planned_with_balcony_m2": 69.0
+  },
+  "comparison_precision_m2": 0.1,
+  "limitations": [
+    "Kitchen partitions set to approximately 105 mm, based on owner clarification.",
+    "Kitchen right interior face offset 35 mm and outer-wall thickness 465 mm are calculated, not measured.",
+    "Passing checks validates stored geometry and areas, not survey accuracy."
+  ],
+  "planned_area_discrepancies": {},
+  "failures": [],
+  "scope": "Element parameters, not GDL symbol or wall-hole dimensions"
+}

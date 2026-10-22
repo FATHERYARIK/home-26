@@ -86,9 +86,9 @@ function setMode(mode){
   $('view-2d').hidden=state.mode!=='2d';$('view-3d').hidden=state.mode==='2d';
   $('view-3d').setAttribute('aria-labelledby',state.mode==='drive'?'mode-drive':navigating()?'mode-walk':'mode-3d');
   $('dimensions').hidden=state.mode!=='2d';$('walk-hud').hidden=!navigating();$('walk-pad').hidden=!navigating();
-  $('viewer').classList.toggle('walking',navigating());
+  $('viewer').classList.toggle('walking',navigating());$('viewer').classList.toggle('driving',state.mode==='drive');$('drive-actions').hidden=state.mode!=='drive';
   $('canvas-caption').textContent=state.mode==='drive'?'Зефирчик за рулём':navigating()?'Прогулка по квартире':state.mode==='3d'?'3D из Archicad':'План квартиры';
-  $('view-hint').lastElementChild.textContent=state.mode==='drive'?'W / S — газ и назад · A / D — руль · Пробел — тормоз · Esc — обзор':navigating()?'WASD / стрелки — идти · Потяните мышью — осмотреться · Esc — обзор':state.mode==='3d'?'Выберите комнату — приблизить · Перетаскивание — вращение':'Колесо — масштаб · Перетаскивание — перемещение';
+  $('view-hint').lastElementChild.textContent=state.mode==='drive'?'ЛКМ — ехать к указателю · ПКМ — камера · WASD — руль · Space — прыжок · Shift — тормоз':navigating()?'WASD / стрелки — идти · Потяните мышью — осмотреться · Esc — обзор':state.mode==='3d'?'Выберите комнату — приблизить · Перетаскивание — вращение':'Колесо — масштаб · Перетаскивание — перемещение';
   $('walk-height').textContent=state.mode==='drive'?'Зефирчик · кабриолет':'Высота глаз 1,60 м';
   for(const b of document.querySelectorAll('[data-walk-key]')){const k=b.dataset.walkKey;b.setAttribute('aria-label',state.mode==='drive'?({KeyQ:'Руль влево',KeyW:'Газ',KeyE:'Руль вправо',KeyA:'Повернуть влево',KeyS:'Задний ход',KeyD:'Повернуть вправо'}[k]):({KeyQ:'Повернуться влево',KeyW:'Шаг вперёд',KeyE:'Повернуться вправо',KeyA:'Шаг влево',KeyS:'Шаг назад',KeyD:'Шаг вправо'}[k]));}
   saveURL();setPlanView();

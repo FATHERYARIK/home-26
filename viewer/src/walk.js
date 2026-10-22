@@ -37,17 +37,9 @@ export class WalkController {
     window.addEventListener('blur',()=>this.clear());
     canvas.addEventListener('blur',()=>this.clear());
     document.addEventListener('visibilitychange',()=>{if(document.hidden)this.clear()});
-    canvas.addEventListener('pointerdown',e=>{
-      if(!this.active||e.button!==0)return;
-      canvas.focus({preventScroll:true});this.drag={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);
-    });
-    canvas.addEventListener('pointermove',e=>{
-      if(!this.active||this.drag?.id!==e.pointerId)return;
-      this.yaw-=(e.clientX-this.drag.x)*.004;this.pitch=Math.max(-1.05,Math.min(1.05,this.pitch-(e.clientY-this.drag.y)*.003));
-      this.drag.x=e.clientX;this.drag.y=e.clientY;this.look();
-    });
-    const end=e=>{if(this.drag?.id===e.pointerId)this.drag=null};
-    canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);canvas.addEventListener('lostpointercapture',end);
+    canvas.addEventListener('pointerdown',e=>this.pointerDown(e));
+    canvas.addEventListener('pointermove',e=>this.pointerMove(e));
+    for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>this.pointerEnd(e));
     document.querySelectorAll('[data-walk-key]').forEach(button=>{
       button.addEventListener('pointerdown',e=>{if(!this.active)return;e.preventDefault();button.setPointerCapture(e.pointerId);this.held.set(e.pointerId,button.dataset.walkKey)});
       const release=e=>this.held.delete(e.pointerId);
@@ -55,6 +47,16 @@ export class WalkController {
       button.addEventListener('click',e=>{if(this.active&&e.detail===0)this.moveBy(button.dataset.walkKey,.2)});
     });
   }
+  pointerDown(e){
+    if(!this.active||e.button!==0)return;
+    this.canvas.focus({preventScroll:true});this.drag={id:e.pointerId,x:e.clientX,y:e.clientY};this.canvas.setPointerCapture(e.pointerId);
+  }
+  pointerMove(e){
+    if(!this.active||this.drag?.id!==e.pointerId)return;
+    this.yaw-=(e.clientX-this.drag.x)*.004;this.pitch=Math.max(-1.05,Math.min(1.05,this.pitch-(e.clientY-this.drag.y)*.003));
+    this.drag.x=e.clientX;this.drag.y=e.clientY;this.look();
+  }
+  pointerEnd(e){if(this.drag?.id===e.pointerId)this.drag=null}
   clear(){this.keys.clear();this.held.clear();this.drag=null;this.last=0}
   look(){this.camera.rotation.set(this.pitch,this.yaw,0,'YXZ')}
   enter(room){this.active=true;this.clear();this.camera.fov=68;this.camera.updateProjectionMatrix();this.teleport(room);this.canvas.focus({preventScroll:true})}
