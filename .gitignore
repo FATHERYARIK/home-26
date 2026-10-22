@@ -18,3 +18,5 @@ vendor/
 # Preserve the pending kitchen proposal as a separate reviewable draft.
 !projects/kv26_kitchen_draft/kv26_furnished.pln
 !projects/kv26_kitchen_draft/kv26_furnished.bpn
+
+!projects/kv26_electrical/kv26_electrical.bpn

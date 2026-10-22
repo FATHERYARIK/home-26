@@ -1,0 +1,13 @@
+{
+  "socket": 64,
+  "feed": 8,
+  "lan": 9,
+  "usb-c": 7,
+  "switch": 7,
+  "switch2": 9,
+  "thermostat": 6,
+  "network": 1,
+  "pending_points": 8,
+  "points": 63,
+  "switch_keys": 25
+}

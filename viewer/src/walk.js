@@ -48,7 +48,7 @@ export class WalkController {
       if(!this.active||e.ctrlKey||e.metaKey||e.altKey||!['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyQ','KeyE'].includes(e.code))return;
       e.preventDefault();e.stopPropagation();this.keys.add(e.code);
     });
-    window.addEventListener('keyup',e=>this.keys.delete(e.code));
+    window.addEventListener('keyup',e=>{if(this.active&&this.keys.has(e.code))this.update(performance.now());this.keys.delete(e.code)});
     window.addEventListener('blur',()=>this.clear());
     canvas.addEventListener('blur',()=>this.clear());
     document.addEventListener('visibilitychange',()=>{if(document.hidden)this.clear()});
@@ -57,7 +57,7 @@ export class WalkController {
     for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,e=>this.pointerEnd(e));
     document.querySelectorAll('[data-walk-key]').forEach(button=>{
       button.addEventListener('pointerdown',e=>{if(!this.active)return;e.preventDefault();button.setPointerCapture(e.pointerId);this.held.set(e.pointerId,button.dataset.walkKey)});
-      const release=e=>this.held.delete(e.pointerId);
+      const release=e=>{if(this.active&&this.held.has(e.pointerId))this.update(performance.now());this.held.delete(e.pointerId)};
       button.addEventListener('pointerup',release);button.addEventListener('pointercancel',release);button.addEventListener('lostpointercapture',release);
       button.addEventListener('click',e=>{if(this.active&&e.detail===0)this.moveBy(button.dataset.walkKey,.2)});
     });
@@ -106,7 +106,7 @@ export class WalkController {
   }
   update(time){
     if(!this.active){this.last=0;return}
-    const dt=this.last?Math.min((time-this.last)/1000,.05):0;this.last=time;
+    const dt=this.last?Math.max(0,Math.min((time-this.last)/1000,.25)):0;this.last=time;
     const keys=new Set([...this.keys,...this.held.values()]);
     const forward=Number(keys.has('KeyW')||keys.has('ArrowUp'))-Number(keys.has('KeyS')||keys.has('ArrowDown'));
     const side=Number(keys.has('KeyD')||keys.has('ArrowRight'))-Number(keys.has('KeyA')||keys.has('ArrowLeft'));

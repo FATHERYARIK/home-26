@@ -1,0 +1,16 @@
+import {chromium} from '@playwright/test';
+import {readFile,writeFile,copyFile} from 'node:fs/promises';
+const dir=new URL('../../projects/kv26_electrical/',import.meta.url);
+const data=JSON.parse(await readFile(new URL('electrical.json',dir),'utf8'));
+const svg=await readFile(new URL('plan.svg',dir),'utf8');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const names={socket:'230 В',feed:'Вывод',lan:'LAN', 'usb-c':'USB-C ×2',switch:'Клавиша',switch2:'2 клавиши',thermostat:'Регулятор водяного пола',network:'Слаботочный бокс',panel:'Резерв щита'};
+const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+const page=await browser.newPage();
+await page.setContent(`<html lang="ru"><meta charset="utf-8"><style>@page{size:A3 landscape;margin:12mm}*{box-sizing:border-box}body{margin:0;font:11px Arial;color:#284537}.plan{width:396mm;height:273mm;break-after:page}.plan svg{width:100%;height:100%}h1{font-size:20px}h2{font-size:14px}p{line-height:1.6}table{border-collapse:collapse;width:100%;font-size:10px}th,td{text-align:left;border:1px solid #ccd6cf;padding:6px;vertical-align:top}thead{display:table-header-group}tr{break-inside:avoid}.pending{background:#fff0cc}</style><div class="plan">${svg.replace('План 1:50 · печатать без масштабирования','Схема размещения · размеры по обмеру')}</div><h1>Квартира 26 · ведомость электрических точек</h1><p>${data.status}. Высоты до центра от чистого пола. ${data.assumptions.heating}; один кондиционер в спальне, индукционная панель. Число фаз и доступная мощность неизвестны. Кабели, автоматы, защиту и нагрузки определяет электрик после проверки ввода. Группы в таблице — назначения потребителей, не схема щита.</p><p>64 розетки в основной расстановке, 7 модулей USB-C (по два разъёма), 25 клавиш света, 6 регуляторов водяного пола. Восемь янтарных точек — резервы для согласования; в их числе ещё 5 розеток. Регуляторы ванной и уборной — снаружи, с выносными датчиками по проекту отопления.</p><table><thead><tr><th>Марка / помещение</th><th>Назначение / модули</th><th>Высота, мм</th><th>Группа / свет</th><th>Доступ / примечания</th></tr></thead><tbody>${data.points.map(p=>`<tr class="${p.pending?'pending':''}"><td><b>${esc(p.id)}</b><br>${esc(p.roomName)}${p.pending?'<br>СОГЛАСОВАТЬ':''}</td><td>${esc(p.name)}<br>${p.modules.map(m=>names[m]).join(' · ')}</td><td>${Math.round(p.height*1000)}</td><td>${esc(p.group)}<br>${p.controls.map(k=>esc(data.lights[k]?.name||k)).join('<br>')}</td><td>${esc(p.access)}<br>${esc(p.notes)}</td></tr>`).join('')}</tbody></table></html>`);
+await page.pdf({path:new URL('electrical-plan.pdf',dir).pathname,printBackground:true,preferCSSPageSize:true});
+await page.setViewportSize({width:1260,height:891});await page.setContent(`<html><head><style>body{margin:0}svg{width:1260px;height:891px}</style></head><body>${svg}</body></html>`);await page.screenshot({path:new URL('preview_plan.png',dir).pathname});
+await copyFile(new URL('electrical-plan.pdf',dir),new URL('../public/assets/electrical-plan.pdf',import.meta.url));
+await copyFile(new URL('preview_plan.png',dir),new URL('../public/assets/electrical-plan.png',import.meta.url));
+await browser.close();
+console.log('PDF ведомость и превью готовы');
