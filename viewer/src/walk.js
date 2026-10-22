@@ -14,15 +14,28 @@ function segmentDistance(p,a,b) {
   return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);
 }
 
-// Navigation uses the same metre coordinates and doorway cuts as the plan.
+// Cache broad-phase bounds; exact polygon tests still decide every collision.
+const navigationCache=new WeakMap();
+function bounded(ring){return {ring,minX:Math.min(...ring.map(p=>p[0])),maxX:Math.max(...ring.map(p=>p[0])),minZ:Math.min(...ring.map(p=>p[1])),maxZ:Math.max(...ring.map(p=>p[1]))}}
+function contains(p,b){return p[0]>=b.minX&&p[0]<=b.maxX&&p[1]>=b.minZ&&p[1]<=b.maxZ&&inside(p,b.ring)}
+function navigation(data){
+  let n=navigationCache.get(data);
+  if(n&&n.walls===data.walls&&n.rooms===data.rooms&&n.furniture===data.furniture)return n;
+  n={walls:data.walls,rooms:data.rooms,furniture:data.furniture,
+    floors:[...data.rooms.map(r=>bounded(r.polygon)),...data.balcony.map(b=>bounded(b.outer))],
+    obstacles:data.walls.map(w=>({...bounded(w.outer),holes:w.holes})),
+    furnitureBounds:(data.furniture?.items||[]).filter(o=>o.block).flatMap(o=>o.footprints.map(r=>bounded(r.map(p=>[p[0],-p[1]]))))};
+  navigationCache.set(data,n);return n;
+}
 export function canStand(data,x,z,radius=.12) {
-  const points=[[x,z]];
-  for(let i=0;i<12;i++)points.push([x+Math.cos(i*Math.PI/6)*radius,z+Math.sin(i*Math.PI/6)*radius]);
-  return points.every(p=>{
-    const onFloor=data.rooms.some(r=>inside(p,r.polygon)) || data.balcony.some(b=>inside(p,b.outer)) ||
-      data.openings.some(o=>o.kind==='door'&&segmentDistance(p,o.a,o.b)<.65);
-    return onFloor&&!data.walls.some(w=>inside(p,w.outer)&&!w.holes.some(h=>inside(p,h)))&&!(data.furnitureVisible!==false&&data.furniture?.items.some(o=>o.block&&o.footprints.some(r=>inside([p[0],-p[1]],r))));
-  });
+  const n=navigation(data),p=[0,0];
+  for(let i=-1;i<12;i++){
+    p[0]=i<0?x:x+Math.cos(i*Math.PI/6)*radius;p[1]=i<0?z:z+Math.sin(i*Math.PI/6)*radius;
+    if(!n.floors.some(b=>contains(p,b))&&!data.openings.some(o=>o.kind==='door'&&segmentDistance(p,o.a,o.b)<.65))return false;
+    if(n.obstacles.some(b=>contains(p,b)&&!b.holes.some(h=>inside(p,h))))return false;
+    if(data.furnitureVisible!==false&&n.furnitureBounds.some(b=>contains(p,b)))return false;
+  }
+  return true;
 }
 
 export class WalkController {

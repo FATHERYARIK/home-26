@@ -55,3 +55,13 @@ test('mobile jump and brake buttons work and disappear outside driving mode',asy
   await expect(page.getByRole('button',{name:'Тормоз',exact:true})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);await page.screenshot({path:'test-results/zefirchik-physics-mobile.png'});
   await page.locator('#mode-walk').click();await expect(page.locator('#drive-actions')).toBeHidden();
 });
+
+test('keyboard takes priority over mouse and camera can be reset',async({page})=>{
+  await page.goto('/?project=furnished&view=drive');await page.waitForFunction(()=>window.modelReady);
+  await page.locator('#view-3d canvas').scrollIntoViewIfNeeded();const box=await page.locator('#view-3d canvas').boundingBox();
+  await page.mouse.move(box.x+box.width*.5,box.y+box.height*.5);await page.mouse.down();
+  expect(await page.evaluate(()=>!!window.viewerDriver.mouseDrive)).toBe(true);
+  await page.keyboard.down('w');expect(await page.evaluate(()=>window.viewerDriver.mouseDrive)).toBe(null);await page.keyboard.up('w');await page.mouse.up();
+  await page.evaluate(()=>{window.viewerDriver.orbitYaw=1.2;window.viewerDriver.pitch=.3});
+  await page.locator('[data-drive-action="camera"]').click();expect(await page.evaluate(()=>window.viewerDriver.orbitYaw)).toBe(0);
+});

@@ -58,7 +58,7 @@ export function buildFurniture(data){
     }
     if(item.id==='mirror-hall'){
       const mirror=new Reflector(new THREE.PlaneGeometry(1.32,1.92),{textureWidth:512,textureHeight:512,color:0xcbd8d3,clipBias:.003});
-      mirror.rotation.y=-Math.PI/2;mirror.position.set(-.011,1.2,-.7);mirror.userData.itemId=item.id;root.add(mirror);
+      mirror.rotation.y=-Math.PI/2;mirror.position.set(-.011,1.2,-.7);mirror.isReflector=true;mirror.userData.itemId=item.id;root.add(mirror);
     }
   }
   return group;
