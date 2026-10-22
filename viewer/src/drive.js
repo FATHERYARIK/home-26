@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {batchStaticMeshes} from './render-batching.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {WalkController,canStand} from './walk.js';
 import {ToyBalls} from './toy-balls.js';
@@ -9,7 +10,7 @@ export function createZefirCar(){
   const car=new THREE.Group();car.name='Зефирчик в кабриолете';
   const mats={white:new THREE.MeshStandardMaterial({color:'#faf8f0',roughness:.5}),black:new THREE.MeshStandardMaterial({color:'#24282b',roughness:.65}),pink:new THREE.MeshStandardMaterial({color:'#e6a8aa'}),green:new THREE.MeshStandardMaterial({color:'#b6d5a1'}),metal:new THREE.MeshStandardMaterial({color:'#b8c4c4',metalness:.6,roughness:.3})};
   function mesh(geometry,material,x,y,z,parent=car){const o=new THREE.Mesh(geometry,mats[material]);o.position.set(x,y,z);o.castShadow=false;parent.add(o);return o}
-  const box=(w,h,d,m,x,y,z)=>mesh(new RoundedBoxGeometry(w,h,d,3,.015),m,x,y,z);
+  const box=(w,h,d,m,x,y,z)=>mesh(new RoundedBoxGeometry(w,h,d,1,.015),m,x,y,z);
   const ball=(x,y,z,sx,sy,sz,m,parent=car)=>{const o=mesh(new THREE.SphereGeometry(1,20,14),m,x,y,z,parent);o.scale.set(sx,sy,sz);return o};
   box(.27,.075,.44,'white',0,.115,0);box(.25,.055,.15,'black',0,.17,-.135);box(.25,.045,.07,'black',0,.16,.175);
   for(const x of [-.124,.124])box(.024,.065,.21,'white',x,.175,.02);
@@ -33,7 +34,7 @@ export function createZefirCar(){
     const jet=new THREE.Mesh(new THREE.ConeGeometry(radius,length,8),new THREE.MeshBasicMaterial({color}));jet.rotation.x=Math.PI/2;jet.position.z=z;flame.add(jet);
   }
   car.userData.flame=flame;
-  return car;
+  batchStaticMeshes(car);return car;
 }
 
 export class DriveController extends WalkController{

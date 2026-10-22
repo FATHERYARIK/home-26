@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-22",
+  "environment": "Headless Chrome, SwiftShader software renderer, 1280x800, furnished kitchen, balanced preset; FPS is NOT a hardware GPU measurement",
+  "before": {
+    "calls": 649,
+    "triangles": 134782,
+    "pixelRatio": 1,
+    "shadows": true,
+    "frame": 62,
+    "observedFPS": 3.9985005622891414
+  },
+  "after": {
+    "calls": 95,
+    "triangles": 49530,
+    "pixelRatio": 0.8,
+    "shadows": false,
+    "frame": 80,
+    "fpsLimit": 30,
+    "quality": "balanced",
+    "resolutionScale": 0.8,
+    "observedFPS": 7.245652608424149
+  },
+  "drawCallReductionPercent": 85.4,
+  "triangleReductionPercent": 63.3
+}

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {batchStaticMeshes} from './render-batching.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
 
@@ -41,11 +42,11 @@ export function buildFurniture(data){
     for(const p of item.parts){
       let geometry;
       if(p.shape==='round'||p.shape==='frontRound'||p.shape==='pipeX'){
-        geometry=new THREE.CylinderGeometry(.5,.5,1,28);
+        geometry=new THREE.CylinderGeometry(.5,.5,1,16);
         if(p.shape==='frontRound')geometry.rotateX(Math.PI/2);if(p.shape==='pipeX')geometry.rotateZ(Math.PI/2);
         geometry.scale(p.w,p.h,p.d);
       }else if(p.shape==='sphere')geometry=new THREE.SphereGeometry(.5,16,12).scale(p.w,p.h,p.d);
-      else if(p.shape==='rounded')geometry=new RoundedBoxGeometry(p.w,p.h,p.d,3,Math.min(.045,p.w*.18,p.h*.18,p.d*.18));
+      else if(p.shape==='rounded')geometry=new RoundedBoxGeometry(p.w,p.h,p.d,1,Math.min(.045,p.w*.18,p.h*.18,p.d*.18));
       else geometry=new THREE.BoxGeometry(p.w,p.h,p.d);
       const materialKey=[p.color,item.kind==='ceiling',p.shape==='light',item.kind==='tv'].join(':');
       let material=materials.get(materialKey);if(!material){material=new THREE.MeshStandardMaterial({color:p.color,roughness:.76,metalness:p.color==='#9aa7a6'?.35:0});materials.set(materialKey,material)}
@@ -54,14 +55,14 @@ export function buildFurniture(data){
       if(item.kind==='tv'&&p.color==='#335468'){material.map=screen;material.color.set('#ffffff');material.emissive.set('#ffffff');material.emissiveMap=screen;material.emissiveIntensity=.28;material.roughness=.32}
       const mesh=new THREE.Mesh(geometry,material);mesh.position.set(p.x+p.w/2,p.z+p.h/2,-p.y-p.d/2);mesh.userData.itemId=item.id;mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);
     }
-    if(item.kind==='ceiling-light'){
-      const light=new THREE.PointLight('#fff1d6',.45,4,2);light.position.set(item.w/2,2.48,-item.d/2);root.add(light);
-    }
+
     if(item.id==='mirror-hall'){
       const mirror=new Reflector(new THREE.PlaneGeometry(1.32,1.92),{textureWidth:512,textureHeight:512,color:0xcbd8d3,clipBias:.003});
       mirror.rotation.y=-Math.PI/2;mirror.position.set(-.011,1.2,-.7);mirror.isReflector=true;mirror.userData.itemId=item.id;root.add(mirror);
     }
   }
+  const parts=[];for(const root of group.children)if(root.userData.itemId)root.traverse(o=>{if(o.isMesh)parts.push(o)});batchStaticMeshes(group,parts);
   return group;
 }
 
+export {itemFromHit} from './render-batching.js';

@@ -1,16 +1,17 @@
 import * as THREE from 'three';
+import {batchStaticMeshes} from './render-batching.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {canStand} from './walk.js';
 export function createPerson(arina){
  const root=new THREE.Group();root.name=arina?'Арина':'Вы';root.userData.height=1.60;const materials={skin:new THREE.MeshStandardMaterial({color:'#d9b49c',roughness:.8}),hair:new THREE.MeshStandardMaterial({color:arina?'#44342c':'#4b3023',roughness:.85}),coat:new THREE.MeshStandardMaterial({color:arina?'#dbd5c9':'#293034',roughness:.8}),scarf:new THREE.MeshStandardMaterial({color:'#efebe3',roughness:1}),pants:new THREE.MeshStandardMaterial({color:'#3a424b',roughness:.8}),dark:new THREE.MeshStandardMaterial({color:'#202629',roughness:.7}),metal:new THREE.MeshStandardMaterial({color:'#a4a9a5',metalness:.7,roughness:.3})};
- const box=(w,h,d,x,y,z,m,parent=root)=>{const mesh=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,2,.018),materials[m]);mesh.position.set(x,y,z);mesh.castShadow=true;parent.add(mesh);return mesh};
+ const box=(w,h,d,x,y,z,m,parent=root)=>{const mesh=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,1,.018),materials[m]);mesh.position.set(x,y,z);mesh.castShadow=true;parent.add(mesh);return mesh};
  const sphere=(w,h,d,x,y,z,m)=>{const mesh=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),materials[m]);mesh.scale.set(w,h,d);mesh.position.set(x,y,z);mesh.castShadow=true;root.add(mesh);return mesh};
  box(.36,.56,.22,0,.98,0,'coat');box(.29,.17,.20,0,.67,0,'pants');box(.10,.12,.10,0,1.31,0,'skin');sphere(.115,.15,.112,0,1.47,0,'skin');sphere(.119,arina?.10:.057,.117,0,arina?1.55:1.59,.01,'hair');
  if(arina){box(.24,.38,.065,0,1.36,.085,'hair');for(const x of [-.116,.116])box(.045,.31,.10,x,1.38,.015,'hair');box(.25,.045,.025,0,1.565,-.083,'scarf');box(.10,.53,.035,-.083,1.04,-.135,'scarf');box(.10,.46,.035,.075,1.08,-.135,'scarf');box(.24,.08,.03,0,1.29,-.12,'scarf')}
  else {box(.16,.06,.035,0,1.365,-.09,'hair');for(const x of [-.065,.065]){const frame=box(.105,.064,.014,x,1.49,-.109,'metal');const glass=box(.083,.044,.015,x,1.49,-.119,'scarf');glass.material=new THREE.MeshPhysicalMaterial({color:'#c1d1cd',transparent:true,opacity:.18,roughness:.1});}box(.035,.012,.016,0,1.49,-.118,'metal')}
  for(const x of [-.042,.042])sphere(.011,.013,.008,x,1.48,-.105,'dark');sphere(.018,.025,.022,0,1.445,-.11,'skin');
  const limbs=[];for(const side of [-1,1]){const leg=new THREE.Group();leg.position.set(side*.09,.70,0);root.add(leg);box(.13,.48,.15,0,-.24,0,'pants',leg);box(.14,.10,.24,0,-.52,-.04,'dark',leg);const arm=new THREE.Group();arm.position.set(side*.235,1.20,0);root.add(arm);box(.12,.42,.15,0,-.20,0,'coat',arm);box(.09,.10,.09,0,-.45,0,'skin',arm);limbs.push({leg,arm,side})}
- const bounds=new THREE.Box3().setFromObject(root),scale=1.6/(bounds.max.y-bounds.min.y);root.scale.setScalar(scale);root.children.forEach(o=>o.position.y-=bounds.min.y);root.userData.limbs=limbs;return root;
+ const bounds=new THREE.Box3().setFromObject(root),scale=1.6/(bounds.max.y-bounds.min.y);root.scale.setScalar(scale);root.children.forEach(o=>o.position.y-=bounds.min.y);root.userData.limbs=limbs;batchStaticMeshes(root);return root;
 }
 
 // A small four-connected navigation graph is shared by both pedestrians.
