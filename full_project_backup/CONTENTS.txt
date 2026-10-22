@@ -15299,7 +15299,16 @@ viewer/src/main.js
 viewer/src/style.css
 viewer/src/walk.js
 viewer/test-results
-viewer/test-results/.playwright-artifacts-0
+viewer/test-results/.last-run.json
+viewer/test-results/furnished-3d.png
+viewer/test-results/furnished-bedroom-walk.png
+viewer/test-results/furnished-kitchen-walk.png
+viewer/test-results/furnished-office-walk.png
+viewer/test-results/furnished-plan.png
+viewer/test-results/zefirchik-drive.png
+viewer/test-results/zefirchik-jump.png
+viewer/test-results/zefirchik-mobile.png
+viewer/test-results/zefirchik-physics-mobile.png
 viewer/tests
 viewer/tests/drive-physics.spec.js
 viewer/tests/drive.spec.js

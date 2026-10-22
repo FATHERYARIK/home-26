@@ -6,7 +6,7 @@ test('furniture: all requested zones, clear aisles and safe room spawn points',(
   const data=JSON.parse(readFileSync(new URL('../public/assets/furnished.json',import.meta.url)));
   data.furniture=JSON.parse(readFileSync(new URL('../public/assets/furnished-furniture.json',import.meta.url)));
   const ids=new Set(data.furniture.items.map(o=>o.id));
-  for(const id of ['fridge','oven','sink','dishwasher','prep','upper-a','upper-window','boiler-gas-pipe','fridge-upper','hood-upper','boiler','boiler-flue-cover','boiler-cabinet','meter','tv','sofa','dining','hall-niche','hall-shoes','hall-coats','mirror-hall','office-desk','office-pouf','office-tv','office-console','bed','bedroom-wardrobe','vanity','bedside','vanity-tower','bedroom-desk','toilet','wc-basin','bath','bath-niche-storage','bath-vanity','laundry','laundry-tower','cat-food','cat-water','cat-litter','cat-scratcher'])expect(ids.has(id),id).toBe(true);
+  for(const id of ['fridge','oven','sink','dishwasher','prep','upper-a','upper-window','boiler-gas-pipe','fridge-upper','hood-upper','boiler','boiler-flue-cover','boiler-cabinet','meter','tv','sofa','dining','hall-niche','hall-shoes','hall-coats','mirror-hall','office-desk','office-pouf','office-tv','office-console','bed','bedroom-wardrobe','vanity','bedside','vanity-tower','bedroom-desk','toilet','wc-basin','bath','bath-niche-storage','bath-vanity','laundry','laundry-tower','tv-niche-library','hall-niche-library','kitchen-end-infill','cat-food','cat-water','cat-litter','cat-scratcher'])expect(ids.has(id),id).toBe(true);
   for(const [room,spawn] of Object.entries(data.furniture.spawns))expect(canStand(data,spawn.point[0],-spawn.point[1]),room).toBe(true);
   const sofa=data.furniture.items.find(o=>o.id==='sofa'),table=data.furniture.items.find(o=>o.id==='dining'),tv=data.furniture.items.find(o=>o.id==='tv');
   const byId=Object.fromEntries(data.furniture.items.map(o=>[o.id,o]));
@@ -36,7 +36,7 @@ test('furniture: all requested zones, clear aisles and safe room spawn points',(
 
 test('furnished 2D / 3D, furniture toggle, room walks and downloadable model',async({page})=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto('/?project=furnished');await expect(page.locator('.furniture-item')).toHaveCount(79);
+  await page.goto('/?project=furnished');await expect(page.locator('.furniture-item')).toHaveCount(82);
   await page.screenshot({path:'test-results/furnished-plan.png',fullPage:true});
   await page.locator('#mode-3d').click();await page.waitForFunction(()=>window.modelReady===true);
   await expect(page.locator('#model-fallback')).toBeHidden();

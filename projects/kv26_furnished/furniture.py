@@ -264,8 +264,8 @@ part(o,0,0,.005,.42,.32,.012,'sand','rounded')
 for x in [.04,.23]:part(o,x,.08,.025,.15,.15,.05,'white','round')
 o=item('cat-water','Вода для Зефирчика в тихом углу прихожей','26-32','cat-water',8.45,5.53,.24,.24,.12)
 part(o,0,0,.01,.24,.24,.09,'white','round');part(o,.03,.03,.105,.18,.18,.005,'blue','round')
-o=item('cat-litter','Лоток кота — тихий угол кабинета','26-34','cat-litter',5.18,3.68,.6,.46,.22,notes='Сохранить постоянный доступ: дверь кабинета приоткрыта либо предусмотреть кошачью дверцу.')
-part(o,0,0,.01,.6,.46,.16,'stone','rounded');part(o,.035,.035,.17,.53,.39,.008,'sand','rounded')
+o=item('cat-litter','Лоток Зефирчика в уборной','37','cat-litter',5.14,6.29,.52,.40,.22,notes='Постоянный доступ через приоткрытую дверь или кошачью дверцу. Открытый съёмный лоток для уборки.')
+part(o,0,0,.01,.52,.40,.16,'stone','rounded');part(o,.025,.025,.17,.47,.35,.008,'sand','rounded')
 o=item('cat-scratcher','Когтеточка и лежанка у окна','26-35','cat-scratcher',.35,2.45,.52,.52,1.1)
 part(o,0,0,0,.52,.52,.05,'oak','rounded');part(o,.19,.19,.05,.14,.14,.85,'sand','round');part(o,.03,.03,.9,.46,.46,.12,'linen','rounded')
 
@@ -297,7 +297,8 @@ shift('office-media',-.07)
 shift('office-console',-.07)
 shift('office-tv',-.05)
 shift('office-pouf',.04)
-shift('cat-litter',-.05,.13)
+# Litter relocated into WC, with a clear route past the basin.
+
 shift('bed',.27,.25)
 shift('bedroom-art',0,.25)
 shift('bedroom-wardrobe',-.14,.035)
@@ -312,6 +313,50 @@ shift('hall-bench',-.04,-.005)
 shift('hall-niche',0,.015)
 shift('laundry',-.024,.03)
 shift('bath',.025,-.035)
+
+# Joinery follows actual wall faces, leaving only 2 mm visual installation joints.
+# Fill the formerly visible rear voids without shifting the aligned fronts.
+for id in ['prep-window','sink','dishwasher','prep','oven']:
+    o=next(v for v in items if v['id']==id)
+    part(o,.56,0,.08,.018,o['d'],.80,'sage')
+for id in ['upper-window','upper-a','upper-b','hood-upper','meter']:
+    o=next(v for v in items if v['id']==id)
+    part(o,.33,0,1.48,.008,o['d'],.92,'cream')
+for id in ['fridge','fridge-upper']:
+    o=next(v for v in items if v['id']==id)
+    part(o,.65,0,.08 if id=='fridge' else 2.17,.048,.7,2.07 if id=='fridge' else .23,'cream')
+o=item('kitchen-end-infill','Торцевой добор кухни до перегородки','26-33','cabinet',10.485,4.05,.698,.208,2.60,notes='Закрывает прежний зазор 210 мм до перегородки. Сверху технический короб; глубина корпуса за фасадом ограничена трассой.')
+part(o,0,0,.08,.698,.208,2.32,'cream')
+# Top is occupied by the existing ceiling duct; a flush fascia covers its exposed edge.
+part(o,-.025,0,2.40,.025,.208,.20,'cream')
+
+# Slim open niche beside/behind the left edge of the TV: no changes to the duct.
+o=item('tv-niche-library','Ниша ТВ: PS5, книги и подсветка','26-33','shelving',7.105,.005,.435,.32,2.60,False,'Узкая открытая ниша рядом с коробом. PS5 Slim показана горизонтально ниже экрана, с открытым фасадом; вентиляционные зазоры уточнить по модели консоли. Воздуховод не изменён.')
+part(o,0,0,.08,.018,.32,2.52,'oak');part(o,.417,0,.08,.018,.32,2.52,'oak')
+part(o,.018,0,.08,.399,.015,2.52,'sage')
+for z in [.32,.74,1.83,2.19,2.575]:
+    part(o,.018,.015,z,.399,.305,.025,'oak')
+    if z>1.8:part(o,.025,.275,z-.005,.385,.009,.004,'#fff1d6','light')
+# Horizontal black-and-white PS5 Slim, on the low shelf and clear of the screen.
+part(o,.034,.035,.36,.36,.25,.075,'white','rounded')
+part(o,.034,.035,.389,.36,.25,.018,'dark')
+for j,color in enumerate(['cream','clay','blue','sand','cream']):
+    part(o,.04+j*.045,.055,1.855,.033,.18,.22+(j%2)*.035,color)
+part(o,.29,.09,2.215,.075,.075,.13,'clay','round')
+part(o,.09,.05,2.215,.14,.18,.035,'cream')
+
+# Hall niche: lightweight shelves above the existing upholstered bench.
+o=item('hall-niche-library','Полки в нише прихожей с тёплой подсветкой','26-32','shelving',7.12,4.10,.86,.25,2.60,False,'Дубовые полки над банкеткой, книги и керамика. Скрытые световые профили 3000 K; проход остаётся свободным.')
+part(o,0,.23,.56,.86,.02,2.04,'sage')
+for z in [1.25,1.70,2.15,2.575]:
+    part(o,0,0,z,.86,.25,.025,'oak')
+    part(o,.04,.018,z-.005,.78,.009,.004,'#fff1d6','light')
+for j,color in enumerate(['cream','blue','clay','sand','cream','sage']):
+    part(o,.06+j*.046,.045,1.725,.035,.16,.26+(j%2)*.025,color)
+part(o,.58,.07,1.275,.12,.12,.22,'clay','round')
+part(o,.12,.04,2.175,.22,.17,.035,'cream')
+part(o,.14,.04,2.21,.20,.17,.032,'blue')
+part(o,.59,.07,2.175,.10,.10,.16,'sand','round')
 
 # Matte ceilings follow the room outline; native layer can be enabled separately.
 for room,r in g.ROOMS.items():
@@ -346,7 +391,7 @@ def layout():
           '26-35':{'point':[1.9,2.4],'target':[3.6,2.05]},
           '26-34':{'point':[6.18,2.15],'target':[5.2,2.55]},
           '36':{'point':[4.15,5.35],'target':[3.6,6.25]},
-          '37':{'point':[5.65,6.3],'target':[5.68,7.12]},
+          '37':{'point':[5.60,6.02],'target':[5.68,7.12]},
           '38':{'point':[7.55,6.18],'target':[7.5,7.0]},
         },notes=[
           'Размеры мебели предварительные, конкретные модели не выбраны.',
@@ -354,7 +399,7 @@ def layout():
           'Фасад счётчика условно вентилируемый и съёмный. Реальные зазоры и ревизии — по паспорту и инженерному проекту.',
           '77-дюймовый ТВ шире грани короба: крепление требует отдельной проверки.',
           'Шкаф 2000 × 750 × 2600 расположен в большой нише слева от входа вдоль ванной.',
-          'Лоток в кабинете требует постоянного доступа кота.'
+          'Лоток в уборной требует постоянного доступа кота.'
         ])
 
 
