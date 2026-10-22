@@ -163,8 +163,13 @@ for y,color in [(.18,'sage'),(.72,'clay')]:
     for sleeve in [y-.055,y+.275]:part(o,.07,sleeve,1.28,.10,.065,.36,color,'rounded')
     part(o,.035,y+.135,1.12,.008,.01,.51,'metal')
 
-o=item('hall-bench','Банкетка в небольшой нише у кухни','26-32','bench',7.16,4.09,.86,.32,.45)
-part(o,0,0,.08,.025,.32,.27,'oak');part(o,.835,0,.08,.025,.32,.27,'oak');part(o,0,0,.10,.86,.32,.025,'oak');part(o,0,0,.35,.86,.32,.1,'linen','rounded')
+o=item('hall-bench','Открытый стеллаж в выемке прихожей — нижние полки','26-32','shelving',7.16,4.09,.86,.32,1.245)
+o['notes']='Небольшая выемка от переноса кухонной стены: открытые полки от пола, без дверец, подушки и глухого цоколя. Большой шкаф у входа остаётся закрытым.'
+for x in [0,.835]:part(o,x,0,.08,.025,.32,1.165,'oak')
+for z in [.10,.48,.85,1.22]:part(o,0,0,z,.86,.32,.025,'oak')
+for j,color in enumerate(['cream','blue','clay','sand']):part(o,.08+j*.055,.05,.125,.04,.20,.25+(j%2)*.025,color)
+part(o,.55,.06,.505,.15,.15,.19,'clay','round')
+part(o,.12,.05,.875,.25,.20,.035,'cream');part(o,.14,.05,.91,.23,.20,.035,'blue')
 # Corridor laundry stack at far end: no narrowing along bedroom-to-hall passage.
 o=item('laundry','Стиральная и сушильная машины в колонне','36','laundry',3.28,5.91,.65,.68,1.8)
 for z in [.08,.94]:
@@ -348,9 +353,9 @@ for j,color in enumerate(['cream','clay','blue','sand','cream']):
 part(o,.29,.09,2.215,.075,.075,.13,'clay','round')
 part(o,.09,.05,2.215,.14,.18,.035,'cream')
 
-# Hall niche: lightweight shelves above the existing upholstered bench.
-o=item('hall-niche-library','Полки в нише прихожей с тёплой подсветкой','26-32','shelving',7.12,4.10,.86,.25,2.60,False,'Дубовые полки над банкеткой, книги и керамика. Скрытые световые профили 3000 K; проход остаётся свободным.')
-part(o,0,.23,.56,.86,.02,2.04,'sage')
+# Open shelving in the small recess created by the kitchen wall relocation.
+o=item('hall-niche-library','Полки в нише прихожей с тёплой подсветкой','26-32','shelving',7.12,4.10,.86,.25,2.60,False,'Открытый стеллаж в выемке от кухонной стены, книги и керамика. Скрытые световые профили 3000 K; проход остаётся свободным.')
+for x in [0,.835]:part(o,x,0,1.245,.025,.25,1.355,'oak')
 for z in [1.25,1.70,2.15,2.575]:
     part(o,0,0,z,.86,.25,.025,'oak')
     part(o,.04,.018,z-.005,.78,.009,.004,'#fff1d6','light')
