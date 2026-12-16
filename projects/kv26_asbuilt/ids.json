@@ -1,0 +1,203 @@
+{
+  "walls": {
+    "wet_s": {
+      "elementId": {
+        "guid": "F80B6167-350E-A748-B778-93855B4CA4B8"
+      }
+    },
+    "wc_bath": {
+      "elementId": {
+        "guid": "8B45FEFE-ECD5-8345-8CA3-C19C704BA47E"
+      }
+    },
+    "bath_e": {
+      "elementId": {
+        "guid": "6E6321D3-F5E9-1E4B-8875-AF6E27FF7FF0"
+      }
+    },
+    "bath_n": {
+      "elementId": {
+        "guid": "BB2E3B11-B2ED-1C40-9E0E-64B3F31FAFC0"
+      }
+    },
+    "hall_n": {
+      "elementId": {
+        "guid": "542F4C31-2EDE-AF44-96DB-776FAA3AF96C"
+      }
+    },
+    "entry_w": {
+      "elementId": {
+        "guid": "6263BAC6-8CC7-7C48-981A-8FF9043757F1"
+      }
+    },
+    "entry": {
+      "elementId": {
+        "guid": "B9524DE1-7576-324E-9932-C06F92A27D01"
+      }
+    },
+    "kitchen_n": {
+      "elementId": {
+        "guid": "730A6DC6-CB09-E245-AC90-BEFEC913A556"
+      }
+    },
+    "right": {
+      "elementId": {
+        "guid": "625668F5-AE7E-4044-AE17-CA7AD9FA1CE4"
+      }
+    },
+    "right_kitchen": {
+      "elementId": {
+        "guid": "F07D167D-34AE-E148-A9B1-2C1A401EE858"
+      }
+    },
+    "duct_top": {
+      "elementId": {
+        "guid": "BF5F4932-25E2-234E-90CD-6B9EE0402921"
+      }
+    },
+    "shaft": {
+      "elementId": {
+        "guid": "4C9C7651-A73E-9547-9706-8F1EBDDC204A"
+      }
+    },
+    "kitchen_partition": {
+      "elementId": {
+        "guid": "51949C60-96B6-DD4C-B027-24DCC990C190"
+      }
+    },
+    "kitchen_window_side": {
+      "elementId": {
+        "guid": "49DF9C7A-9F1B-FB48-A798-D92A1C25D14D"
+      }
+    },
+    "dining_n": {
+      "elementId": {
+        "guid": "55D6DF80-D13E-8A45-B263-F42547002C32"
+      }
+    },
+    "duct_bottom": {
+      "elementId": {
+        "guid": "F611CAD1-1E24-404B-A3B4-0A5BF7EED694"
+      }
+    },
+    "living_n": {
+      "elementId": {
+        "guid": "7CF4B971-9020-A040-8565-D283CC51A241"
+      }
+    },
+    "corr_w": {
+      "elementId": {
+        "guid": "181DAA81-D2D0-2546-9CC1-D6840B433377"
+      }
+    },
+    "bear": {
+      "elementId": {
+        "guid": "2CCF0AF9-09A5-E147-8D1E-757DE2D2E3F2"
+      }
+    },
+    "corr_n": {
+      "elementId": {
+        "guid": "960C8B40-048A-0D44-A5AA-D29AE60FBE35"
+      }
+    },
+    "living_outer": {
+      "elementId": {
+        "guid": "95689626-141F-F64A-A2D8-D02A34072588"
+      }
+    },
+    "bear_cap": {
+      "elementId": {
+        "guid": "00F4554A-CDCA-134B-9A6F-5FDB6C865A70"
+      }
+    },
+    "bear_living": {
+      "elementId": {
+        "guid": "ED3C6440-C5C6-5B48-B386-D84D3CD9B003"
+      }
+    },
+    "corr_lip": {
+      "elementId": {
+        "guid": "95B56F6F-D3CB-9A49-A3BD-E51A42523788"
+      }
+    },
+    "facade": {
+      "elementId": {
+        "guid": "2CB43E11-8B54-1342-A529-62D0711BEF82"
+      }
+    }
+  },
+  "doors": {
+    "Д1": {
+      "elementId": {
+        "guid": "FDC337DE-C973-AA49-9D72-47C517480381"
+      }
+    },
+    "Д2": {
+      "elementId": {
+        "guid": "5FC044B2-FFA0-2643-AFEB-D35D00081FA0"
+      }
+    },
+    "Д3": {
+      "elementId": {
+        "guid": "C7C6E728-46D3-4D44-8187-188AECEFFB97"
+      }
+    },
+    "Д4": {
+      "elementId": {
+        "guid": "1CDAD581-AE90-A54E-BA48-92843D177D80"
+      }
+    },
+    "П2": {
+      "elementId": {
+        "guid": "6E871B8C-B4C5-AC49-B075-DBDF78B4C640"
+      }
+    },
+    "Д5": {
+      "elementId": {
+        "guid": "914BFF3C-38FF-054A-84EB-2BFB725F4DF7"
+      }
+    },
+    "П1": {
+      "elementId": {
+        "guid": "9472C365-7551-8944-B225-FA7C6C07F07D"
+      }
+    },
+    "Д6": {
+      "elementId": {
+        "guid": "4613B676-B4CF-0644-A462-B967BB600378"
+      }
+    }
+  },
+  "windows": {
+    "ОК3": {
+      "elementId": {
+        "guid": "26B56184-6BE5-B148-8D3C-C43BC2E48402"
+      }
+    },
+    "ОК4": {
+      "elementId": {
+        "guid": "15700B16-CF6C-A44B-ABE2-747E894E6E72"
+      }
+    },
+    "ОК1": {
+      "elementId": {
+        "guid": "F269F47D-8F77-9548-B16C-D9B68F0018B9"
+      }
+    },
+    "ОК2": {
+      "elementId": {
+        "guid": "CE25F133-94DC-DE46-8185-DF8CAB9A86F4"
+      }
+    }
+  },
+  "screed": {
+    "elementId": {
+      "guid": "E2F8C69F-9528-334A-B537-FDCA0D89E7E5"
+    }
+  },
+  "d5_note": {
+    "elementId": {
+      "guid": "0CA1B43E-D724-824E-809A-66AF7135FC09"
+    }
+  }
+}
