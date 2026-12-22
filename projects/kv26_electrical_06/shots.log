@@ -1,0 +1,10 @@
+{'attributeIds': [{'attributeId': {'guid': '42FE67DD-B985-DA47-B3A0-E49D7DD52CF1'}}, {'attributeId': {'guid': 'C85D0CC6-B0AB-F84E-BB5F-FC82F2CBD9FD'}}, {'attributeId': {'guid': '5F0C1B51-6DB1-E34E-A1BA-28A525FF1B9C'}}, {'attributeId': {'guid': 'EEE69
+{'imageFilePath': '/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_electrical_06/collector.png'}
+{'imageFilePath': '/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_electrical_06/loops.png'}
+{'imageFilePath': '/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_electrical_06/cover.png'}
+{'imageFilePath': '/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_electrical_06/bed.png'}
+{'imageFilePath': '/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_electrical_06/desk.png'}
+{'imageFilePath': '/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_electrical_06/kitchen.png'}
+{'imageFilePath': '/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_electrical_06/front.png'}
+{'imageFilePath': '/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_electrical_06/plan.png', 'zoom': {'xMin': -1.16275, 'yMin': -6.162672742, 'xMax': 13.30775, 'yMax': 13.467672742}, 'rotation': 0}
+{'success': True}

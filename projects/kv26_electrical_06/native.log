@@ -1,0 +1,13 @@
+32
+160
+288
+416
+544
+672
+800
+928
+{'groupGuids': [{'groupId': {'guid': '9383B3D5-A957-0D4A-8909-610C458FDBB3'}}, {'groupId': {'guid': '4FAB449A-605C-AD40-97CA-CEDAFDAC3B22'}}, {'groupId': {'guid': 'A1F1AEB4-3158-D1
+{'success': True}
+Sources 55 GDL mismatches 0 []
+Line joints checked
+{'points': 88, 'main': 62, 'modules': Counter({'p': 62, 'd': 28, 'n': 9, 'u': 8, 't': 6, 's': 3, 'i': 1, 'b': 1, 'a': 1}), 'layers': Counter({'P': 28, 'R': 26, 'S': 22, 'N': 6, 'T': 6}), 'groups': 45, 'door_sectors': 6, 'clear_test_mm': 150, 'uf_aisle_mm': [9750, 12, 2, 850, 618, 1348], 'room_count': 7, 'model_parts': 979, 'limits': 'Проверка габаритов видимой мебели и полотен. Исключена тележка. Трассы, газ, основание, выдвижение фасадов, струи воды, глубина коробок и сервисные нормы не проверены.', 'native_groups': 90, 'source_morphs': 1549, 'source_sha256': 'b17c020a2dd45bd15c741d15f1aeae2b8970c533769ba5e33d895e95a7760503', 'lights': 55}

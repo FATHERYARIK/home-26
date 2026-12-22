@@ -1,0 +1,10 @@
+Marks 176
+{'attributeIds': [{'attributeId': {'guid': '42FE67DD-B985-DA47-B3A0-E49D7DD52CF1'}}, {'attributeId': {'guid': 'C85D0CC6-B0AB-F84E-BB5F-FC82F2CBD9FD'}}, {'attributeId': {'guid': '5F0C1B51-6DB1-E34E-A1BA-28A525FF1B9C'}}, {'attributeId': {'guid': 'EEE69
+Traceback (most recent call last):
+  File "/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_electrical_06/presentation.py", line 71, in <module>
+    if '--views' in sys.argv:captures()
+                             ^^^^^^^^^^
+  File "/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_electrical_06/presentation.py", line 51, in captures
+    views.projection("collector",(10.73,.32,1.12),(8.32,.72,1.13),64)
+    ^^^^^^^^^^^^^^^^
+AttributeError: module 'views' has no attribute 'projection'

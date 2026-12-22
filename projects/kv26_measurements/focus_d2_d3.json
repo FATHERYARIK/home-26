@@ -1,0 +1,126 @@
+{
+  "points": [
+    {
+      "elementId": {
+        "guid": "7FF110AA-5B51-1941-BECB-DE8DAB491882"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "0948658A-D9E8-124F-A74B-3FC50AAD76FE"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "3CD75A11-92DD-BA46-B2AA-EB43D0F89605"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "69E4B46B-172B-9648-9D72-A1611942BBB0"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "B96B86AC-6A02-AF4C-964F-AA8690A2D1B7"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "74D49AB3-D89E-5549-A263-339DEDDADECD"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "2BC50AF9-5AFD-1E4B-962A-AA64DD43FF7C"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "12D06C3D-73FD-0849-90E4-3DB212F12AA0"
+      }
+    }
+  ],
+  "tags": [
+    {
+      "elementId": {
+        "guid": "6EDBA8DD-60C5-3D4D-AB2F-6B1FAC03E142"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "3B5E9EFA-80DD-F749-8959-6A8A4DA12714"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "DC6C1D76-8139-CE4E-811C-D75C51C353E2"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "8529DDD1-E683-854B-9F1C-9822684C23B2"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "0D866B06-23DA-8548-BAF7-C794D7548E8F"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "EEB7E1C3-0626-EA43-B766-FE9D4C28C394"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "F9402A45-7EC5-1A41-B970-F3016088D55E"
+      }
+    }
+  ],
+  "dims": [
+    {
+      "elementId": {
+        "guid": "004A0DA9-B80A-3C46-BA8F-3542F3B2EE1C"
+      }
+    }
+  ],
+  "layer": 13,
+  "doors": [
+    {
+      "guid": "5FC044B2-FFA0-2643-AFEB-D35D00081FA0"
+    },
+    {
+      "guid": "C7C6E728-46D3-4D44-8187-188AECEFFB97"
+    }
+  ],
+  "wall": {
+    "guid": "F80B6167-350E-A748-B778-93855B4CA4B8"
+  },
+  "corner": [
+    {
+      "elementId": {
+        "guid": "D5E99EA6-3554-284D-8DA7-08C6EA434EA6"
+      }
+    }
+  ],
+  "leaders": [
+    {
+      "elementId": {
+        "guid": "F3365310-F49C-5A47-9D4F-753796AC3CDA"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "75EEF3A0-6F77-A844-B4EE-090FCDC131E3"
+      }
+    }
+  ],
+  "thickness": [
+    {
+      "elementId": {
+        "guid": "A7E5DE09-E07D-4848-9432-CB7319013AB1"
+      }
+    }
+  ]
+}

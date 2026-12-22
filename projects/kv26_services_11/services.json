@@ -1,0 +1,130 @@
+{
+ "D1": [
+  {
+   "elementId": {
+    "guid": "F74426D8-0A48-DC42-BA2A-FBC7AF5A3CE1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "01D88A7E-FF30-7A4C-865B-E61AEB08CBE9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "77880B48-385D-5149-8FF4-4AD66086AE5B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3CB9E155-CF25-F748-B417-98288BF3DBC8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8F359D1E-7166-EC40-A1C2-0A4EEB95AF6D"
+   }
+  }
+ ],
+ "D2": [
+  {
+   "elementId": {
+    "guid": "CBD0264B-9884-F145-A443-857CD36B4DF2"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "06A9E161-523B-0F4A-BFA5-3490FDD4CADC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E6767F6F-A8EC-174D-A8C9-F3F845188387"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4F12CE60-D86C-474C-8711-DF74DF72D9B8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0123D8E8-90C5-0D4D-A9F7-7F2E144A5A16"
+   }
+  }
+ ],
+ "D3": [
+  {
+   "elementId": {
+    "guid": "B07207C4-7835-0648-A1C2-F6BCA68ED1AD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "993D6D08-1271-B847-A0B5-3CB333D70AFF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8CF18EAD-E6DD-934D-AAD5-04F48AEB3A9D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E76DA03A-F24A-8241-B7DB-FCB72BF87C0A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "BF47B264-A0BB-5647-AAE3-9BF830B6C881"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "875F8812-CD50-B642-87F8-3110E755D4AF"
+   }
+  }
+ ],
+ "R1": [
+  {
+   "elementId": {
+    "guid": "BF6F0D50-AF10-5C46-9CFE-50A79FEA0094"
+   }
+  }
+ ],
+ "R2": [
+  {
+   "elementId": {
+    "guid": "893B3E17-D9A9-804F-BEBB-B685AEE1D0C8"
+   }
+  }
+ ],
+ "R3": [
+  {
+   "elementId": {
+    "guid": "AB0BB9B8-4C96-9B45-B928-15F91C48D001"
+   }
+  }
+ ],
+ "R4": [
+  {
+   "elementId": {
+    "guid": "3691188D-422D-9B44-BBFA-56CA7A62E96C"
+   }
+  }
+ ],
+ "R5": [
+  {
+   "elementId": {
+    "guid": "76402C87-8D7F-E044-B10D-FB05B77A3318"
+   }
+  }
+ ],
+ "R6": [
+  {
+   "elementId": {
+    "guid": "F92EDA19-CAC4-A64F-B3EC-7FE14910E179"
+   }
+  }
+ ]
+}

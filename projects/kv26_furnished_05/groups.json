@@ -1,0 +1,4171 @@
+{
+ "sofa": [
+  {
+   "elementId": {
+    "guid": "507A872A-B719-FF40-AE99-3B5FB37CF6EA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E14C2E07-F2B8-234E-A821-B10D30049175"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8C217293-E818-0F40-B848-5647BB31F0DA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "87D35FA4-DDFB-8549-885C-DB3BF89BFB8E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C122D108-BFA7-B747-9541-A8B78E9117A8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "48B5971E-D0A0-DC45-9441-8F6E9AFB1B06"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7BB45E74-90F2-E041-BF28-B1D22D4555CD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "90DB44B1-F4EC-7E48-B739-2D6AB5453FBC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B1405665-AD01-B94B-80D9-FBE231845214"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9F195032-6592-5E43-8FF3-233B204C41CB"
+   }
+  }
+ ],
+ "cat-food": [
+  {
+   "elementId": {
+    "guid": "72EDC800-01ED-BF4A-953E-5CC179DBC19B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F2A2609C-B348-C848-BA44-46CBBE4F9E81"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "879473E5-AC81-6D42-B7BF-B864A339A337"
+   }
+  }
+ ],
+ "meter": [
+  {
+   "elementId": {
+    "guid": "27DC97D5-ABC5-EF42-9F57-0D13CD90F66D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "59A3E0EE-F26E-C849-8B38-EB850BFCE679"
+   }
+  }
+ ],
+ "hall-shoes": [
+  {
+   "elementId": {
+    "guid": "AC06A1F0-5BF9-0B45-ADC6-CBBD3E3E959E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2D572A9E-CF6D-264E-9767-A000E2BBE95A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7BA36467-DF8E-6040-96A2-0095178B23BC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D485D7A3-9C91-DF4F-BF75-0E84AB95CC29"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B89D7D90-E6B7-A14F-BB7C-72D5836CC27C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "CCCEC5EF-2A14-344F-8BC9-5D8158008E7D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A8189644-16A3-BC47-904E-EF3ADC0ABAAA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7CEC4D3F-085B-5745-BD21-BBE0E43F082B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "943C7D7D-8DC6-DF49-A200-4A95EBDDF31A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C8097BC8-4EDA-FC4C-AA4B-6680DD955DB0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E4A01CAC-0BF3-5A41-B917-A761847F49EC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E2E29410-3433-274E-980D-75A5FAE0D7BA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "65427EEF-6358-A542-BB96-D113F445FFC7"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8798D17B-E55E-124D-84AA-242469977589"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7703D58C-05E5-074A-B2F8-ADB066408579"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4E1718A0-3AAC-E844-A19A-B11E21F4E7E6"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "74B25435-360B-FC49-B85F-C6619D6431C0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B140729D-5802-D849-A8E9-836CD3412BBF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "01231AAD-6307-3B45-B090-4BDFA0A6B68E"
+   }
+  }
+ ],
+ "hall-coats": [
+  {
+   "elementId": {
+    "guid": "E990D3A0-C2DA-624C-A293-BA466F714E7E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E7B6D661-9A56-C247-A41A-DDDF7EAC1A4A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9C477A16-D6BE-E141-9A11-42BAB813690B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0A6467A0-FA1C-7C48-AD29-455A9EFFD7D0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "36B024EA-644C-034F-B97D-31FE92FA0647"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8EBBA38B-B52E-1545-B588-C57DD9EF92FA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2CB4D8F0-423A-0343-A30D-DB4E5C6E6DED"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "DE69D3CF-C2B4-244D-9F16-6D6D0331ADE2"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "22C0CA89-5B7A-4F4D-9118-414AEAB751BD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4E6FC8F5-EB01-844E-8AB2-564B59AB8354"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F4E7BCD7-FB8E-9244-958E-4B9B735A342B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "88A9A6B4-FA34-9D4D-8CEB-05B1012005B0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E60977B9-6AA0-A442-8A78-4E11C91F088D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "032E9A32-B534-8642-870A-E905BFC13BCC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A1C05D5B-B9B4-D243-BBEF-1C0798C0BE98"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9C49B0CE-BB10-F24D-9E94-3B4CB04304D6"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "930519FE-B464-CE43-B152-2F51E913E602"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "CADAB952-CE53-7146-AECC-C7A5263CE8CE"
+   }
+  }
+ ],
+ "hall-bench": [
+  {
+   "elementId": {
+    "guid": "8B83E337-9DE2-364C-AECC-5751EB38C91B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EEC935CA-92BA-7644-8A22-57F8E31B09AA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EAE3D657-A965-0943-A205-726EA577F6D5"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8F68D8C1-44B3-E043-8F4F-2EBA5EEE69F6"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "039E4B87-7E6A-4945-8D88-053485BDE932"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2B44A08B-E677-5045-A1DF-3A21BA57084D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "10DE069D-5B2B-6743-9010-85C7FF10BC1F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "91B37B05-743B-544D-8CBA-7A936E7E3F5C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6D26E350-157B-8D4F-800B-E9DF8603A30D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E117D68C-D54C-E948-878D-FCE8B9E6B1DC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D1BFA20E-47DC-684A-8AF1-DF1C32720A7B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8FBEF2F4-6969-4D47-BC95-54F0452B9808"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "23B6D34E-BA7E-A249-B402-A2F7087769DE"
+   }
+  }
+ ],
+ "cat-water": [
+  {
+   "elementId": {
+    "guid": "58716BD5-71CC-B54A-BECB-9032124334D6"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "CAD05AAD-F1D3-254B-A77D-C074430DB53F"
+   }
+  }
+ ],
+ "laundry": [
+  {
+   "elementId": {
+    "guid": "AC16EC1A-BE94-104E-A543-AB00FBD49E77"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B615B4F8-4327-A648-8A63-172F02463696"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E1FA1257-FA22-0A43-B955-952838D815F1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "123138F3-5EAA-324E-915B-A4690F5E72CB"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1ACE76A6-619E-6C4B-BCDB-27A16A2CCB30"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2B4683D2-1163-DB47-ACC5-B98CBC310495"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "ECFF6AB6-AABD-274F-976B-C42994420802"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "89402554-30FD-4E4E-9442-F9601B470B84"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6087BF4A-BB28-E640-83B7-911186F12959"
+   }
+  }
+ ],
+ "laundry-tower": [
+  {
+   "elementId": {
+    "guid": "E2F97209-C340-194F-9C30-124A10A28037"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9084A62F-A5DD-1046-836C-972076335127"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5B09BCF1-B801-2543-B4D8-7C760A7D94A1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "32DA1F1F-F034-D147-8283-8E6E16F9271B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8350E74D-A4A4-7044-B9D9-99667099BBEE"
+   }
+  }
+ ],
+ "office-desk": [
+  {
+   "elementId": {
+    "guid": "7F590C13-99C0-E243-A95C-ED2A64161331"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0ECB24EC-131F-2E42-B415-EC6EB7462CBC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4C9889E2-ECBC-5B4A-A914-4F1655D97B92"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5922E258-99BB-7046-87FE-265EB2783F3A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8CAD3D66-2131-654D-86FE-0CAB3AE9F473"
+   }
+  }
+ ],
+ "office-chair": [
+  {
+   "elementId": {
+    "guid": "074CDFC8-F3D7-1D4B-A60C-A38C27FEBA9F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "150B9A0E-808D-8146-9B31-D0E4ABFB8CA9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D4187FA0-08C5-F341-8697-3F2417E417CE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6CC09F5D-9028-B24F-B0B3-1AD9DBBBE875"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "48D88313-B9B4-4348-AB6E-9CE67F59DB3B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C4CABEDA-85C3-C84B-B989-BF198FD8ADB6"
+   }
+  }
+ ],
+ "office-monitor": [
+  {
+   "elementId": {
+    "guid": "992DF5C9-6657-194A-A229-30C178D4AA33"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6C9566D0-8B20-BC4A-BB04-2D9D4D26C0F7"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "874BBD4A-E93D-AA4C-93C7-7DF50614764E"
+   }
+  }
+ ],
+ "office-lamp": [
+  {
+   "elementId": {
+    "guid": "3358EC3F-C746-BD4E-AEE1-3ECAF49334A7"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B2515118-577D-0C40-9EE8-251043706379"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6DFC66BA-A318-794D-A88B-EFA4C5312DE9"
+   }
+  }
+ ],
+ "office-plant": [
+  {
+   "elementId": {
+    "guid": "1E562166-D650-8640-9012-13294ADAF5EF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "ACFAFB9D-90BE-B94F-A3E3-EA2DA39A7EEC"
+   }
+  }
+ ],
+ "office-shelf": [
+  {
+   "elementId": {
+    "guid": "04F35B7B-648D-3E47-8E62-C45BABE68FFF"
+   }
+  }
+ ],
+ "office-media": [
+  {
+   "elementId": {
+    "guid": "42C862D7-7C06-734F-9B2A-45E6165BEEF9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "75CA29AE-7753-4242-99CD-97F76764C763"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8FB1A4A8-6556-E84C-90AF-CDCE4AF5B5C1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C6C17094-375E-0349-B696-FEC69BF4DA26"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4ED4E228-4806-E342-9896-CBE6842E9DB6"
+   }
+  }
+ ],
+ "office-tv": [
+  {
+   "elementId": {
+    "guid": "617EC98D-F481-D24C-9455-C6AD1158C6EC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "AD28913F-CCEA-054C-AE92-888F9DF147AA"
+   }
+  }
+ ],
+ "office-console": [
+  {
+   "elementId": {
+    "guid": "EAB5377A-787B-3C44-A51E-1C4B85270F57"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "28D0CE0E-39E2-D843-A10E-CCF1DB4AF90E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "BFDF9E33-478E-F24F-819F-E6E74684C619"
+   }
+  }
+ ],
+ "office-bookcase": [
+  {
+   "elementId": {
+    "guid": "A6A9222D-66A9-3448-B5C4-8DF53D316549"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "32CBC993-3EAD-3D49-A319-DC9ED5967DB3"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9D80BB42-18AE-644B-A9E8-F107A2E52C1A"
+   }
+  }
+ ],
+ "office-pouf": [
+  {
+   "elementId": {
+    "guid": "93CE496D-D4E6-DB4D-89CE-6AA9907E4C2C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5BAC5344-1192-DA49-98E8-69F92D6730D1"
+   }
+  }
+ ],
+ "bedroom-art": [
+  {
+   "elementId": {
+    "guid": "61CCC3D3-8890-C544-8569-D707E147D315"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "554C3BA7-500A-D648-9FE6-81805AE4826A"
+   }
+  }
+ ],
+ "bedside": [
+  {
+   "elementId": {
+    "guid": "4C46779D-19B6-6846-A479-8DC2048CA764"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "78174D80-D73C-0747-A954-D41B27DDA4D2"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2AE670D9-90A8-A849-9C00-F2D8C5ACA0A9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "FD0B3F77-2B9B-0C40-982C-0364AC6A6466"
+   }
+  }
+ ],
+ "vanity": [
+  {
+   "elementId": {
+    "guid": "1AD1B333-4E87-C54E-B2DC-CB28652BB1BF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E0D05A3B-4E32-164C-9856-BDBDEFFB8FB0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3C7FC944-F0DA-3243-A561-CF9922C90A21"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "900B6EED-899E-E444-BF32-AC0FAE1172CC"
+   }
+  }
+ ],
+ "vanity-chair": [
+  {
+   "elementId": {
+    "guid": "3697D755-6B55-CD48-886E-D6D01C45009A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A87E64D9-6000-0743-AFFF-99836C6B5612"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "BFFA1771-E790-1649-9DA3-9068F71A0D29"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0B27266B-BBED-DE42-B11B-6E4FC198FC37"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C0F0ABC9-009A-1C4E-A1E2-8FC6FD8089A5"
+   }
+  }
+ ],
+ "vanity-mirror": [
+  {
+   "elementId": {
+    "guid": "51B144AD-B011-9B4C-B1F9-B3F81E6EBBC2"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A320D19D-11E9-AA45-B38F-9B29FB92F66D"
+   }
+  }
+ ],
+ "cat-scratcher": [
+  {
+   "elementId": {
+    "guid": "F0FE30F6-A5E4-C64E-918F-20AC57A73F16"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6BBA7826-388A-5B49-9100-A8E6C9094077"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E90CDFAD-2340-2446-B9FD-D0A828F009B2"
+   }
+  }
+ ],
+ "bath": [
+  {
+   "elementId": {
+    "guid": "1C80E52F-309A-5C4B-BF1C-B97B6517C91F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B899F933-FA78-FB4D-A1E8-C92294109289"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "CAE80E78-78DE-3F4B-BA8E-E8DB10DA8D26"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "376D985D-2CF2-C44A-BED9-8505F2779E6C"
+   }
+  }
+ ],
+ "bath-vanity": [
+  {
+   "elementId": {
+    "guid": "BCC1180F-78EC-E04F-9530-B4831AABB5D2"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4E9B598F-9635-E942-BC13-0A4331385C66"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5B14F26E-C5EC-3645-8985-8028ECCBBAB2"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E057AABD-21B5-D14A-81B1-746687B13795"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1A32B7B8-7115-C043-B58E-990BDBF27CD6"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "752CF380-9386-4949-B120-14435ACD72A1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "35700C40-2331-744E-B15F-2C8A1504CE9C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "947071E0-2E8E-9842-9F41-0216C099AAA1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "379A4752-C6F0-5241-B1FD-FFE42812646F"
+   }
+  }
+ ],
+ "bath-mirror": [
+  {
+   "elementId": {
+    "guid": "B63F40D3-41C4-7D4C-AAF2-7E1A291855B9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B070D162-30A2-D74C-9CA2-4E90845A3C6C"
+   }
+  }
+ ],
+ "toilet": [
+  {
+   "elementId": {
+    "guid": "0E52632A-31CD-E948-9456-5EB731708624"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "33450A07-7C35-1F45-8F36-70E2CFAAD526"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6A596E70-9685-7640-9E32-FDEE6104F763"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "DDB31E60-E7D2-F644-9433-C2B57C277AB7"
+   }
+  }
+ ],
+ "wc-basin": [
+  {
+   "elementId": {
+    "guid": "605DA5AC-F9F8-4D49-B135-65CB42AA2D3E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6E63F39B-7B65-F54A-BEF7-29C5823ABCA8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "521CBC11-6A5D-3242-8B4B-84A3E39C434D"
+   }
+  }
+ ],
+ "cat-litter": [
+  {
+   "elementId": {
+    "guid": "962511E2-61A6-FF41-8A5C-5CBA7D77E745"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "DE3D9D79-2106-C348-8DCC-9A624AAEACB2"
+   }
+  }
+ ],
+ "boiler": [
+  {
+   "elementId": {
+    "guid": "82D61A09-19E2-A143-BD74-43EF58D32CAD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "70F6C1CC-2B3E-0040-8488-299ACA23DD9A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0BE9B29E-AA63-6E45-BFBD-1564F9FEAECB"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1F81FC6F-FBF2-044E-A047-9B9E7015CCB1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "56B51354-0D1D-9540-B0BD-8DB144667CFD"
+   }
+  }
+ ],
+ "tv": [
+  {
+   "elementId": {
+    "guid": "0A4F3628-159A-5E41-A388-EC3782EE8919"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B0235B40-F970-C04D-9B58-D7402673B24F"
+   }
+  }
+ ],
+ "media": [
+  {
+   "elementId": {
+    "guid": "0DF56366-9E04-6D44-9FF7-8E7F9D74599E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1E5CFC96-7F9D-DB4F-8587-216E373DEEE7"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0F918E48-DD21-5347-B734-8E1E48076DC6"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "73F26A0A-C2A0-0B43-ACB0-47CBAD4B3C09"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "AAFAA35E-2875-344B-A99E-30BE6C8F725C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2B661EFC-9CDA-5341-A58D-4C4FB0EADDFF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "92C9E15B-D4ED-BF48-B846-D9B9DFCB438E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4D03F640-4C6A-5441-BC78-0377AFC98DB0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D02B28EC-4840-EC48-8C7C-545EA98451EC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8F00C775-73CE-0446-B2CC-F7F76D5C4A48"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "211C4C1A-9F2D-2347-AEF9-8ED777FEE11F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7DE52B5E-A0D4-254D-8108-1BA47F21A205"
+   }
+  }
+ ],
+ "ps5": [
+  {
+   "elementId": {
+    "guid": "474FF4E4-7AAB-D744-81D7-40528ACAAA52"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "312A14AB-57FE-164F-8806-2404F70EC61A"
+   }
+  }
+ ],
+ "dining": [
+  {
+   "elementId": {
+    "guid": "69CFDBCC-E3C3-9145-839F-7EE7375D1D9F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "87CD97BC-4C88-6F4A-92BA-C64D75237CCD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4E89450E-D31A-F546-87C5-323E1D4CB33D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3466EA9B-59CC-8842-A2F1-70D8368048D2"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6BF23547-95E8-4240-86B0-4DCFC51E689C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "60A5522D-4431-2D47-B50A-EDC7DC1CDDF9"
+   }
+  }
+ ],
+ "dining-chair-north": [
+  {
+   "elementId": {
+    "guid": "E75F8C1A-3C92-5C45-AFE5-D59BB0BB091B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "930CF34F-FE82-BB46-B765-48AED4031721"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B1A13844-89D1-534E-8C8F-E178D9E1B338"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F62D6D94-2707-634F-BDE1-CCCDC1790F83"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "38DF2870-2471-7647-A1D7-9424765456AB"
+   }
+  }
+ ],
+ "dining-chair-south": [
+  {
+   "elementId": {
+    "guid": "2153102A-BC93-9948-96ED-8BE14FAE4E14"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4BC369C7-5EE7-AC47-AFDB-B4048CEAA078"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6E665842-77F5-3342-BC33-61D95FC1FC73"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "FFC5E75C-F847-C24D-8B6D-0AB50A3EECB8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7F645F76-BCE3-0A49-9C25-C4E3AE32747C"
+   }
+  }
+ ],
+ "tv-niche-library": [
+  {
+   "elementId": {
+    "guid": "0575307D-26E1-1041-8E27-9B827A6D462F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4F9C5200-EEF1-594A-B08C-ADC709942773"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5CC67504-018A-F747-A2E4-A83E4CD47E47"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "FEFA7340-D88D-FD41-815D-2A117F27970F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5C9970CA-F7B8-2043-B14F-6B444CAC8F85"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "CFF3AACB-864D-C349-B672-6788B2A5FA49"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "91ABDE7C-4272-2940-B67C-87E6F08C5FE0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D802E309-076F-D042-B45A-28281C109698"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "03C5B091-470B-A947-AA0B-25E290207170"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7EFAD157-7FAD-0448-9AD6-AE2027E1B8B4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "DB554683-6480-654F-8116-88E3AF9167F3"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3DBB7FBB-03D5-6044-B37A-20690CC0E454"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5BDD117B-0097-CD4B-851A-7C6F1444A134"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "08103A46-5ABB-6D4D-B8DA-76E7E1D06F4B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "17F5E0A0-83E5-9841-BA97-991F50428E91"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A8FFE985-7491-E349-A3B6-642B60A8A10F"
+   }
+  }
+ ],
+ "hall-niche": [
+  {
+   "elementId": {
+    "guid": "D6FDE55B-C77C-E54E-BDDD-699E90317D78"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2737D6E2-4D4F-DB48-8B20-2C275A24EF7D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "17861F27-B5E7-504B-ACF5-6859B9EB2013"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3615D67B-0255-454D-91A2-CCAC7D884628"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "FF6EC730-FAFD-D842-80EB-264709AEC046"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "12A8D268-33F5-194A-9B6A-F25AAEC1F24A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "38FD7D47-872E-264B-BAB6-6B5C4C916329"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3DAB09E7-160A-0449-A8DF-6C5F2D00A863"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D01421DD-0D1A-A546-AD6B-E54ADCDB5DEE"
+   }
+  }
+ ],
+ "hall-niche-library": [
+  {
+   "elementId": {
+    "guid": "90729F72-38EC-0E4D-9882-A153D9B78F80"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F5C8E3DF-E3BA-4149-A7C0-C723DCC0B390"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F2BA9220-F5BE-224D-8E35-C3860A7174F6"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E3F4D8C4-0A31-3944-91B0-ACD164C6771E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5547BC61-F13B-4B47-95CA-A534BC225108"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F2EA5153-C8B9-A34C-8CB7-195087D8A66C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D986913C-BC00-9E44-BF49-1B65A0F40299"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3F25E977-0CC2-5D40-B41C-A13574F1471F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9557FF46-456F-9641-923E-1DD78B2F7B4D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F25E2E12-02DF-324C-8A17-3CDAE2452036"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1046DAB2-9A8A-AD40-8FE1-F61AF205413A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B037C505-EC32-5F4B-BA5A-A0073C1A5A5F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A26E1C62-0A47-4D4F-85AB-EE9E0098F594"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "43389716-AAEF-1C42-B350-B20016392FDA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "34B30A08-E688-1B49-86CD-408A2E5B8E01"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E9103191-C77D-2640-B6D4-FCCDF1A74590"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D6C2E78A-5C35-2C43-B12A-09BD0BBB8473"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0510D24D-35DC-EC45-A779-AF07534DEA5B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6FC51703-1586-D949-B553-188DE310CA49"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "000CD8DD-5289-1B42-BB6A-064B141DDBEE"
+   }
+  }
+ ],
+ "vanity-tower": [
+  {
+   "elementId": {
+    "guid": "14611F55-8DEE-3A4F-BFD8-11EF34D92879"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "59828B4E-DB93-604D-86F0-95D83FF95896"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "74DB912A-2E79-D749-AFD7-C9D07FB68BFB"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9915CFC9-890F-5B44-8254-76EA1D4492DC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E5162F90-A4A8-3B48-B05D-FAB8041FDF87"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "336326C1-CD5D-9B44-B21A-03AA904C9AEE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3BEF5D26-1FCE-984A-9C75-0A8236579DF8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7FBD01F6-54AA-EC45-B571-B58D3273D646"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "06592534-E234-E344-8FCD-BD148A229464"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6B3B18E5-7214-7548-A126-CAA7FE531666"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A5DBB199-6C4B-874A-A13D-AE8C9B3A44D1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1150FC18-6A57-6543-B268-B5BA054A15A2"
+   }
+  }
+ ],
+ "bedroom-wardrobe": [
+  {
+   "elementId": {
+    "guid": "CD7238A5-A623-DF40-8A00-3D25D562131D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6F3368BD-1DBE-664D-9978-BD6DFA4B9FE0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "526E1AA5-5C49-3D46-BD58-DCE566B2CF8F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B0099829-01B3-C444-B941-D3D0776FB15D"
+   }
+  }
+ ],
+ "bath-niche-storage": [
+  {
+   "elementId": {
+    "guid": "35D03B22-5067-5048-97B8-2BF49E4416AF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "19183902-6201-514A-8787-DC15613177CB"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3C19CF12-7116-4C4C-9DF7-C43F6921F2CD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "420A9B78-46EF-2146-9A70-25BDE55B5140"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "57BF781D-08CD-174B-ADD7-C2625FFCB703"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4D3E8CD8-7635-D043-ADBA-2D98DFC44FA5"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "239512F2-6DB6-B646-BA0A-580533E75B2C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "38A7574F-480E-754B-88CB-24AF8169FD18"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5999178F-2F6E-D449-AF26-1F1F576C2003"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "22A6954D-F729-F04C-98D1-D83229A0D013"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4DA07B2F-D8FA-3843-9188-0990110252D4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B8AE2B35-F83D-614B-AE3F-E1D6AC872C38"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2729522F-8D5F-A244-9364-8C2E619CBDB7"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "FDCDA37B-A389-EF43-BB3A-E5738F3FC8D4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E524A9FE-9233-C249-983B-F701EB81FA31"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "22B1ADB1-561B-E347-91CD-469D93BEA484"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A30F8C3A-085D-344A-940B-49A17F1FCEEE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "86B0ED8F-178D-5A4E-8709-CCAA69444025"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "03DFCF76-538B-CA4B-8671-AE9AA0E05612"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1BB82073-FEBF-7843-8E6A-04A7EC02080D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4C1EFD61-7DC1-C941-A0BF-F967BD50BDE4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "04130FC8-5298-F840-B079-95FEB64817E2"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C5EB1CD4-F6CC-4649-9CD0-F74E1AA00CD6"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7D568CD7-565D-6B40-B192-B16824991D70"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E35F8064-97DD-204B-982F-9879C694F4AF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1BA82ADD-44FE-9D43-9883-7BF0EC9F32DF"
+   }
+  }
+ ],
+ "canvas-26-35": [
+  {
+   "elementId": {
+    "guid": "1B59CFA0-9D7C-BE41-8590-1E8250CCE1D6"
+   }
+  }
+ ],
+ "canvas-36": [
+  {
+   "elementId": {
+    "guid": "0405E2C6-FA03-D844-A418-AB5D2443406C"
+   }
+  }
+ ],
+ "canvas-26-32": [
+  {
+   "elementId": {
+    "guid": "6902392C-6A7D-1745-906C-6B0212A3F8B3"
+   }
+  }
+ ],
+ "canvas-26-34": [
+  {
+   "elementId": {
+    "guid": "86A097CE-A647-F640-BA2D-28BB7CFBB4C6"
+   }
+  }
+ ],
+ "canvas-37": [
+  {
+   "elementId": {
+    "guid": "E1359E7F-05B0-234C-9A7F-5CD645F99DCF"
+   }
+  }
+ ],
+ "canvas-38": [
+  {
+   "elementId": {
+    "guid": "8287F283-E694-FD43-9C35-8916ACDAD7C8"
+   }
+  }
+ ],
+ "bedroom-desk": [
+  {
+   "elementId": {
+    "guid": "F266F3F0-5347-BD44-833B-ECE3F3250190"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9F9151CE-96A6-A940-A79B-10AE64E252E7"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "BFEF9070-7406-6349-8FA8-A47B70E12A8E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4E89BAE7-9F5A-8D4D-9948-1A136269BE4B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "CBAAEB28-9B5E-2749-B7CD-56411C939DE8"
+   }
+  }
+ ],
+ "bedroom-monitor": [
+  {
+   "elementId": {
+    "guid": "9AF6B260-6530-B940-867F-EA6CE4362849"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EAE04CB6-6609-4C4C-B242-1AA357877FDF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F03C8145-948B-E049-B349-11BFB70D9688"
+   }
+  }
+ ],
+ "bedroom-lamp": [
+  {
+   "elementId": {
+    "guid": "53E38E81-531A-D04D-A8B3-B5104196223B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "70290361-2D1D-2C4E-8CD9-EC05DAD211E5"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A2CA3493-0919-084A-A89B-1FCFD0B1AF66"
+   }
+  }
+ ],
+ "bedroom-chair": [
+  {
+   "elementId": {
+    "guid": "3568BCFE-F3D1-AA40-9735-E21230B638EC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C55B5AFC-2425-C94C-A323-449700A6C847"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "35272784-3208-5343-9C63-37F71B91FE70"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A70DDA9A-F4E3-ED4B-A12B-E9FADE4DA489"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D19AB3B3-BE43-C641-A953-39A5938B1F92"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B7FDCA7B-BAB5-894C-8C35-53125E2C3EFE"
+   }
+  }
+ ],
+ "quartz": [
+  {
+   "elementId": {
+    "guid": "8ED35D46-71D4-C344-8569-B1CC6900873D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D9A9150B-A10F-F543-850C-DBC7F9BEB1D3"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "37A83FBF-3801-0A4C-A3EE-FAF56F063CE9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7CCB9882-9BBA-E243-96FF-EB71FFF1E1D2"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C248320D-02F1-4843-9F9C-1B2A8E153A9A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A95F3F2B-E1B5-CE4C-9B8D-53A5154F3559"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C0937D56-23EF-8A47-A5F1-B8E66DCF53D0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8760BAE3-F652-6F42-8066-6CDCEDE1AB5D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C2B2FF82-4C9C-1B4D-A753-0B247C6E1EE0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E1A0FB68-6013-A041-B51B-360F02CE52BC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8548B56D-C12B-1C4C-B11C-C3FE6DC54F4C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7661021F-E69E-A248-8AD3-14905A71D2FD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "79DC9C9F-F6AA-E341-B076-CEA8AFC48FE9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EF5DE28D-3E66-1D4D-AF14-D52758D1DA4B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "42189A7C-5810-8547-883E-32DD173650E9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D1EF16FA-200A-4948-AE38-4CE7F0C238ED"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9F6F643E-37F5-A149-A2D8-AEAE7674189F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B00B23C1-CC46-B444-920A-819AF7B19B37"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1BEBE238-D793-834F-98AD-479B7E64D946"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6C8558C3-268F-ED40-BDFC-25C8542F83BF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0F8F81FB-9B06-7941-9B27-4620D45771B4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9A7B10D6-F8A6-A94A-8E08-7B3BA1A880E9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8F88C642-1435-8E4B-AB99-90A504995B3C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "44436621-A08E-8443-A2AF-6B05DA1F579C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "CE0D0C3A-BD6A-6F49-A31D-902669D91DAD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6D38934E-C6DC-A541-9745-DEBEA801C72F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A7BFDBBC-93DD-624B-8ADC-437ACE26644B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E37989AF-B6C4-DF49-BDB9-7F92FE30F706"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "11C38F38-37A1-4E4E-8B69-FF48F993BF5C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "27E3FF9B-5F4F-5C45-96A8-A0976588C34E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A3FC6C07-048A-A44E-AC32-042E7DA0C6FB"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "DF36E13C-81C4-8E49-8914-1796DDDC6BF6"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D56447BA-4DD3-2848-A0C2-DAAF9B2F2CEF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D96CA9E1-1D3C-2745-BF9E-21F140606CD7"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0D42D48F-2084-CE45-B7BF-32860DB5DE71"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5F4208E4-A28E-EF4F-B123-AB4763BB738E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "60F7B46F-05C9-154B-888B-01D46C78B621"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B0684B75-CD18-474F-AEBB-359841043560"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "427446BB-E04C-6D4C-AD46-E8A6A92A93BD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "854DAD99-FA2B-FA46-A900-F2A832E1DA43"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E41EC0EA-F11C-6F48-B82B-46E43AC7D9BF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "BE6F641D-4663-F044-AE56-706EF15E8B34"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5587E6A2-C548-A843-8755-2B1281591256"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B135AF17-00CD-0449-AD68-99B16A185D50"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "31E78214-0356-6E4D-8680-B451406279B8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6D251FA4-1439-D644-B7AA-72409CBC9D4F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5D74FD1C-52C5-194A-B0C5-FC4C20A6F121"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C86173EF-F54F-2545-BF28-82AE71CEE518"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "91E7C86D-30A6-D041-84AA-A0814E7CC786"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D539077F-84B4-9F4F-85C1-0F94F48346C1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "67352A38-71F5-8D4B-B732-10C7CAC3A70E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "73412814-3868-E84E-A18E-DE43B65C77F6"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B187A85C-E17C-634F-8136-E402833E9F80"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EB0EAA21-B5C7-AA4C-8E17-02C22D0DB3A9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "74F59FC2-3E37-3049-A260-57B3394ABDEB"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9231908A-A479-514F-9BCB-8559D9E2000A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EE0E3CD2-5395-3F4F-9E0F-07B5778AAC0F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A3DC480B-15B8-D545-9F31-CE2866F26CEE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "19FBD531-6B37-2C45-9D1C-B49A10A07E15"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4A0DF640-DE47-F746-AC9C-8D79DB28A2A4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "AF6FD34E-AFE8-1D46-B0AD-6C93E988DEF1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6DB3E0B1-6AB5-7D46-87C1-E9BE22ECE149"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E91D1825-8F50-294A-8D22-17467BDBB922"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "37F78969-A194-8248-9D7D-D68E4750100C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2B8EAA97-2D3A-3042-BB3E-6D3D88A51362"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "27161175-3B88-5A44-9F8C-84DAD464AEDA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1E3BAD07-393A-644A-BD0E-46E0963C2C5D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C0E48448-7499-B041-87E7-E50C6D264774"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0023B3FC-00DE-6E4F-9DFC-D09A2B88D959"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2EE952B2-6621-F24E-ACA5-14E2ADCA4A9B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B3080F41-0840-0A4E-8E06-1616219D10E4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2E14A512-ED8F-6543-9053-C744775C279C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "49C1C17B-AA02-964C-A674-0A636168FDE8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "891D9AC2-BA7C-6546-8AAB-65E10E6BFDAE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9B5D5573-F53B-D847-89BC-572374BA61F6"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4E77B206-717B-2B4F-A398-E128C9CC4DB8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9636A0CC-AA4C-EA40-9478-67E219CBA0C8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D10BAF20-7ABC-714C-B489-FF961A869032"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "420605D4-7F3A-1D47-9331-699863FA8CA7"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "49F6DA8B-BEEB-5E4A-BD7A-AFF4437D58F4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B6C4C606-9404-4241-B860-83BD9DC8E22A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5730B971-B228-FD4C-A04F-242F051DB8C0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A93C3EF1-E054-DC49-9644-3C45F4F96196"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4DF18EE3-7642-2A40-9906-4F3EDB6B8484"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "19581E29-5234-8E47-BC6F-9375EFEE47CF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3E341627-47F5-3048-A849-E5D18D66F254"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F71A0816-715A-6A44-A19C-4844A75B8FB4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "42E5A1E1-0F41-0B4A-9C97-34FDEE0368AA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "68B4E5DC-3AE8-1545-87DD-BD8077018A43"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F4A7867D-1AD9-D641-B34F-B0F04CA4C131"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "BF2F4A59-BC69-8043-AAD1-AC1415809208"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "78DC9E0B-DCC1-BC48-8244-335155274AB6"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "31CAA1FD-2C46-2E49-8C1C-FE5061374412"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0108A95C-8C22-FD48-81EC-4F58F09B9FEC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "21D3507C-9CF3-7445-8507-76E7595CA686"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "59E7599E-217C-DD43-A78A-067DF97FAC8E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "FD5F2D6B-211C-A049-871F-F38B83640B18"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9E759858-2EFC-9249-8421-87944DB5093E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B8A22252-E350-2048-9020-EDB32D722728"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "181A7268-3C6B-7448-9F7D-25F66FCABD22"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "00290501-8504-074A-822F-988165D6520E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "649966E5-4C91-D54C-9010-4B8FDF718E7F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "AD87A1B2-2F2F-0E49-A592-4E984BF6BF20"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3E335BC6-984F-EB4A-81C6-0291D1C8E3A8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D21EF2AE-BC38-5F49-82DF-A97A1E69BC91"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "528FA309-A032-0F49-B545-CEBCE99DF352"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "29A1A03D-AC65-6943-8859-2684E9F6758E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0A267A1F-CC0D-3F4E-A48D-8C589B489A02"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "569152BE-1217-404B-88D1-AE3A7055224B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7919D7E2-8845-CE46-8D4F-AB02494C3941"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "80B3E1C4-6D26-F340-B43A-91D2E393CF29"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C859F4FD-5EE7-0049-AA86-A386FDA67AEF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "094F1608-40C3-7247-9E94-6C7227719992"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "BEDADD6E-BBFD-C847-AC71-9CA6A2299FE9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "FF1F77F0-38FA-A14F-BF5E-B24B010BD4AA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "458CAE09-BA00-EE49-98AE-89955758A5FF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D01747F2-DF13-764D-938D-10FBBA6C8429"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "76134A97-5742-1447-8DBB-4B0F71907821"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "49BBDD7F-A0A1-5346-9C61-0DF83CFC4AC0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8D9F3F34-92F5-7D49-AB59-32BD60AE28D1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B035B8A7-A798-094D-84AA-56AB608425C9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "FB3755CB-8548-A044-AC43-D4D16EC22C2B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5BF012AB-51EA-5A48-B7D5-7C62C54EE31A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "404E79E4-4360-5E40-A1D6-432C07274833"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1DF8CE10-141C-CD4E-AA3F-FDC6876F1441"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2A0E4C17-8873-1546-A2D4-1E547AD3ADAC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "BD1D6021-08D7-8642-BDF3-7F678967CCF9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C31D5D82-5232-AF49-9BD1-7B1A363C092B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F8CD0099-D282-AF4A-87AE-D19CB8850047"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "BD5D20B0-F403-E749-A58F-7A82E20A1DCD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A06342C0-446F-304D-AA87-FB2E0EBB8F4B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "198576D2-8507-2944-9231-BB26DCAFD3FF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C9FB94DF-FF95-224C-9B95-2C6FD89DAADA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "75B5067C-843B-0A41-912F-C0504C9F9481"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "40E9D1DD-78E8-814B-B7E5-9541B1372C89"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "BAD3A86F-EBB3-984B-A5F5-2AAEABD9F234"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7ADB0B3F-FC25-DA4F-85B7-CC7D7007E072"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "69D950FE-1CFC-B24B-9AB6-BDD0E000C6EE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "72DA59D4-1FB5-294A-B655-DC24668EB13E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D7FB54FD-999C-8C4A-BEFC-1CAAF08CC19E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E5198E22-139B-B846-9B4B-EDF9BB1BE277"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D27F33B1-03BF-5D45-ABB1-5117BF15B171"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "DD186CF6-BAE7-F045-BD83-2F63B0A8FFBE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4EAE062F-5F4C-DD45-B781-2CC571417BAE"
+   }
+  }
+ ],
+ "led-\u041a5": [
+  {
+   "elementId": {
+    "guid": "796F6B40-A0E9-2F45-9358-4F8ED39A4F4C"
+   }
+  }
+ ],
+ "led-\u04211": [
+  {
+   "elementId": {
+    "guid": "523D47C1-C72C-3843-AECC-8456967604CB"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D0B99644-6F61-5A44-A4C2-2055BE3E8408"
+   }
+  }
+ ],
+ "led-\u04212": [
+  {
+   "elementId": {
+    "guid": "275EE7F7-4F9D-6F40-A21C-2D172F8D0718"
+   }
+  }
+ ],
+ "led-\u04201": [
+  {
+   "elementId": {
+    "guid": "59D0CD96-D0B7-E944-B9F7-C52B1E862CCB"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "55686CDA-2AC7-E843-9F28-EDA910E198CA"
+   }
+  }
+ ],
+ "led-\u041f1": [
+  {
+   "elementId": {
+    "guid": "28F6C949-7D1A-9340-AD61-798936C54812"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B4762348-177D-1543-B00B-68AB290A6F7B"
+   }
+  }
+ ],
+ "led-\u04121": [
+  {
+   "elementId": {
+    "guid": "30BE9EEA-470B-FD46-BAE3-E4E86E821A1F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "CA7AA8F0-DF81-EA4C-92F2-DD2B54E2ED5E"
+   }
+  }
+ ],
+ "led-\u04122": [
+  {
+   "elementId": {
+    "guid": "F3B48E43-3F6B-C747-BD7E-0CF6AE28AA8F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "03863A7A-FF46-3842-8D49-6E6ABFEFE694"
+   }
+  }
+ ],
+ "led-\u04214": [
+  {
+   "elementId": {
+    "guid": "49A1A01F-C083-3342-A6C4-AD87C7541BB1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3D1C1F28-FA22-474F-B2B5-5D23761A5448"
+   }
+  }
+ ],
+ "led-\u04215": [
+  {
+   "elementId": {
+    "guid": "194929FC-63E8-4949-8BAC-FC9F04030D54"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6960766B-B49C-9944-B044-8C7466B3AF8A"
+   }
+  }
+ ],
+ "led-\u04216": [
+  {
+   "elementId": {
+    "guid": "AFCAFAEB-5EAC-EA4D-B1D8-88B3DAAE408A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EF80DA73-51EC-004E-8755-B547EEEFA196"
+   }
+  }
+ ],
+ "monitor-bar": [
+  {
+   "elementId": {
+    "guid": "4F1A3ACE-39B3-8A49-8EC0-27825610B538"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "29A88F24-FF05-094C-AD02-530DFA47F9D3"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6DDCF3ED-9340-C846-AA0C-7CC27178F153"
+   }
+  }
+ ],
+ "led-\u041f2": [
+  {
+   "elementId": {
+    "guid": "234D0A7C-B37D-A04D-A43D-9DC27853C030"
+   }
+  }
+ ],
+ "led-\u04221": [
+  {
+   "elementId": {
+    "guid": "55A35257-1557-354D-9B16-BA95F83FE7A9"
+   }
+  }
+ ],
+ "led-\u04202": [
+  {
+   "elementId": {
+    "guid": "41B458E2-C5F0-544B-AE9B-3B3512D69C7B"
+   }
+  }
+ ],
+ "led-\u04217": [
+  {
+   "elementId": {
+    "guid": "F1B3B890-71FB-1649-8399-77752A8BBCD3"
+   }
+  }
+ ],
+ "led-\u04218": [
+  {
+   "elementId": {
+    "guid": "EC19B683-0D98-3F44-98BD-445EACD998BE"
+   }
+  }
+ ],
+ "bed": [
+  {
+   "elementId": {
+    "guid": "F0C2D4C3-2979-624D-B444-0D070CC3E9A2"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A692D3B6-73BD-FD4E-A740-84F80FAC9DDE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1DF6870A-1F65-6E4A-B618-CE99304816E8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8FA089C1-BB18-C14B-9A2C-E72A052450DD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "CB6F6BFD-3053-5A43-B944-9C4B7A0DAB4B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "60AC1025-0CD0-5046-962F-65E8349D0243"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F2099115-4367-C249-A62D-77ED0E675CFA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "10B11DEE-C700-194F-A575-325AF42F16BA"
+   }
+  }
+ ],
+ "led-\u04213": [
+  {
+   "elementId": {
+    "guid": "6D4C6DCA-4B7E-C449-B39B-F80BE2B8558B"
+   }
+  }
+ ],
+ "pipe": [
+  {
+   "elementId": {
+    "guid": "6C1EEBCD-EBB2-E749-8E0A-177832FB86C0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "BDF2BE68-D7AD-5746-BF7A-E1BBA4B892D1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B115FBA6-8EBA-D443-90C3-388DE465A2AF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "312F78BA-979D-C44C-A556-7355584B3D6B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3E6D8839-83BE-1745-A918-13839B137E0F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "79E4C4AA-8F34-9B4B-A544-7F30BC4AD4A0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D4F6E9C1-4BFC-A44C-BFFE-727F20F79AAE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A70B1FFB-A32F-324F-94AB-A3BCE6B1E9DC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8BF32D84-D3E9-FB4B-B913-B7D4761D22CB"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5DA8DB27-72F1-B543-9C4C-54496C78D1BC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0E5CAC5E-B60A-6C44-A4CB-ED2BFF2D34E1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "157D6145-8DDA-284C-8F4C-2EA5EE8F4118"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "62580F3B-B082-A44A-ACC0-CF2CDFE02F81"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EDE4F14E-ED2B-6E4F-A088-5D08946D03BA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EACE721F-4D03-3844-8E02-AD604E6ACD51"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "821511DD-A58F-8646-ADC6-529ADE9E5B52"
+   }
+  }
+ ],
+ "canvas-26-33": [
+  {
+   "elementId": {
+    "guid": "E3C9FF09-060B-AD46-B5F5-3A269762346E"
+   }
+  }
+ ],
+ "screen-base": [
+  {
+   "elementId": {
+    "guid": "34F61179-3918-354D-B558-EA1330123EA5"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D60936B5-98A0-1C49-90D8-23ECF96DA790"
+   }
+  }
+ ],
+ "screen": [
+  {
+   "elementId": {
+    "guid": "06D573AF-654D-F147-BE37-DEB8621BA824"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "992E9C89-D7F9-0847-A159-12D600D16434"
+   }
+  }
+ ],
+ "screen-return": [
+  {
+   "elementId": {
+    "guid": "7880126E-971E-6848-92D6-8D583365319A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EB1D7800-5E79-E549-B887-9A363CCB4E87"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EA699738-F53B-0D4E-B967-5F2013A3174F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9A526A06-A4DD-C245-B600-2A6B226B73D2"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "15976584-86B8-F540-BF6B-ED268016C469"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E83A92E3-559E-CB43-AC76-EE6FFCDB0389"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1F13C2B3-B6CD-0848-BC84-D02D16EEFFFE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "AE8AFD26-22FE-2B49-978F-8BA06BE32095"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "DC8B3245-2369-6545-AF36-0B4CF21BBB1A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "566960EC-BA31-B941-8075-7B1DB29808C9"
+   }
+  }
+ ],
+ "backsplash": [
+  {
+   "elementId": {
+    "guid": "0DE57ACC-69F4-2D47-9DFF-F0655CF210E5"
+   }
+  }
+ ],
+ "worktop": [
+  {
+   "elementId": {
+    "guid": "A0850E6E-6F06-BC49-A394-DCC23A6B09F5"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "29769537-021D-8D42-B7C9-16E6B6EF424C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D82E06CA-8426-DD42-B82D-07FB103D66A9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0EDFF4B9-CD92-D044-89DA-F8996FEE6693"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "92344321-5803-374D-98E6-3EEC6FB4678B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "03232A34-9A4F-4440-A249-7168AB833A1E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "16F1D82F-094F-BE42-B584-3BC244768D53"
+   }
+  }
+ ],
+ "prep-window": [
+  {
+   "elementId": {
+    "guid": "C345D052-AC7B-7449-99A7-2CB46D3EEE23"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C63B995D-30B7-4549-BE51-50C27A93FD78"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EACDD17F-82EC-CA4D-975F-986D57713D65"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6BDA0F01-B72B-2F49-A604-7B8289A09F4D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "62D57B88-03F6-7C48-8A57-D4F1EA9CD731"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B128DCEE-F2F6-C34E-873E-5C20A1300BA9"
+   }
+  }
+ ],
+ "upper-prep-window": [
+  {
+   "elementId": {
+    "guid": "22840F5D-1129-614C-9172-2AB21168EC26"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "42401133-E522-1E40-8947-7E993098B35B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C8322793-D8A6-8B43-A655-09E5D5833D38"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "221AF655-2FBB-5F46-9465-9EF654C93A78"
+   }
+  }
+ ],
+ "upper-oven": [
+  {
+   "elementId": {
+    "guid": "43261EC7-22C4-4A40-9DE9-1EA0E986D130"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A07BC271-3CD3-5848-81B7-29637C444638"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "82A1D9A7-FDF1-EF47-B056-726F177DFC1F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B211686D-11CA-8246-96DE-9694660FB0A3"
+   }
+  }
+ ],
+ "prep": [
+  {
+   "elementId": {
+    "guid": "7AEE8ED2-4DAE-BD4D-BEC7-F1BFA50F783E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6DF973B7-0E00-1A4E-9ED2-9984F3351BBA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "49F0DF7C-E722-704D-BF7D-F8F14325BCD1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "12DAED65-1B5D-2A42-BCD1-5DF029E4FDD0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B5128651-B4E5-444E-BBC4-78347810B1A1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "47576BED-9891-1342-A09A-17B7748069A8"
+   }
+  }
+ ],
+ "upper-prep": [
+  {
+   "elementId": {
+    "guid": "29E0332A-D751-A04C-8488-D9A63EFE0F73"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C46754AF-2182-2D42-A017-06E79A31E9C0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EC00E0DB-7E86-5249-9F93-DE4E3A039B75"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6CA3656E-9CC6-5744-A96B-AB7A44BF7C91"
+   }
+  }
+ ],
+ "upper-dishwasher": [
+  {
+   "elementId": {
+    "guid": "F54301C5-BA8B-1F4C-9F09-031583C15BC4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5B750371-A57D-1545-A9D5-BABD2D9E4219"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4CC42363-ADF6-3B40-8C19-6897A5B92CA4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "80A58353-57D4-7E47-9D97-F838A7DA38A9"
+   }
+  }
+ ],
+ "upper-sink": [
+  {
+   "elementId": {
+    "guid": "308B8C5D-2A8B-4B45-A5AE-F58429A97A4B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "376295D8-9AA5-1B44-AE1A-62E595357B34"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B989743F-C911-3C45-8EE1-EFF5AD463066"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1C0D3AC8-1CFD-7646-8011-C859FF01F1EA"
+   }
+  }
+ ],
+ "upper-landing": [
+  {
+   "elementId": {
+    "guid": "9F2360E1-0B2A-9841-A8BB-C502B181CCB9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EAB80371-6191-5C41-B6BC-4ACF69AF9C2C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "88A8B5A8-4821-7246-889B-B3E893764717"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E8805173-4F85-1749-831B-9051BA7D42BC"
+   }
+  }
+ ],
+ "oven-base": [
+  {
+   "elementId": {
+    "guid": "2A85BC36-C669-0942-B986-813152065FBD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "778BDDBE-89C6-2F43-A211-C439C32C76DD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C4F759A8-114D-C24F-ACE0-3D29F9F25AC8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B48CC289-96E4-5542-A030-9B0E3E41B759"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "15EA0CB9-1455-2347-919C-4748A7BAB917"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6061D637-612D-5243-A653-1A9771185E1C"
+   }
+  }
+ ],
+ "oven": [
+  {
+   "elementId": {
+    "guid": "B13654BE-C85A-1A4D-9C8B-CDEB05A20373"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1B52BCAC-B77A-8349-839C-02AEFFE56793"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "91E461DF-6CC6-934C-9F2B-F72A67021F71"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A31F3CD4-0F3A-8D44-ADB4-53C0A55D353D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "13D72EE3-F52E-9447-BB3F-6DCECB8E205E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "15636820-40E9-1642-A3FC-B07BFB617428"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "FDE94DEB-06DC-B244-8B46-8F79BF33A4CA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "557EEC62-50B9-FA4E-B589-DC83073CA973"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "910D10AA-7CF7-7F43-9E7C-186CB65A175D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9A59630B-BB6C-BA44-B6B4-47828CF9799F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6029A993-939D-0E44-BB03-17790AAAC14E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D3076441-03CC-DB40-AE3F-E050FFF122E0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2C40C779-B958-BB4F-B01C-AFDB985014B4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "FCA55E22-0F57-FB46-B4BC-B5A9DE6A916E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F757187E-2176-B443-A4DE-14671B5D1AF2"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2272A09F-80DB-9E4D-9BBF-5D74BAC6DE3B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "340B00C2-6BC4-094B-9390-7AA0C50B5719"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "FFFE17AA-B4A4-4D4F-8DAD-892E94BFC041"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "ADE2B159-B2C4-0847-8EAB-2D264A5A3C1B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D3841E7A-00BE-EF48-A5AD-0A2990E7D7B4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9251AFBE-8B65-CC4F-801E-8716C45CC9E3"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "FDFD6508-67AE-9B4B-B6ED-C3E52C1650BB"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "53940DF9-2452-2D45-A6DB-601250788766"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8F4CC5C2-B931-9A46-B32E-1194FFEB4FC1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "DC1C63E5-4074-FE4C-86F5-D63CC26611B5"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8A9CCF9A-4F61-B949-A4C5-5CFF5466A91C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D4F951F1-2B5C-7742-BF21-B9BA1CBED365"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6753B633-0717-E74D-8AAB-57657AD9D61E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "40FA183B-17F2-3D49-BB27-05160713B2F2"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "96C83445-0277-D34C-B9D6-D6E94CDD8A02"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "04546B0A-CD95-D84F-9FFF-8D217E53E9CD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6F113256-45BD-8045-B075-72158EAD9C5F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5002B35B-4A40-3543-9A6D-2D6AA9948AFD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D2CF0900-1870-B842-9060-B979E43A2017"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4D4048AB-C498-BF47-9093-1A48692504F5"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8559250C-6FFB-3846-8086-27DA79BE3877"
+   }
+  }
+ ],
+ "hob": [
+  {
+   "elementId": {
+    "guid": "42C6857B-23A2-C248-A963-1675F2D6BB0C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "733D10DC-5D7B-D449-A634-79946B3903D3"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "55ADF07E-E666-F944-86FC-D4F081CFE27C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5271CDF6-B157-694C-A874-52EBF8D3DAE9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "28B0174C-737C-9E4C-9DB8-E23DE0390782"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7BA883E3-B48F-5E4C-AAA3-7545390B2532"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4A03E26E-DB74-4B48-B8B2-FCCC17FCD019"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C65C3F48-6EFC-6044-9958-04B106C49A05"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EB378A48-40B6-5146-8168-5465F7DA2754"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D5DF6EF1-7263-164D-A9CE-B866D28D0C88"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "FEDBBDEC-E572-DF4F-BDA7-6BDF546F0F91"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B0EB765C-5325-DE4B-821D-8916AF403317"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B24694B4-9DF4-0045-82E8-ACCFA60150F6"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2E5E9548-16C3-6B4C-9AD2-BB80D8837504"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B3FEAEA2-D25E-DE4E-8C8F-0D2AACD452DB"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2CA0AEB9-1C12-4647-B19C-ED3D3E1C8F57"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A029D3AD-4983-6748-A482-26BFC3E1B062"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B693EA53-DF17-244B-9AD1-E0642E5889EF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EEFB39A5-86AA-FC44-B2A2-E31A720A5AF3"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "15E80A73-67EE-F242-B84A-8AFCFDAEFA46"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3BB47AF0-577E-5E46-BC8D-6A2E63A3DAAE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6A29779F-6B01-9D4A-BD59-5598AAD0C549"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "05D617EE-1379-8D45-A96B-2CF344B68989"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9D97FA2F-9FF2-E34E-B83E-F12B5E27FEBC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "21B6C084-F134-DB43-BBF4-72C5349BEBE8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6694F8F8-37BD-B642-9FFD-7BAB8B258CD4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5324C15B-94E6-9547-ABEC-2C3D55C0DB5C"
+   }
+  }
+ ],
+ "sink": [
+  {
+   "elementId": {
+    "guid": "B2B27EE6-4BC7-9E49-9FD5-2BE2202EBD9D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4BB81BA3-39FA-C046-8A7A-27F3AFC7BDFC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "FA1334E7-23AF-D749-A4CC-A9518255B4EE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1D54C4EB-4830-BA45-95FD-F6B3F7C172FD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "091E9125-555F-6746-92B9-5A5840FC6CF5"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9E4A7939-B3F3-844B-9A06-9EACA134803B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "50D716F1-19B6-DE47-BCD9-F89ECA091EF0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B914EA13-8290-F746-8FE1-04F3E835B159"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "21349541-1FE1-C14C-B7F1-B622374BF3ED"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4617FA0D-07B3-B74F-94C5-237D1142CEA3"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D5062863-E551-2C46-969B-C806CF2D1D06"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E6608D3A-E62D-4A46-B5DD-FA96A746BE09"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2758C023-8ABD-9147-A310-0E2B38E42BF8"
+   }
+  }
+ ],
+ "tap": [
+  {
+   "elementId": {
+    "guid": "98CD7671-87E0-A948-9145-56DADCD0C5A4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8AEC69B1-F19A-064D-BF4E-D7211A2EFB5D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "06E86DD5-4516-3B43-AE5F-427756BFF3FE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "765B1B97-FD92-5B41-BA40-53AC05EB8046"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C71BF8AF-BD61-ED4E-8844-D73BC0BA1538"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6278826E-474E-9C43-8A9E-F235A524BA1C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "AB36778E-E5BF-334E-A574-B0BFDD7E661F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9CBCE44A-4883-3E47-9E73-441433C92E2D"
+   }
+  }
+ ],
+ "dishwasher": [
+  {
+   "elementId": {
+    "guid": "97964FDD-2093-6F40-8286-AA7A19BF2B4C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6BC786DD-2945-3341-816A-61DC8612BB9E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D9527B7A-1A34-554D-9CE2-265AF9BE8992"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "327A0107-0AC3-3047-931D-03B3BFA5D31D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8ED8E112-EB3F-4C49-A1FE-B71F1103E153"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C066A16F-CBAD-8C47-8013-44304E961310"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "60F775C7-FBF7-8745-BAA6-752F9DCD593E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1305659B-63AB-F340-8509-EAD51EDA9F5A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0CF0EE1A-B826-E443-B3E5-1778443409C5"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "CD8E869E-8A32-BE4C-9238-01B7092D8850"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C5AD82B3-FD3A-0743-A1AE-EDFE721BE456"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0F580907-7E30-464C-A45D-F2B8630D005C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C34ECADF-216B-4741-A99B-B64B676B54B8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1E316473-4B50-2648-A445-8101B50F53FA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "641BDCF3-0AD0-A842-8459-D588E872FACA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "847B16AB-7905-E048-AEFE-B8B8E65DD3A3"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "45AF2105-7D95-DE4B-AAB1-EA68D6FC5A1B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "6034B2C0-908E-AD44-A14A-9C25E077BD9F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "10C4188B-1CF7-F042-BC48-0DCEBA57E6D8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EAE49E6A-8AC3-324B-A0D5-AC86F2EABA31"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3B77F373-1C42-4E4D-B906-A60252709394"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B76A98B7-D313-824C-B123-0559343E31CC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3FF56081-388B-5D42-8A56-7F6776AA09D5"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "38864422-9940-5844-9406-63AD05215B6A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A2F7F8D4-2EC0-AF42-A1AA-8A1D473026A8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D4AF791D-DE80-7D4F-8BF9-66451CE9BDF7"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B412A70E-CAF6-9642-8E12-D8A9AE62C771"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F2856487-7ACF-F446-982B-53CBB94F4DD0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2843D5BD-A7FA-3540-B5ED-80BBCF280994"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1AA84447-0F69-E54D-97C4-0529A93012ED"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3D20E212-9AC2-AD4B-8876-3429EA3E09E7"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C85910A0-3C15-004C-BC78-D3C17950A69D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4BBC62BF-90DD-DC43-AAB3-DA11DA53058B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E1623EF6-CCE5-2C47-A3B0-8890897DD726"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B1CC0C4B-5BE3-0049-AE7B-CEA16F93D89E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "07BF9211-03A5-1D40-9A5F-543B0A49AB17"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "14688A3C-CC8B-5F44-90EC-B40E0BC89CC1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7D854DF8-A3A2-2541-BD6B-3C837753688A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5D4C2980-9480-A84F-B121-83EF51FD1F1D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4CABC5D9-A413-E645-ACB0-367BE35DF6D6"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "AE7B913B-ACFF-5848-BE20-E93FF18F0D93"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "12FAE247-4515-744F-ACE9-759703DC501B"
+   }
+  }
+ ],
+ "dish-door": [
+  {
+   "elementId": {
+    "guid": "8CCA2D23-69EC-1C4B-AC07-CB35E7C82BED"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2A1329BC-9485-8041-80B7-344050EC0D1A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "946DF011-6BBD-ED44-A8FE-24600CA1D304"
+   }
+  }
+ ],
+ "landing": [
+  {
+   "elementId": {
+    "guid": "594D59C0-F63F-F84C-859B-56FD6744F91A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0D122316-1DAB-754D-8B64-A15DBA89BA4A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F6FC50BB-9645-A944-A278-8E94F14C3EF8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0DD84E88-0E4A-C046-BB33-C12F3DE9656B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3F6A19FB-2AAB-3A43-A127-A2F67E9EFE95"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3C78A9C7-1706-534F-A9DD-45B1BCBE5791"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0D7079AF-C920-AA4E-9ED1-8FD40EA9722C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "582D93C0-0F67-3C4C-BDCB-0F3D2E95F681"
+   }
+  }
+ ],
+ "waste": [
+  {
+   "elementId": {
+    "guid": "E8909499-4EF4-1C45-B85D-5DD99A7D7832"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EACD74FE-D3A5-364D-A6DF-C36EE17EE89F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "CFD2A014-4F59-F74C-9E40-338A63D7DEC6"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5E76424A-2CB7-C64C-84DF-2EA9C67A0608"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9C4FC610-97A7-7143-AFEF-F77F1E7AA80E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "653E7A62-82E1-9B42-B1D6-035FB775DF5F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3F049616-2BBF-2742-838C-F31598F5FE5B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "ED1BB4FF-012A-114D-81E3-C4FC7A9AFCDE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "FDAD1DB5-3FEF-0042-979F-11DDA58F5188"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "11B7B0EB-9083-CC41-888F-8576F92787AA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "645934CE-54E5-A74C-91E7-621FA9E761AC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C901DDC5-0255-F248-8483-AAB32DE7C0FF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9C901CA9-4294-9648-92B7-A9CFCAA53F0D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C821361D-A786-AB4A-BE8E-E59D176D51BB"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2B55A948-B422-7D4D-A986-D59CB28B95AE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "295A3E7C-46CC-174E-9284-C0D1836ADFF4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "CEE82092-A6BC-D34C-9882-F3FB4BF20E75"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "098A3CD8-C063-DF4F-8576-D6BE967803FD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D87DD353-8135-7D41-B316-0C1F94D92C29"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3CD5B9FD-9B60-A645-A8C0-1C6F5ECD3F64"
+   }
+  }
+ ],
+ "tower": [
+  {
+   "elementId": {
+    "guid": "0BB0490E-5743-1546-A710-54D079C64140"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0802BABE-32CB-5E4A-9888-FD530CE3A9F3"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "AD5375B1-3196-9C40-8C0F-874C2B90EBC2"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3083DA3C-EA91-7845-8C5B-F2398482F31A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2B800B5B-35F5-2243-95CD-F0CE27DFC5C8"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "93A65091-C18E-0642-8756-C4DB3CA8B172"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1F9F1317-FCC1-334B-9A75-1CBC02500B35"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "44CBD6EC-90E0-7F46-BB67-FA9C770F927A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "891DDC81-9FB4-2545-ABF5-C278E9BA7D87"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "87F1DA46-0DED-0A47-946B-00D7A4CA3E91"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D69975D3-4B3F-B947-ACC8-07EE58CA50B2"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8D0E26BA-A19F-974F-805A-A5FAB89E3770"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "585726EE-23C9-5A40-B9E3-29B77D496DA5"
+   }
+  }
+ ],
+ "microwave": [
+  {
+   "elementId": {
+    "guid": "35F5AA94-FC54-304B-ABF9-B7017FEAD6AB"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3C5E8DD5-19B0-B743-8DAA-E13FBAEEE2E0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "21393E45-5891-204C-A6F2-34EACD0C5164"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "34138EF7-AFE8-E74F-8173-E6EA8455C95A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "49D2B365-88B5-434D-B3A7-227AE449D28C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "AA7F418A-38D6-714E-B102-AC76AF67374F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1D33FAB3-64FF-4742-A8BB-E0666007B4C2"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "AAC4AD06-7D1E-3847-8EDF-920424F54DE0"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "26C1AA1F-7204-EE47-9BEA-2ACA52AA1B8B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "36851248-C326-4745-ACB1-E9FED9911B6B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4A32C54B-E619-5840-8F53-7E863B193C4B"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "64CCE930-D96E-DE4C-9960-44EA7D104EAA"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "A979F860-4AAE-FA4D-8261-917CD27BA964"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4D2C2870-7F9E-9445-83F9-9A5561EF927E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C63829EB-1ECD-F243-88F9-E8A1338C5CA4"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "82E6F7E0-ED0C-E045-A932-8A6E9CAE8423"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7559AA4C-DFE0-3041-B197-EE3CD7DC4C49"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3D418B80-49CF-F140-A5C8-C30FF9B2DEEC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "56CE3369-D3CE-1148-9193-6D09AEDD77AE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3C7B2356-28DF-364F-802E-0EDD8B47A07C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1F1C06DB-C184-C54F-A177-A518240AAD29"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "85017F53-BBD1-AC4A-8DBC-D49C1968D518"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D709E212-9EB2-DD43-A175-657D951C6A2C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7203493D-F484-FB41-B49F-E3239FDFE65E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4209BC03-F57E-E749-94FD-0E0217FF8F5C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2C67D988-6B5B-B541-B46A-68B96586FC40"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B5F8136F-B506-EA4C-9915-D0FC75C7A80D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "8E505EE4-2A37-5D43-ABA4-3DEF5B480E41"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "033304F9-F5AB-D84F-91D9-BC888A484E03"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "959EBF1D-1880-5B41-AAF8-C6EFE71B69F7"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B7CE63AF-E7E7-4141-A379-36EB4AD0C1EF"
+   }
+  }
+ ],
+ "fridge": [
+  {
+   "elementId": {
+    "guid": "E6960BC8-3B3D-1A43-A26F-4559E6E12AFD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "7F5DEC10-AA47-8C45-8751-ED1749B43D37"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "CD854573-AAFC-D14A-9DD5-326299BDDB71"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "235A6BCF-E581-424F-9829-8BFA095D6167"
+   }
+  }
+ ],
+ "fridge-front": [
+  {
+   "elementId": {
+    "guid": "3A88CF7D-42ED-0646-A09F-298FEC9143D9"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F5B7AE6A-CB5A-3E49-B76F-167EEDC44938"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "1011F164-F562-7D4C-AF8F-665BEBBE48ED"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0A85A1CA-DEFD-014E-9786-0517B4B1343C"
+   }
+  }
+ ],
+ "mirror-hall": [
+  {
+   "elementId": {
+    "guid": "2322A515-6053-BA49-8AD3-0D3FD7981555"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E701A97D-FB32-A041-9F91-CBD46CE368CE"
+   }
+  }
+ ],
+ "led-\u041a1": [
+  {
+   "elementId": {
+    "guid": "D8C29066-7DBF-254A-921F-B65F5BE1E62A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "5D2BE097-267B-5847-8342-F21EF87EA708"
+   }
+  }
+ ],
+ "led-\u041a2": [
+  {
+   "elementId": {
+    "guid": "4D88F5D4-61E6-0945-99B2-DD6CDECA5BF6"
+   }
+  }
+ ],
+ "led-\u041a3": [
+  {
+   "elementId": {
+    "guid": "40542753-00EF-FE41-A34B-FA8E9EC1A525"
+   }
+  }
+ ],
+ "led-\u041a4": [
+  {
+   "elementId": {
+    "guid": "974EB234-5761-7342-AD40-BC5156C85FED"
+   }
+  }
+ ],
+ "led-\u041a6": [
+  {
+   "elementId": {
+    "guid": "AB00BB00-56DD-DC42-A451-09B89429B59F"
+   }
+  }
+ ],
+ "led-\u041a7": [
+  {
+   "elementId": {
+    "guid": "A2C659A4-F93E-C441-9D51-51186D701C17"
+   }
+  }
+ ],
+ "led-\u041a8": [
+  {
+   "elementId": {
+    "guid": "53102125-A30A-1C41-836D-9B3642F87965"
+   }
+  }
+ ],
+ "led-\u041a9": [
+  {
+   "elementId": {
+    "guid": "BFCE111E-0F64-F84A-A454-07EAA0F4B421"
+   }
+  }
+ ],
+ "led-\u041f3": [
+  {
+   "elementId": {
+    "guid": "89BE7206-F7DD-2745-9063-82C5ADE4F5CC"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3F9F701B-987A-3C43-84DB-440E85A52784"
+   }
+  }
+ ]
+}

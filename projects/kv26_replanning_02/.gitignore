@@ -1,0 +1,5 @@
+kv26_before_*.pln
+ids_before_*.json
+*.bpn
+*.lck
+variant.py.bak

@@ -1,0 +1,1520 @@
+{
+ "cask": {
+  "attributeId": {
+   "guid": "D54B794C-9978-D041-8720-04797EC72595"
+  },
+  "index": 162,
+  "name": "КВ26 • 09 • Дуб карамель • вдоль высоты",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 86,
+  "specularReflection": 5,
+  "transparency": 0,
+  "shine": 700,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.729411765,
+   "green": 0.556862745,
+   "blue": 0.427435721
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_cask",
+   "rotationAngle": 0,
+   "xSize": 1.65,
+   "ySize": 2.64,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "caskH": {
+  "attributeId": {
+   "guid": "B55B1D42-458D-044D-80E2-FE66EA3829D5"
+  },
+  "index": 163,
+  "name": "КВ26 • 09 • Дуб карамель • поперёк",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 86,
+  "specularReflection": 5,
+  "transparency": 0,
+  "shine": 700,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.729411765,
+   "green": 0.556862745,
+   "blue": 0.427435721
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_cask",
+   "rotationAngle": 1.570796327,
+   "xSize": 1.65,
+   "ySize": 2.64,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "smoke": {
+  "attributeId": {
+   "guid": "C32901FD-576B-FC41-B4D7-3613F856401F"
+  },
+  "index": 164,
+  "name": "КВ26 • 09 • Дуб дымчатый • вдоль высоты",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 86,
+  "specularReflection": 5,
+  "transparency": 0,
+  "shine": 700,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.552941176,
+   "green": 0.396078431,
+   "blue": 0.305882353
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_smoke",
+   "rotationAngle": 0,
+   "xSize": 1.65,
+   "ySize": 2.64,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "smokeH": {
+  "attributeId": {
+   "guid": "027EEFB8-7FC6-9143-8123-468B260061A8"
+  },
+  "index": 165,
+  "name": "КВ26 • 09 • Дуб дымчатый • поперёк",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 86,
+  "specularReflection": 5,
+  "transparency": 0,
+  "shine": 700,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.552941176,
+   "green": 0.396078431,
+   "blue": 0.305882353
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_smoke",
+   "rotationAngle": 1.570796327,
+   "xSize": 1.65,
+   "ySize": 2.64,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "natural": {
+  "attributeId": {
+   "guid": "898F3391-90AD-F54C-A827-3F8601CC63D2"
+  },
+  "index": 166,
+  "name": "КВ26 • 09 • Дуб натуральный • вдоль высоты",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 86,
+  "specularReflection": 5,
+  "transparency": 0,
+  "shine": 700,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.768627451,
+   "green": 0.623529412,
+   "blue": 0.494102388
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_natural",
+   "rotationAngle": 0,
+   "xSize": 1.65,
+   "ySize": 2.64,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "naturalH": {
+  "attributeId": {
+   "guid": "34C06BE7-211B-044E-8B67-9A88BAFEE5D3"
+  },
+  "index": 167,
+  "name": "КВ26 • 09 • Дуб натуральный • поперёк",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 86,
+  "specularReflection": 5,
+  "transparency": 0,
+  "shine": 700,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.768627451,
+   "green": 0.623529412,
+   "blue": 0.494102388
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_natural",
+   "rotationAngle": 1.570796327,
+   "xSize": 1.65,
+   "ySize": 2.64,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "grain0": {
+  "attributeId": {
+   "guid": "948D071D-D9D4-8042-8C79-B0DBC2F5C3BC"
+  },
+  "index": 168,
+  "name": "КВ26 • 09 • Кварцевая плитка • пшеничный дуб 1",
+  "materialType": "General",
+  "ambientReflection": 89,
+  "diffuseReflection": 88,
+  "specularReflection": 3,
+  "transparency": 0,
+  "shine": 430,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.870588235,
+   "green": 0.752941176,
+   "blue": 0.623529412
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_grain0",
+   "rotationAngle": 0,
+   "xSize": 1.24,
+   "ySize": 1.984,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "grain1": {
+  "attributeId": {
+   "guid": "BA5051FA-DA4F-4742-B32C-A92801BF992A"
+  },
+  "index": 169,
+  "name": "КВ26 • 09 • Кварцевая плитка • пшеничный дуб 2",
+  "materialType": "General",
+  "ambientReflection": 89,
+  "diffuseReflection": 88,
+  "specularReflection": 3,
+  "transparency": 0,
+  "shine": 430,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.88627451,
+   "green": 0.768627451,
+   "blue": 0.643137255
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_grain1",
+   "rotationAngle": 0,
+   "xSize": 1.24,
+   "ySize": 1.984,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "grain2": {
+  "attributeId": {
+   "guid": "1D6B7F88-25D5-7440-B0F9-C39929F26FDE"
+  },
+  "index": 170,
+  "name": "КВ26 • 09 • Кварцевая плитка • пшеничный дуб 3",
+  "materialType": "General",
+  "ambientReflection": 89,
+  "diffuseReflection": 88,
+  "specularReflection": 3,
+  "transparency": 0,
+  "shine": 430,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.858823529,
+   "green": 0.741176471,
+   "blue": 0.607843137
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_grain2",
+   "rotationAngle": 0,
+   "xSize": 1.24,
+   "ySize": 1.984,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "wall": {
+  "attributeId": {
+   "guid": "93123A34-A712-9B40-988A-B69629696190"
+  },
+  "index": 171,
+  "name": "КВ26 • 09 • Тёплый фарфор • стены",
+  "materialType": "General",
+  "ambientReflection": 87,
+  "diffuseReflection": 91,
+  "specularReflection": 1,
+  "transparency": 0,
+  "shine": 120,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.968627451,
+   "green": 0.949019608,
+   "blue": 0.909803922
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_lime",
+   "rotationAngle": 0,
+   "xSize": 1.46,
+   "ySize": 1.46,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "bath": {
+  "attributeId": {
+   "guid": "3E8D91CA-4426-2F43-982F-DD6B484482F4"
+  },
+  "index": 172,
+  "name": "КВ26 • 09 • Светлый известняк • санузлы",
+  "materialType": "General",
+  "ambientReflection": 87,
+  "diffuseReflection": 90,
+  "specularReflection": 5,
+  "transparency": 0,
+  "shine": 490,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.909803922,
+   "green": 0.862745098,
+   "blue": 0.8
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_pearl",
+   "rotationAngle": 0,
+   "xSize": 2.38,
+   "ySize": 1.36,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "linen": {
+  "attributeId": {
+   "guid": "FDB0BC76-44E6-D84F-B23A-2105E290E83F"
+  },
+  "index": 173,
+  "name": "КВ26 • 09 • Диван • натуральный лён",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 86,
+  "specularReflection": 1,
+  "transparency": 0,
+  "shine": 220,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.854901961,
+   "green": 0.792156863,
+   "blue": 0.733333333
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_linen",
+   "rotationAngle": 0,
+   "xSize": 0.53,
+   "ySize": 0.53,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "stone": {
+  "attributeId": {
+   "guid": "4AD1BE6D-D8C2-1647-AB49-24194AE346DF"
+  },
+  "index": 174,
+  "name": "КВ26 • 09 • Травертин • тумбы",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 86,
+  "specularReflection": 6,
+  "transparency": 0,
+  "shine": 840,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.909803922,
+   "green": 0.862745098,
+   "blue": 0.8
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_pearl",
+   "rotationAngle": 0,
+   "xSize": 1.75,
+   "ySize": 1,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "145": {
+  "attributeId": {
+   "guid": "4BD6C903-8A81-4D4F-92D3-6915C8351B0E"
+  },
+  "index": 145,
+  "name": "КВ26 • 04 • Столешница • тёплый белый",
+  "materialType": "General",
+  "ambientReflection": 86,
+  "diffuseReflection": 89,
+  "specularReflection": 9,
+  "transparency": 0,
+  "shine": 1350,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.97254902,
+   "green": 0.956847486,
+   "blue": 0.929411765
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_ivory",
+   "rotationAngle": 0,
+   "xSize": 2.8,
+   "ySize": 1.6,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "147": {
+  "attributeId": {
+   "guid": "E380096E-0741-D247-A144-F8EF79FC0634"
+  },
+  "index": 147,
+  "name": "КВ26 • 04 • Известковая штукатурка",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 86,
+  "specularReflection": 1,
+  "transparency": 0,
+  "shine": 140,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.925490196,
+   "green": 0.88627451,
+   "blue": 0.819607843
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_mist",
+   "rotationAngle": 0,
+   "xSize": 1.25,
+   "ySize": 1.25,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "149": {
+  "attributeId": {
+   "guid": "A6968670-9ECA-FD4C-8405-2798FC6F0E40"
+  },
+  "index": 149,
+  "name": "КВ26 • 04 • Мох • шерсть",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 86,
+  "specularReflection": 1,
+  "transparency": 0,
+  "shine": 140,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.51372549,
+   "green": 0.57254902,
+   "blue": 0.478416114
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_wool",
+   "rotationAngle": 0,
+   "xSize": 0.52,
+   "ySize": 0.52,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "150": {
+  "attributeId": {
+   "guid": "C4D9322A-36B1-3942-AF23-7CF88DD9971A"
+  },
+  "index": 150,
+  "name": "КВ26 • 04 • Лён • овсяный",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 86,
+  "specularReflection": 1,
+  "transparency": 0,
+  "shine": 140,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.870588235,
+   "green": 0.788235294,
+   "blue": 0.701960784
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_oat",
+   "rotationAngle": 0,
+   "xSize": 0.57,
+   "ySize": 0.57,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "151": {
+  "attributeId": {
+   "guid": "39FEF2C4-6D0C-6A40-98C8-6E4FF031BCA9"
+  },
+  "index": 151,
+  "name": "КВ26 • 04 • Кожа • табак",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 86,
+  "specularReflection": 6,
+  "transparency": 0,
+  "shine": 670,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.658823529,
+   "green": 0.427435721,
+   "blue": 0.294117647
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_saddle",
+   "rotationAngle": 0,
+   "xSize": 0.27,
+   "ySize": 0.27,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "153": {
+  "attributeId": {
+   "guid": "AEFFBA80-6CE9-A241-835C-50DCB0DDC390"
+  },
+  "index": 153,
+  "name": "КВ26 • 04 • Ткань • молочный",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 86,
+  "specularReflection": 1,
+  "transparency": 0,
+  "shine": 140,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.960784314,
+   "green": 0.929411765,
+   "blue": 0.870588235
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_boucle",
+   "rotationAngle": 0,
+   "xSize": 0.49,
+   "ySize": 0.49,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "154": {
+  "attributeId": {
+   "guid": "CC812EFC-97C1-DF4A-A466-0947C93AC250"
+  },
+  "index": 154,
+  "name": "КВ26 • 04 • Шалфей • стена",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 86,
+  "specularReflection": 1,
+  "transparency": 0,
+  "shine": 140,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.62745098,
+   "green": 0.658823529,
+   "blue": 0.57254902
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_sage",
+   "rotationAngle": 0,
+   "xSize": 1.16,
+   "ySize": 1.16,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "158": {
+  "attributeId": {
+   "guid": "89BFC445-7C18-FF4A-AF20-FB63E8D8797F"
+  },
+  "index": 158,
+  "name": "КВ26 • 04 • Шерсть • песок",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 86,
+  "specularReflection": 1,
+  "transparency": 0,
+  "shine": 140,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.768627451,
+   "green": 0.670588235,
+   "blue": 0.57254902
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_sisal",
+   "rotationAngle": 0,
+   "xSize": 0.65,
+   "ySize": 0.65,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "159": {
+  "attributeId": {
+   "guid": "9869B5C1-DB8E-7D4B-A66E-420BF74BBFCF"
+  },
+  "index": 159,
+  "name": "КВ26 • 04 • Графитовый фетр",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 86,
+  "specularReflection": 1,
+  "transparency": 0,
+  "shine": 140,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.349019608,
+   "green": 0.337254902,
+   "blue": 0.317647059
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "kv09_flannel",
+   "rotationAngle": 0,
+   "xSize": 0.32,
+   "ySize": 0.32,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "136": {
+  "attributeId": {
+   "guid": "C18F4C4A-7D9B-5E44-8BAD-B56B064E880C"
+  },
+  "index": 136,
+  "name": "КВ26 • 04 • Белое матовое полотно",
+  "materialType": "Matte",
+  "ambientReflection": 90,
+  "diffuseReflection": 90,
+  "specularReflection": 1,
+  "transparency": 0,
+  "shine": 90,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.992141604,
+   "green": 0.988235294,
+   "blue": 0.976455329
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "",
+   "rotationAngle": 0,
+   "xSize": 0,
+   "ySize": 0,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "140": {
+  "attributeId": {
+   "guid": "CF63B4E5-6AC9-2A42-B99C-62ADB75C8A37"
+  },
+  "index": 140,
+  "name": "КВ26 • 04 • Стык плитки",
+  "materialType": "Matte",
+  "ambientReflection": 84,
+  "diffuseReflection": 85,
+  "specularReflection": 1,
+  "transparency": 0,
+  "shine": 100,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.745098039,
+   "green": 0.623529412,
+   "blue": 0.501960784
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "",
+   "rotationAngle": 0,
+   "xSize": 0,
+   "ySize": 0,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "142": {
+  "attributeId": {
+   "guid": "E4F21506-91AF-8240-A148-C49109562A1C"
+  },
+  "index": 142,
+  "name": "КВ26 • 04 • Матовый белый • кухня",
+  "materialType": "General",
+  "ambientReflection": 90,
+  "diffuseReflection": 90,
+  "specularReflection": 3,
+  "transparency": 0,
+  "shine": 420,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 1,
+   "green": 0.992141604,
+   "blue": 0.976455329
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "",
+   "rotationAngle": 0,
+   "xSize": 0,
+   "ySize": 0,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "143": {
+  "attributeId": {
+   "guid": "EDF4BC16-2351-F446-A250-2082453E87F5"
+  },
+  "index": 143,
+  "name": "КВ26 • 04 • Цоколь • тёмная бронза",
+  "materialType": "Metal",
+  "ambientReflection": 84,
+  "diffuseReflection": 85,
+  "specularReflection": 8,
+  "transparency": 0,
+  "shine": 900,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.325490196,
+   "green": 0.266666667,
+   "blue": 0.235278859
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "",
+   "rotationAngle": 0,
+   "xSize": 0,
+   "ySize": 0,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "144": {
+  "attributeId": {
+   "guid": "291A4A20-D6EE-7844-B52E-56CD35E42F3D"
+  },
+  "index": 144,
+  "name": "КВ26 • 04 • Графит • профиль",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 85,
+  "specularReflection": 6,
+  "transparency": 0,
+  "shine": 890,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.164690623,
+   "green": 0.164690623,
+   "blue": 0.168627451
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "",
+   "rotationAngle": 0,
+   "xSize": 0,
+   "ySize": 0,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "146": {
+  "attributeId": {
+   "guid": "87C445BD-69DC-494B-A5C4-BFA45D1122CE"
+  },
+  "index": 146,
+  "name": "КВ26 • 04 • Техника • дымчатое стекло",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 85,
+  "specularReflection": 27,
+  "transparency": 0,
+  "shine": 3400,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.145098039,
+   "green": 0.168627451,
+   "blue": 0.188220035
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "",
+   "rotationAngle": 0,
+   "xSize": 0,
+   "ySize": 0,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "152": {
+  "attributeId": {
+   "guid": "16C1EA0F-53FC-514F-8038-BD1128A1EE0B"
+  },
+  "index": 152,
+  "name": "КВ26 • 04 • Сатинированная латунь",
+  "materialType": "Metal",
+  "ambientReflection": 84,
+  "diffuseReflection": 85,
+  "specularReflection": 22,
+  "transparency": 0,
+  "shine": 1600,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.788235294,
+   "green": 0.615686275,
+   "blue": 0.407827878
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "",
+   "rotationAngle": 0,
+   "xSize": 0,
+   "ySize": 0,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "155": {
+  "attributeId": {
+   "guid": "31B49A39-7911-644E-B649-287A25B43DCB"
+  },
+  "index": 155,
+  "name": "КВ26 • 04 • Чернила",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 85,
+  "specularReflection": 8,
+  "transparency": 0,
+  "shine": 1850,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.101945525,
+   "green": 0.149019608,
+   "blue": 0.168627451
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "",
+   "rotationAngle": 0,
+   "xSize": 0,
+   "ySize": 0,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "156": {
+  "attributeId": {
+   "guid": "454C2E35-BE9B-2F4E-A789-9B68423B487A"
+  },
+  "index": 156,
+  "name": "КВ26 • 04 • Керамика • терракота",
+  "materialType": "General",
+  "ambientReflection": 84,
+  "diffuseReflection": 85,
+  "specularReflection": 7,
+  "transparency": 0,
+  "shine": 650,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.77254902,
+   "green": 0.458823529,
+   "blue": 0.329411765
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "",
+   "rotationAngle": 0,
+   "xSize": 0,
+   "ySize": 0,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "glaze": {
+  "attributeId": {
+   "guid": "C42CAF58-2D9A-E34B-B5F1-E69AC53AAEA8"
+  },
+  "index": 176,
+  "name": "КВ26 • 09 • Глазурь • белый фарфор",
+  "materialType": "General",
+  "ambientReflection": 92,
+  "diffuseReflection": 91,
+  "specularReflection": 16,
+  "transparency": 0,
+  "shine": 2300,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 1,
+   "green": 0.996078431,
+   "blue": 0.980392157
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "",
+   "rotationAngle": 0,
+   "xSize": 0,
+   "ySize": 0,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ },
+ "bowl": {
+  "attributeId": {
+   "guid": "B39D85F6-3BBD-6E43-9B04-906342B751DF"
+  },
+  "index": 177,
+  "name": "КВ26 • 09 • Фарфор • внутри чаши",
+  "materialType": "General",
+  "ambientReflection": 86,
+  "diffuseReflection": 87,
+  "specularReflection": 13,
+  "transparency": 0,
+  "shine": 2100,
+  "transparencyAttenuation": 0,
+  "emissionAttenuation": 0,
+  "surfaceColor": {
+   "red": 0.882352941,
+   "green": 0.882352941,
+   "blue": 0.866666667
+  },
+  "specularColor": {
+   "red": 0.976455329,
+   "green": 0.968627451,
+   "blue": 0.949019608
+  },
+  "emissionColor": {
+   "red": 0,
+   "green": 0,
+   "blue": 0
+  },
+  "texture": {
+   "name": "",
+   "rotationAngle": 0,
+   "xSize": 0,
+   "ySize": 0,
+   "FillRectangle": false,
+   "FitPicture": false,
+   "mirrorX": false,
+   "mirrorY": false,
+   "useAlphaChannel": false,
+   "alphaChannelChangesTransparency": false,
+   "alphaChannelChangesSurfaceColor": false,
+   "alphaChannelChangesAmbientColor": false,
+   "alphaChannelChangesSpecularColor": false,
+   "alphaChannelChangesDiffuseColor": false
+  }
+ }
+}

@@ -1,0 +1,70 @@
+{
+  "points": [
+    {
+      "elementId": {
+        "guid": "1A2BE951-F692-B642-8F54-BAA14952E8DE"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "0093C3A3-97B6-2943-919D-3FBCBB49361E"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "77660D1B-A3F1-554E-8D31-9AE4B542546B"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "E5F14313-4A31-8740-9C7B-EE1672C6B9BD"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "2D752151-4880-EE42-85A3-5D5E43817EC4"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "94594EF0-B04A-AD47-B3AF-0E579C66390A"
+      }
+    }
+  ],
+  "tags": [
+    {
+      "elementId": {
+        "guid": "155BA03A-EA42-5145-A602-5291F2D98C84"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "9A27FA7A-81D8-164C-BA9E-023AF909E7EB"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "49703259-A5D5-DD4C-9FF7-EDFA1F3AB17F"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "A5857A07-3286-7D4A-80D1-9F42EA381D98"
+      }
+    }
+  ],
+  "dims": [
+    {
+      "elementId": {
+        "guid": "08CA0B63-130E-B24E-9663-CD22EDF2AC44"
+      }
+    }
+  ],
+  "layer": 11,
+  "door": {
+    "guid": "FDC337DE-C973-AA49-9D72-47C517480381"
+  },
+  "wall": {
+    "guid": "B9524DE1-7576-324E-9932-C06F92A27D01"
+  }
+}

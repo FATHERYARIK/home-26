@@ -1,0 +1,114 @@
+{
+  "points": [
+    {
+      "elementId": {
+        "guid": "8CD9F467-3263-C844-A6AF-F3125FA3FCE1"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "F37B8693-9772-7249-BF42-765657FEBF4C"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "2EBD5956-67A5-414F-90CC-2EA1C0E8B5A3"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "8516F0D9-A47C-4F42-91EF-8C3FD9C53DB7"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "30F9133B-7879-3D45-A001-48C0F1866E3D"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "085EFBEB-08C0-B74A-A9E2-52D5D83D7F78"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "3A8C4208-6B07-4B42-A3FF-B5796409AF78"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "B41AA1A2-AFEF-CE44-9474-B52B00B09053"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "3975B79B-3956-9349-A436-250D12CE8A8C"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "D1964B89-82F2-B940-A292-613243518B83"
+      }
+    }
+  ],
+  "tags": {
+    "С31.1": {
+      "elementId": {
+        "guid": "FF93B8B1-09A1-8349-A879-D1DBF3911FF7"
+      }
+    },
+    "С31.2": {
+      "elementId": {
+        "guid": "06573530-C2CF-EF4B-B778-B8EC982E2D0D"
+      }
+    },
+    "С31.3": {
+      "elementId": {
+        "guid": "BBADDACF-0FF0-484F-9EC0-13E372748CBF"
+      }
+    },
+    "С33": {
+      "elementId": {
+        "guid": "95124766-3EEF-634C-B9A4-1B8CCCCCE68D"
+      }
+    },
+    "С34": {
+      "elementId": {
+        "guid": "EE688FD7-7C4D-3842-8A3A-958BFBFCF7C1"
+      }
+    },
+    "Д2-Т": {
+      "elementId": {
+        "guid": "8EDC7BC0-F96A-D64C-94D5-69EA5B41C9BF"
+      }
+    },
+    "наружный участок": {
+      "elementId": {
+        "guid": "FA4D997B-5FDE-5644-9C91-5AFBB2C12429"
+      }
+    }
+  },
+  "dims": [
+    {
+      "elementId": {
+        "guid": "54C54E1D-59E6-A049-A3DE-DF5FF8CE075E"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "6BA57221-06E7-1944-9371-10392E92AF99"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "0E473B5D-F10B-AD44-B254-BEFC22A91D67"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "CC6D4E83-9EA7-BE4C-8720-8DAA9A970D9D"
+      }
+    }
+  ],
+  "layer": 18
+}

@@ -1,0 +1,197 @@
+{
+  "wet_zone": {
+    "filter_envelope_mm": [
+      90,
+      90,
+      345
+    ],
+    "fairy_ml": 300,
+    "kettle_fill_travel": true,
+    "bowl_mm": [
+      340,
+      400,
+      190
+    ],
+    "board_mm": [
+      390,
+      400
+    ],
+    "rear_slot_mm": 54,
+    "separate_cells": true,
+    "dispenser_refill_from_top": true,
+    "drip_edge_over_bowl_mm": 34
+  },
+  "landing_clear_mm": [
+    380,
+    500
+  ],
+  "bowl_test_mm": 220,
+  "appliance_sweep_mm": {
+    "waste": [
+      10230.0,
+      2152.0,
+      10530.0,
+      2598.0
+    ],
+    "dryer-front": [
+      10080.0,
+      1552.0,
+      10530.0,
+      2148.0
+    ],
+    "dish-door": [
+      9773.0,
+      2600.0,
+      10530.0,
+      3050.0
+    ],
+    "oven": [
+      9958.0,
+      3053.0,
+      10488.0,
+      3647.0
+    ],
+    "microwave": [
+      10035.0,
+      3160.0,
+      10520.0,
+      3640.0
+    ],
+    "fridge-front": [
+      9936.0,
+      3664.0,
+      10520.0,
+      4248.0
+    ]
+  },
+  "panel_mm": [
+    1550,
+    140,
+    140
+  ],
+  "panel_visible_mm": 80,
+  "screen_removal_checked": [
+    "screen-pipe",
+    "screen",
+    "screen-return"
+  ],
+  "pipe_to_canvas_plan_mm": 40.0,
+  "ceiling_mm": 2540,
+  "mattress_mm": [
+    2000,
+    1800
+  ],
+  "bed_to_wardrobe_mm": 674.0,
+  "items": 167,
+  "parts": 1397,
+  "no_inter_item_collisions": true,
+  "swings_checked": [
+    "Д7",
+    "Д6",
+    "Д5",
+    "Д3",
+    "Д2"
+  ],
+  "clear_rectangles_mm": {
+    "aisle": [
+      9440,
+      950,
+      10488,
+      3660
+    ],
+    "entry": [
+      9165,
+      3660,
+      10520,
+      4365
+    ],
+    "hall": [
+      9840,
+      6200,
+      10840,
+      7540
+    ],
+    "bedroom": [
+      3310,
+      3210,
+      4340,
+      4500
+    ],
+    "office": [
+      5860,
+      3180,
+      7050,
+      4280
+    ],
+    "boiler-side": [
+      10480,
+      50,
+      10600,
+      650
+    ]
+  },
+  "sofa_to_counter_mm": 1455,
+  "tv_inch": 75,
+  "table_mm": [
+    1400,
+    450,
+    750
+  ],
+  "table_to_counter_mm": 1070,
+  "stool_to_counter_mm": 660,
+  "stool_to_open_oven_mm": 1278,
+  "tv_and_table_separate_in_plan": true,
+  "prep_mm": 792.0,
+  "kettle_to_glass_mm": 208.0,
+  "kettle_to_screen_mm": 34.0,
+  "worktop_mm": 2400,
+  "dryer_mm": 600,
+  "drawer_to_table_mm": 590,
+  "dryer_to_table_mm": 640,
+  "modules": {
+    "from_entry_mm": [
+      600,
+      600,
+      450,
+      450,
+      600,
+      600,
+      300
+    ],
+    "edges_y_mm": [
+      4250,
+      3650,
+      3050,
+      2600,
+      2150,
+      1550,
+      950,
+      650
+    ],
+    "axis_y_mm": 1250,
+    "aligned": true
+  },
+  "dry_travel_mm": 450,
+  "accessories": {
+    "board_lift_mm": 55,
+    "bread_bin_mm": [
+      186,
+      386,
+      172
+    ],
+    "cart_optional_mm": [
+      400,
+      400,
+      900
+    ],
+    "cart_wall_spaces_mm": [
+      220,
+      240
+    ]
+  },
+  "worktop_left_mm": 515,
+  "kitchen_only": true,
+  "table_clear_of_oven_and_dishwasher_with_stools_pulled": true,
+  "native_parts": 1549,
+  "sources_unchanged": true
+}

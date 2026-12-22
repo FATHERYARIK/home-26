@@ -1,0 +1,56 @@
+{
+ "L": [
+  {
+   "elementId": {
+    "guid": "25F4F52F-64CD-E344-BC79-C35974914B25"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "ECAE7D77-79B0-5744-BF55-2ED93FA759AD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0CB4676F-D014-F349-9349-BE676F86EBA1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "69176E2E-0EC4-F34B-AB37-5A9DD8BBA161"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "90DF99DD-BFA1-0248-90CA-6395824CD59C"
+   }
+  }
+ ],
+ "E": [
+  {
+   "elementId": {
+    "guid": "4BC0C7D0-314B-2A48-B47E-F2C19C531C92"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "20C43B54-E804-D944-94F1-E8DD85E16FB5"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "28B79466-01E6-B149-A167-BCF04069AF40"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F972746E-066C-B54B-A381-C1430DEF8B04"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "049B0CDB-9262-E544-A804-A4AEC86959B1"
+   }
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+  "appliance_sweep_mm": {
+    "waste": [
+      10020.0,
+      3352.0,
+      10530.0,
+      3648.0
+    ],
+    "dish-door": [
+      9793.0,
+      2252.0,
+      10530.0,
+      2848.0
+    ],
+    "oven": [
+      10000.0,
+      1353.0,
+      10530.0,
+      1947.0
+    ],
+    "microwave": [
+      10285.0,
+      2370.0,
+      10773.0,
+      2839.0
+    ]
+  },
+  "screen_removal_checked": [
+    "screen",
+    "screen-base",
+    "screen-return"
+  ],
+  "pipe_to_canvas_plan_mm": 61.0,
+  "ceiling_mm": 2540,
+  "mattress_mm": [
+    2000,
+    1800
+  ],
+  "bed_to_wardrobe_mm": 676.0,
+  "items": 106,
+  "parts": 603,
+  "no_inter_item_collisions": true,
+  "swings_checked": [
+    "Д7",
+    "Д6",
+    "Д5",
+    "Д3",
+    "Д2"
+  ],
+  "clear_rectangles_mm": {
+    "aisle": [
+      9440,
+      950,
+      10498,
+      3660
+    ],
+    "entry": [
+      9165,
+      3660,
+      10550,
+      4365
+    ],
+    "hall": [
+      9840,
+      6200,
+      10840,
+      7540
+    ],
+    "bedroom": [
+      3310,
+      3210,
+      4340,
+      4500
+    ],
+    "office": [
+      5860,
+      3180,
+      7050,
+      4280
+    ],
+    "boiler-side": [
+      10480,
+      50,
+      10600,
+      935
+    ]
+  },
+  "sofa_to_counter_mm": 1455,
+  "tv_inch": 75,
+  "table_mm": [
+    1400,
+    450,
+    750
+  ],
+  "table_to_counter_mm": 1070,
+  "stool_to_counter_mm": 660,
+  "stool_to_open_oven_mm": 150,
+  "tv_and_table_separate_in_plan": true,
+  "prep_mm": 960,
+  "table_clear_of_oven_and_dishwasher_with_stools_pulled": true,
+  "native_parts": 754,
+  "sources_unchanged": true
+}

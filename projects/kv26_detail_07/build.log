@@ -1,0 +1,14 @@
+intersections []
+parts 640
+Traceback (most recent call last):
+  File "/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_detail_07/apply07.py", line 119, in <module>
+    if '--create' in sys.argv:install()
+                              ^^^^^^^^^
+  File "/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_detail_07/apply07.py", line 50, in install
+    assign(prior)
+  File "/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_detail_07/apply07.py", line 40, in assign
+    check(c("SetDetailsOfElements",{"elementsWithDetails":[dict(**e,details={'layerIndex':ids[lv[t]]})for e,t in rows[i:i+60]]}))
+  File "/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_furnished_06/furnish.py", line 453, in check
+    assert r.get("success"), r
+           ^^^^^^^^^^^^^^^^
+AssertionError: {'error': {'code': -2130313112, 'message': 'Failed to change element'}, 'success': False}

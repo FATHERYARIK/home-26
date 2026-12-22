@@ -1,0 +1,39 @@
+{
+  "points": [
+    {
+      "elementId": {
+        "guid": "85D7C248-912D-0243-9658-74003666255E"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "19D1A18A-F8EE-1D44-969C-736AC5BE9D3F"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "7E3009C8-6762-B346-B6F9-E1F5F57BD801"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "1B1A8DCA-F729-CC4A-887B-E1F9A97DA17A"
+      }
+    }
+  ],
+  "tags": [
+    {
+      "elementId": {
+        "guid": "46D1463D-EBCC-4343-A1F2-F42FB30014ED"
+      }
+    }
+  ],
+  "dims": [
+    {
+      "elementId": {
+        "guid": "4E6E0DD3-7949-A849-9B36-60E9BC3EAAA2"
+      }
+    }
+  ],
+  "layer": 10
+}

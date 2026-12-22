@@ -1,0 +1,29 @@
+{
+ "layer_combinations": 11,
+ "annotations": {
+  "W": 57,
+  "E": 71,
+  "V": 57,
+  "X": 57,
+  "F": 233,
+  "L": 57
+ },
+ "nodes": 49,
+ "Wall": 29,
+ "Door": 8,
+ "Window": 4,
+ "Slab": 4,
+ "solids": 22,
+ "approach": {},
+ "doors": {
+  "entry": [],
+  "wc": [],
+  "bath": [],
+  "bed": [],
+  "terrace": [],
+  "office": []
+ },
+ "points": 88,
+ "groups": 45,
+ "sources": 55
+}

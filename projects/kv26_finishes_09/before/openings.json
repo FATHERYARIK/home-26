@@ -1,0 +1,1678 @@
+[
+ {
+  "error": {
+   "code": -2130313215,
+   "message": "Failed to get parameters of element with guid F269F47D-8F77-9548-B16C-D9B68F0018B9!"
+  }
+ },
+ {
+  "error": {
+   "code": -2130313215,
+   "message": "Failed to get parameters of element with guid CE25F133-94DC-DE46-8185-DF8CAB9A86F4!"
+  }
+ },
+ {
+  "error": {
+   "code": -2130313215,
+   "message": "Failed to get parameters of element with guid 26B56184-6BE5-B148-8D3C-C43BC2E48402!"
+  }
+ },
+ {
+  "error": {
+   "code": -2130313215,
+   "message": "Failed to get parameters of element with guid 15700B16-CF6C-A44B-ABE2-747E894E6E72!"
+  }
+ },
+ {
+  "error": {
+   "code": -2130313215,
+   "message": "Failed to get parameters of element with guid FDC337DE-C973-AA49-9D72-47C517480381!"
+  }
+ },
+ {
+  "error": {
+   "code": -2130313215,
+   "message": "Failed to get parameters of element with guid 5FC044B2-FFA0-2643-AFEB-D35D00081FA0!"
+  }
+ },
+ {
+  "error": {
+   "code": -2130313215,
+   "message": "Failed to get parameters of element with guid C7C6E728-46D3-4D44-8187-188AECEFFB97!"
+  }
+ },
+ {
+  "error": {
+   "code": -2130313215,
+   "message": "Failed to get parameters of element with guid 914BFF3C-38FF-054A-84EB-2BFB725F4DF7!"
+  }
+ },
+ {
+  "error": {
+   "code": -2130313215,
+   "message": "Failed to get parameters of element with guid 4613B676-B4CF-0644-A462-B967BB600378!"
+  }
+ },
+ {
+  "parameters": [
+   {
+    "name": "A",
+    "displayName": "Размер 1",
+    "index": 0,
+    "type": "Length",
+    "value": 1.03,
+    "isLocked": false,
+    "flags": []
+   },
+   {
+    "name": "B",
+    "displayName": "Размер 2",
+    "index": 1,
+    "type": "Length",
+    "value": 2.1,
+    "isLocked": false,
+    "flags": []
+   },
+   {
+    "name": "ZZYZX",
+    "displayName": "Высота",
+    "index": 2,
+    "type": "Length",
+    "value": 1,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "AC_WallContours",
+    "displayName": "Контуры Стены (0-нет, 1-все, 2-сбоку, 3-длина)",
+    "index": 3,
+    "type": "Integer",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "AC_Hole_Hotspot_Control",
+    "displayName": "Узловые Точки 0-Нет,1-2D, 2-3D, 3-Все",
+    "index": 4,
+    "type": "Integer",
+    "value": 3,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "AC_show2DHotspotsIn3D",
+    "displayName": "Автоматически Узловые Точки в 3D",
+    "index": 5,
+    "type": "Boolean",
+    "value": true,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "AC_Sill_To_Curr_Story",
+    "displayName": "Высота Отлива отн. Текущего Этажа",
+    "index": 6,
+    "type": "Length",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Unique"
+    ]
+   },
+   {
+    "name": "ac_bottomlevel",
+    "displayName": "Отметка Низа",
+    "index": 7,
+    "type": "Length",
+    "value": 1,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "ac_toplevel",
+    "displayName": "Отметка Верха",
+    "index": 8,
+    "type": "Length",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "AC_HoleSideMaterial",
+    "displayName": "Покрытия Отверстия по Параметрам Стены",
+    "index": 9,
+    "type": "Boolean",
+    "value": false,
+    "isLocked": false,
+    "flags": []
+   },
+   {
+    "name": "AC_HoleMaterialCurved",
+    "displayName": "Стык Покрытий в Проеме Искривлен в Криволинейных Стенах",
+    "index": 10,
+    "type": "Boolean",
+    "value": false,
+    "isLocked": false,
+    "flags": []
+   },
+   {
+    "name": "gs_window_frame",
+    "displayName": "Коробка Окна",
+    "index": 11,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": []
+   },
+   {
+    "name": "AC_WallType",
+    "displayName": "Тип Стены",
+    "index": 12,
+    "type": "Integer",
+    "value": 1,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "AC_WindowInWallContour",
+    "displayName": "Окно в Контуре Стены",
+    "index": 13,
+    "type": "Integer",
+    "dimension1": 4,
+    "dimension2": 1,
+    "value": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "itemDescriptions": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "AC_WallContourPolygon",
+    "displayName": "Многоугольник Контура Стены",
+    "index": 14,
+    "type": "Length",
+    "dimension1": 1,
+    "dimension2": 3,
+    "value": [
+     0,
+     0,
+     0
+    ],
+    "itemDescriptions": [
+     "",
+     "",
+     ""
+    ],
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "AC_Wall_Direction_Type",
+    "displayName": "Тип Направления Стены",
+    "index": 15,
+    "type": "Integer",
+    "value": 1,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "gs_door_sizes",
+    "displayName": "Размеры Двери",
+    "index": 16,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "ac_wallhole_width",
+    "displayName": "Ширина Проема в Стене",
+    "index": 17,
+    "type": "Length",
+    "value": 1.03,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_wallhole_height",
+    "displayName": "Высота Проема в Стене",
+    "index": 18,
+    "type": "Length",
+    "value": 2.1,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_unit_width",
+    "displayName": "Ширина Элемента",
+    "index": 19,
+    "type": "Length",
+    "value": 1.03,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_unit_height",
+    "displayName": "Ширина Элемента",
+    "index": 20,
+    "type": "Length",
+    "value": 2.1,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_egress_width",
+    "displayName": "Ширина Прохода",
+    "index": 21,
+    "type": "Length",
+    "value": 1.03,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_egress_height",
+    "displayName": "Высота Прохода",
+    "index": 22,
+    "type": "Length",
+    "value": 2.1,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_door_frame",
+    "displayName": "Коробка",
+    "index": 23,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "gs_frame_thk",
+    "displayName": "Толщина Коробки",
+    "index": 24,
+    "type": "Length",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_frame_width",
+    "displayName": "Ширина Коробки",
+    "index": 25,
+    "type": "Length",
+    "value": 0.05,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_window_sash",
+    "displayName": "Рама Створки",
+    "index": 26,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "gs_sash_thk",
+    "displayName": "Толщина Рамы Створки",
+    "index": 27,
+    "type": "Length",
+    "value": 0.05,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_sash_width",
+    "displayName": "Ширина Рамы Створки",
+    "index": 28,
+    "type": "Length",
+    "value": 0.05,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_glass_thk",
+    "displayName": "Толщина Остекления",
+    "index": 29,
+    "type": "Length",
+    "value": 0.02,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_door_panel",
+    "displayName": "Полотно Двери",
+    "index": 30,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "gs_leaf_thk",
+    "displayName": "Толщина Полотна",
+    "index": 31,
+    "type": "Length",
+    "value": 0.04,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_2D_representation",
+    "displayName": "2D-отображение",
+    "index": 32,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "gs_pen_2D",
+    "displayName": "Перо Линии Видимого Контура",
+    "index": 33,
+    "type": "PenColor",
+    "value": 3,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "stganging",
+    "displayName": "Стыковка",
+    "index": 34,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": []
+   },
+   {
+    "name": "gs_stack_left",
+    "displayName": "Соединение Слева",
+    "index": 35,
+    "type": "Boolean",
+    "value": false,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_stack_right",
+    "displayName": "Соединение Справа",
+    "index": 36,
+    "type": "Boolean",
+    "value": false,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_wcont_line",
+    "displayName": "Линия Контура Стены",
+    "index": 37,
+    "type": "String",
+    "value": "Отключен",
+    "isLocked": false,
+    "flags": [
+     "BoldName"
+    ],
+    "possibleValues": [
+     "Отключен",
+     "Внутрь",
+     "Снаружи",
+     "Обе Стороны"
+    ],
+    "canHaveCustomValue": false
+   },
+   {
+    "name": "gs_wcont_line_int",
+    "displayName": "Линия Контура Стены",
+    "index": 38,
+    "type": "Integer",
+    "value": 1,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ],
+    "possibleValues": [
+     {
+      "value": 1
+     },
+     {
+      "value": 2
+     },
+     {
+      "value": 3
+     },
+     {
+      "value": 4
+     }
+    ],
+    "canHaveCustomValue": false
+   },
+   {
+    "name": "gs_wcont_line_in",
+    "displayName": "Тип Линии Внутреннего Контура Стены",
+    "index": 39,
+    "type": "LineType",
+    "value": 1,
+    "isLocked": false,
+    "flags": [
+     "HiddenFromScript",
+     "Disabled",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_wcont_line_out",
+    "displayName": "Тип Линии Наружного Контура Стены",
+    "index": 40,
+    "type": "LineType",
+    "value": 1,
+    "isLocked": false,
+    "flags": [
+     "HiddenFromScript",
+     "Disabled",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_wcont_line_pen",
+    "displayName": "Перо Контура Стены",
+    "index": 41,
+    "type": "PenColor",
+    "value": 3,
+    "isLocked": true,
+    "flags": [
+     "HiddenFromScript",
+     "Disabled",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_head_symbol",
+    "displayName": "Показ Верхней Четверти на Плане",
+    "index": 42,
+    "type": "Boolean",
+    "value": false,
+    "isLocked": false,
+    "flags": [
+     "Disabled",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_head_symbol_line",
+    "displayName": "Тип Линии Верхней Четверти",
+    "index": 43,
+    "type": "LineType",
+    "value": 21,
+    "isLocked": false,
+    "flags": [
+     "Disabled",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_head_symbol_pen",
+    "displayName": "Перо Линии Верхней Четверти",
+    "index": 44,
+    "type": "PenColor",
+    "value": 63,
+    "isLocked": false,
+    "flags": [
+     "Disabled",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_bFills",
+    "displayName": "Штриховка Символа на Плане",
+    "index": 45,
+    "type": "Boolean",
+    "value": true,
+    "isLocked": false,
+    "flags": [
+     "BoldName"
+    ]
+   },
+   {
+    "name": "gs_wallhole_fill",
+    "displayName": "Тип Штриховки",
+    "index": 46,
+    "type": "FillPattern",
+    "value": 65,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_wallhole_pen_fg",
+    "displayName": "Перо Штриховки",
+    "index": 47,
+    "type": "PenColor",
+    "value": 19,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_wallhole_pen_bg",
+    "displayName": "Перо Фона",
+    "index": 48,
+    "type": "PenColor",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_open_2D",
+    "displayName": "Угол Открывания в 2D",
+    "index": 49,
+    "type": "Angle",
+    "value": 1.047197551,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_3D_representation",
+    "displayName": "3D-отображение",
+    "index": 50,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "gs_open_3D",
+    "displayName": "Угол Открывания в 3D",
+    "index": 51,
+    "type": "Angle",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_frame_pen",
+    "displayName": "Перо Коробки",
+    "index": 52,
+    "type": "PenColor",
+    "value": 2,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_sash_pen",
+    "displayName": "Перо Створки",
+    "index": 53,
+    "type": "PenColor",
+    "value": 2,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_glass_pen",
+    "displayName": "Перо Остекления",
+    "index": 54,
+    "type": "PenColor",
+    "value": 2,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_window_material",
+    "displayName": "Покрытия",
+    "index": 55,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": []
+   },
+   {
+    "name": "gs_leaf_pen",
+    "displayName": "Перо Полотна",
+    "index": 56,
+    "type": "PenColor",
+    "value": 2,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_door_material",
+    "displayName": "Покрытия",
+    "index": 57,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "gs_frame_mat",
+    "displayName": "Коробка",
+    "index": 58,
+    "type": "Material",
+    "value": 15,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_sash_mat",
+    "displayName": "Покрытие Створки",
+    "index": 59,
+    "type": "Material",
+    "value": 15,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_glass_mat",
+    "displayName": "Покрытие Остекления",
+    "index": 60,
+    "type": "Material",
+    "value": 24,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_leaf_mat",
+    "displayName": "Покрытие Полотна",
+    "index": 61,
+    "type": "Material",
+    "value": 15,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_details",
+    "displayName": "Вычисленные Значения Допусков",
+    "index": 62,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "ac_left_oversize",
+    "displayName": "AC Допуск Проема Слева",
+    "index": 63,
+    "type": "Length",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_right_oversize",
+    "displayName": "AC Допуск Проема Справа",
+    "index": 64,
+    "type": "Length",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_upper_oversize",
+    "displayName": "AC Допуск Проема Вверху",
+    "index": 65,
+    "type": "Length",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_lower_oversize",
+    "displayName": "AC Допуск Проема Внизу",
+    "index": 66,
+    "type": "Length",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "ifc_optype",
+    "displayName": "Операция IFC",
+    "index": 67,
+    "type": "Integer",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   }
+  ]
+ },
+ {
+  "error": {
+   "code": -2130313215,
+   "message": "Failed to get parameters of element with guid A4B71600-3114-9A44-9094-9E0A1BD2CE62!"
+  }
+ },
+ {
+  "parameters": [
+   {
+    "name": "A",
+    "displayName": "Размер 1",
+    "index": 0,
+    "type": "Length",
+    "value": 0.7,
+    "isLocked": false,
+    "flags": []
+   },
+   {
+    "name": "B",
+    "displayName": "Размер 2",
+    "index": 1,
+    "type": "Length",
+    "value": 2,
+    "isLocked": false,
+    "flags": []
+   },
+   {
+    "name": "ZZYZX",
+    "displayName": "Высота",
+    "index": 2,
+    "type": "Length",
+    "value": 1,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "AC_WallContours",
+    "displayName": "Контуры Стены (0-нет, 1-все, 2-сбоку, 3-длина)",
+    "index": 3,
+    "type": "Integer",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "AC_Hole_Hotspot_Control",
+    "displayName": "Узловые Точки 0-Нет,1-2D, 2-3D, 3-Все",
+    "index": 4,
+    "type": "Integer",
+    "value": 3,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "AC_show2DHotspotsIn3D",
+    "displayName": "Автоматически Узловые Точки в 3D",
+    "index": 5,
+    "type": "Boolean",
+    "value": true,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "AC_Sill_To_Curr_Story",
+    "displayName": "Высота Отлива отн. Текущего Этажа",
+    "index": 6,
+    "type": "Length",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Unique"
+    ]
+   },
+   {
+    "name": "ac_bottomlevel",
+    "displayName": "Отметка Низа",
+    "index": 7,
+    "type": "Length",
+    "value": 1,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "ac_toplevel",
+    "displayName": "Отметка Верха",
+    "index": 8,
+    "type": "Length",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "AC_HoleSideMaterial",
+    "displayName": "Покрытия Отверстия по Параметрам Стены",
+    "index": 9,
+    "type": "Boolean",
+    "value": false,
+    "isLocked": false,
+    "flags": []
+   },
+   {
+    "name": "AC_HoleMaterialCurved",
+    "displayName": "Стык Покрытий в Проеме Искривлен в Криволинейных Стенах",
+    "index": 10,
+    "type": "Boolean",
+    "value": false,
+    "isLocked": false,
+    "flags": []
+   },
+   {
+    "name": "gs_window_frame",
+    "displayName": "Коробка Окна",
+    "index": 11,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": []
+   },
+   {
+    "name": "AC_WallType",
+    "displayName": "Тип Стены",
+    "index": 12,
+    "type": "Integer",
+    "value": 1,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "AC_WindowInWallContour",
+    "displayName": "Окно в Контуре Стены",
+    "index": 13,
+    "type": "Integer",
+    "dimension1": 4,
+    "dimension2": 1,
+    "value": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "itemDescriptions": [
+     "",
+     "",
+     "",
+     ""
+    ],
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "AC_WallContourPolygon",
+    "displayName": "Многоугольник Контура Стены",
+    "index": 14,
+    "type": "Length",
+    "dimension1": 1,
+    "dimension2": 3,
+    "value": [
+     0,
+     0,
+     0
+    ],
+    "itemDescriptions": [
+     "",
+     "",
+     ""
+    ],
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "AC_Wall_Direction_Type",
+    "displayName": "Тип Направления Стены",
+    "index": 15,
+    "type": "Integer",
+    "value": 1,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "gs_door_sizes",
+    "displayName": "Размеры Двери",
+    "index": 16,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "ac_wallhole_width",
+    "displayName": "Ширина Проема в Стене",
+    "index": 17,
+    "type": "Length",
+    "value": 0.7,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_wallhole_height",
+    "displayName": "Высота Проема в Стене",
+    "index": 18,
+    "type": "Length",
+    "value": 2,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_unit_width",
+    "displayName": "Ширина Элемента",
+    "index": 19,
+    "type": "Length",
+    "value": 0.7,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_unit_height",
+    "displayName": "Ширина Элемента",
+    "index": 20,
+    "type": "Length",
+    "value": 2,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_egress_width",
+    "displayName": "Ширина Прохода",
+    "index": 21,
+    "type": "Length",
+    "value": 0.7,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_egress_height",
+    "displayName": "Высота Прохода",
+    "index": 22,
+    "type": "Length",
+    "value": 2,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_door_frame",
+    "displayName": "Коробка",
+    "index": 23,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "gs_frame_thk",
+    "displayName": "Толщина Коробки",
+    "index": 24,
+    "type": "Length",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_frame_width",
+    "displayName": "Ширина Коробки",
+    "index": 25,
+    "type": "Length",
+    "value": 0.05,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_window_sash",
+    "displayName": "Рама Створки",
+    "index": 26,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "gs_sash_thk",
+    "displayName": "Толщина Рамы Створки",
+    "index": 27,
+    "type": "Length",
+    "value": 0.05,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_sash_width",
+    "displayName": "Ширина Рамы Створки",
+    "index": 28,
+    "type": "Length",
+    "value": 0.05,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_glass_thk",
+    "displayName": "Толщина Остекления",
+    "index": 29,
+    "type": "Length",
+    "value": 0.02,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_door_panel",
+    "displayName": "Полотно Двери",
+    "index": 30,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "gs_leaf_thk",
+    "displayName": "Толщина Полотна",
+    "index": 31,
+    "type": "Length",
+    "value": 0.04,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_2D_representation",
+    "displayName": "2D-отображение",
+    "index": 32,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "gs_pen_2D",
+    "displayName": "Перо Линии Видимого Контура",
+    "index": 33,
+    "type": "PenColor",
+    "value": 3,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "stganging",
+    "displayName": "Стыковка",
+    "index": 34,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": []
+   },
+   {
+    "name": "gs_stack_left",
+    "displayName": "Соединение Слева",
+    "index": 35,
+    "type": "Boolean",
+    "value": false,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_stack_right",
+    "displayName": "Соединение Справа",
+    "index": 36,
+    "type": "Boolean",
+    "value": false,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_wcont_line",
+    "displayName": "Линия Контура Стены",
+    "index": 37,
+    "type": "String",
+    "value": "Отключен",
+    "isLocked": false,
+    "flags": [
+     "BoldName"
+    ],
+    "possibleValues": [
+     "Отключен",
+     "Внутрь",
+     "Снаружи",
+     "Обе Стороны"
+    ],
+    "canHaveCustomValue": false
+   },
+   {
+    "name": "gs_wcont_line_int",
+    "displayName": "Линия Контура Стены",
+    "index": 38,
+    "type": "Integer",
+    "value": 1,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ],
+    "possibleValues": [
+     {
+      "value": 1
+     },
+     {
+      "value": 2
+     },
+     {
+      "value": 3
+     },
+     {
+      "value": 4
+     }
+    ],
+    "canHaveCustomValue": false
+   },
+   {
+    "name": "gs_wcont_line_in",
+    "displayName": "Тип Линии Внутреннего Контура Стены",
+    "index": 39,
+    "type": "LineType",
+    "value": 1,
+    "isLocked": false,
+    "flags": [
+     "HiddenFromScript",
+     "Disabled",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_wcont_line_out",
+    "displayName": "Тип Линии Наружного Контура Стены",
+    "index": 40,
+    "type": "LineType",
+    "value": 1,
+    "isLocked": false,
+    "flags": [
+     "HiddenFromScript",
+     "Disabled",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_wcont_line_pen",
+    "displayName": "Перо Контура Стены",
+    "index": 41,
+    "type": "PenColor",
+    "value": 3,
+    "isLocked": true,
+    "flags": [
+     "HiddenFromScript",
+     "Disabled",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_head_symbol",
+    "displayName": "Показ Верхней Четверти на Плане",
+    "index": 42,
+    "type": "Boolean",
+    "value": false,
+    "isLocked": false,
+    "flags": [
+     "Disabled",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_head_symbol_line",
+    "displayName": "Тип Линии Верхней Четверти",
+    "index": 43,
+    "type": "LineType",
+    "value": 21,
+    "isLocked": false,
+    "flags": [
+     "Disabled",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_head_symbol_pen",
+    "displayName": "Перо Линии Верхней Четверти",
+    "index": 44,
+    "type": "PenColor",
+    "value": 63,
+    "isLocked": false,
+    "flags": [
+     "Disabled",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_bFills",
+    "displayName": "Штриховка Символа на Плане",
+    "index": 45,
+    "type": "Boolean",
+    "value": true,
+    "isLocked": false,
+    "flags": [
+     "BoldName"
+    ]
+   },
+   {
+    "name": "gs_wallhole_fill",
+    "displayName": "Тип Штриховки",
+    "index": 46,
+    "type": "FillPattern",
+    "value": 65,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_wallhole_pen_fg",
+    "displayName": "Перо Штриховки",
+    "index": 47,
+    "type": "PenColor",
+    "value": 19,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_wallhole_pen_bg",
+    "displayName": "Перо Фона",
+    "index": 48,
+    "type": "PenColor",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_open_2D",
+    "displayName": "Угол Открывания в 2D",
+    "index": 49,
+    "type": "Angle",
+    "value": 1.047197551,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_3D_representation",
+    "displayName": "3D-отображение",
+    "index": 50,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "gs_open_3D",
+    "displayName": "Угол Открывания в 3D",
+    "index": 51,
+    "type": "Angle",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_frame_pen",
+    "displayName": "Перо Коробки",
+    "index": 52,
+    "type": "PenColor",
+    "value": 2,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_sash_pen",
+    "displayName": "Перо Створки",
+    "index": 53,
+    "type": "PenColor",
+    "value": 2,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_glass_pen",
+    "displayName": "Перо Остекления",
+    "index": 54,
+    "type": "PenColor",
+    "value": 2,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_window_material",
+    "displayName": "Покрытия",
+    "index": 55,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": []
+   },
+   {
+    "name": "gs_leaf_pen",
+    "displayName": "Перо Полотна",
+    "index": 56,
+    "type": "PenColor",
+    "value": 2,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_door_material",
+    "displayName": "Покрытия",
+    "index": 57,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "gs_frame_mat",
+    "displayName": "Коробка",
+    "index": 58,
+    "type": "Material",
+    "value": 15,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_sash_mat",
+    "displayName": "Покрытие Створки",
+    "index": 59,
+    "type": "Material",
+    "value": 15,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_glass_mat",
+    "displayName": "Покрытие Остекления",
+    "index": 60,
+    "type": "Material",
+    "value": 24,
+    "isLocked": false,
+    "flags": [
+     "Child"
+    ]
+   },
+   {
+    "name": "gs_leaf_mat",
+    "displayName": "Покрытие Полотна",
+    "index": 61,
+    "type": "Material",
+    "value": 15,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_details",
+    "displayName": "Вычисленные Значения Допусков",
+    "index": 62,
+    "type": "Title",
+    "value": "",
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   },
+   {
+    "name": "ac_left_oversize",
+    "displayName": "AC Допуск Проема Слева",
+    "index": 63,
+    "type": "Length",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_right_oversize",
+    "displayName": "AC Допуск Проема Справа",
+    "index": 64,
+    "type": "Length",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_upper_oversize",
+    "displayName": "AC Допуск Проема Вверху",
+    "index": 65,
+    "type": "Length",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "ac_lower_oversize",
+    "displayName": "AC Допуск Проема Внизу",
+    "index": 66,
+    "type": "Length",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden",
+     "Child"
+    ]
+   },
+   {
+    "name": "ifc_optype",
+    "displayName": "Операция IFC",
+    "index": 67,
+    "type": "Integer",
+    "value": 0,
+    "isLocked": false,
+    "flags": [
+     "Hidden"
+    ]
+   }
+  ]
+ }
+]

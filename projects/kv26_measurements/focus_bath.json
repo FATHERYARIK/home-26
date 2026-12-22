@@ -1,0 +1,149 @@
+{
+  "points": [
+    {
+      "elementId": {
+        "guid": "D5348EF2-C86C-7B4A-AABE-844F80E1445B"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "37F0E9CD-F816-4B4B-8D20-5F680FD7348E"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "486252EF-277C-DA43-A200-2BD2BCD8F7BF"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "2726A75C-251C-C646-B7F2-881B6A425C44"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "242C2B3E-68C9-E740-B7F4-1CA2EE3C9FCC"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "702DBC2A-8474-6C4E-8DEA-7A2878A43316"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "AFECFDB7-3F34-8848-A6B7-1CBFED209B0D"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "8B8430BC-CBF4-B349-8A7C-16475C15B646"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "103D70F1-2EBA-1342-B515-09F390638C31"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "EA92DC0E-885E-624A-BECC-F4387A205D96"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "19FD926C-9F0E-9C40-A247-941178140C14"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "BA2A5C0F-63AE-DC42-AE27-A6D724F19AD0"
+      }
+    }
+  ],
+  "tags": {
+    "С35.1": {
+      "elementId": {
+        "guid": "CE7FC020-0B37-734F-B578-3B320FED9734"
+      }
+    },
+    "С35.2": {
+      "elementId": {
+        "guid": "5F3601D6-9234-364C-851E-1C2B56EB6EBE"
+      }
+    },
+    "С35.3": {
+      "elementId": {
+        "guid": "48023FE6-5379-2B44-B288-682A52F93F7B"
+      }
+    },
+    "С36": {
+      "elementId": {
+        "guid": "8BA10D13-85E3-8641-8269-75D132D9E43C"
+      }
+    },
+    "С37": {
+      "elementId": {
+        "guid": "F8E7D887-B23D-E34B-934E-0E7192CFE58D"
+      }
+    },
+    "С38": {
+      "elementId": {
+        "guid": "34D18844-6683-164A-BD63-893EA6613E41"
+      }
+    },
+    "С39": {
+      "elementId": {
+        "guid": "0EAA6876-41D0-6F4F-BA78-46AAC4129A60"
+      }
+    },
+    "С40": {
+      "elementId": {
+        "guid": "485C51D7-E157-0142-ACDF-AA6410B7E48E"
+      }
+    },
+    "Д3-Т": {
+      "elementId": {
+        "guid": "9EB3D576-2E23-2446-8998-03C1CCFB5991"
+      }
+    }
+  },
+  "dims": [
+    {
+      "elementId": {
+        "guid": "559E4446-0011-CC4F-BAD4-05292E11C66F"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "C18E3020-6912-6C40-B2FA-DD044A7DA412"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "F6075225-14E6-104C-8E0A-A54447296BF6"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "C2957A36-10D2-BF44-9129-E8E318D08068"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "F8651FBA-BB21-B241-B075-D05886197328"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "6ECF9D15-39B5-BC4D-BBDF-6FEA49E3A160"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "B81BF69A-E8BD-3344-9F2E-C108A4942459"
+      }
+    }
+  ],
+  "layer": 17
+}

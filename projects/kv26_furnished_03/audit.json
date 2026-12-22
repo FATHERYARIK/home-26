@@ -1,0 +1,65 @@
+{
+  "items": 79,
+  "parts": 491,
+  "no_inter_item_collisions": true,
+  "swings_checked": [
+    "Д7",
+    "Д6",
+    "Д5",
+    "Д3",
+    "Д2"
+  ],
+  "clear_rectangles_mm": {
+    "aisle": [
+      9440,
+      950,
+      10498,
+      3660
+    ],
+    "entry": [
+      9165,
+      3660,
+      10550,
+      4365
+    ],
+    "hall": [
+      9840,
+      6200,
+      10840,
+      7540
+    ],
+    "bedroom": [
+      3310,
+      3210,
+      4340,
+      4500
+    ],
+    "office": [
+      5860,
+      3180,
+      7050,
+      4280
+    ],
+    "boiler-side": [
+      10480,
+      50,
+      10600,
+      935
+    ]
+  },
+  "sofa_to_counter_mm": 1455,
+  "tv_inch": 75,
+  "table_mm": [
+    1400,
+    450,
+    750
+  ],
+  "table_to_counter_mm": 1070,
+  "stool_to_counter_mm": 660,
+  "stool_to_open_oven_mm": 150,
+  "tv_and_table_separate_in_plan": true,
+  "prep_mm": 960,
+  "table_clear_of_oven_and_dishwasher_with_stools_pulled": true,
+  "native_parts": 491,
+  "sources_unchanged": true
+}

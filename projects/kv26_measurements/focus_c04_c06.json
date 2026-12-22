@@ -1,0 +1,74 @@
+{
+  "points": [
+    {
+      "elementId": {
+        "guid": "1590100C-3F76-AF4D-9FF9-11CD4265D03F"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "6A0603B1-61BB-3541-9E6E-A6D75B20B3B7"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "7C900D22-D864-6D42-9739-8E45CC8E6B3E"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "57B334D0-74FE-BA41-969A-C6CCC1CEBC30"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "325994A8-18F3-F547-98A6-D31F84243DB3"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "967E2C8E-5292-A24C-969C-0314B30EC0E7"
+      }
+    }
+  ],
+  "tags": [
+    {
+      "elementId": {
+        "guid": "107FEA78-393E-0E42-BA10-8F4A3B48BC08"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "41C04640-696A-724B-A773-6A6FD6BAC554"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "722D439C-46F7-EB4F-B7CA-EA5B14FC54CC"
+      }
+    }
+  ],
+  "dims": [
+    {
+      "elementId": {
+        "guid": "21EE56A5-9493-7046-859D-AD0CE63AA4CE"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "EEAE311A-F6B0-5D43-AD0A-476756439F10"
+      }
+    },
+    {
+      "elementId": {
+        "guid": "C00B4C6A-6997-8E49-A433-A14354C7A19C"
+      }
+    }
+  ],
+  "layer": 15,
+  "marks": {
+    "А": "С04",
+    "Б": "С05",
+    "В": "С06"
+  }
+}

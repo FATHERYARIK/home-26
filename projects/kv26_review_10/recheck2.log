@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_review_10/recheck.py", line 4, in <module>
+    check()
+  File "/Users/YasonStudio/Desktop/Archicad-MCP/projects/kv26_review_10/build10.py", line 62, in check
+    assert t['surfaceId']==materials[p['m']] and t['body']['isClosed'],(k,i)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('Laundry-plinth', 0)

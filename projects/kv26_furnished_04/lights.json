@@ -1,0 +1,1278 @@
+[
+ {
+  "code": "К1",
+  "room": "26-33",
+  "title": "Готовка",
+  "origin": [
+   9795.5,
+   880.0,
+   2535
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 1.071,
+   "c4dDetAreaY": 0.042,
+   "gs_color_green": 0.815,
+   "gs_color_blue": 0.6,
+   "gs_light_intensity": 37,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 1071.0,
+  "kelvin": 3000,
+  "flux_per_m": 1450,
+  "scenes": [
+   85,
+   100,
+   12,
+   0
+  ],
+  "rect": [
+   9260,
+   859.0,
+   2537,
+   1071.0,
+   42,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "7671557A-975F-5142-9DD0-B8725CCAF58E"
+  }
+ },
+ {
+  "code": "К1",
+  "room": "26-33",
+  "title": "Готовка",
+  "origin": [
+   10310.0,
+   2185.5,
+   2535
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.042,
+   "c4dDetAreaY": 2.569,
+   "gs_color_green": 0.815,
+   "gs_color_blue": 0.6,
+   "gs_light_intensity": 89,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 2569.0,
+  "kelvin": 3000,
+  "flux_per_m": 1450,
+  "scenes": [
+   85,
+   100,
+   12,
+   0
+  ],
+  "rect": [
+   10289.0,
+   901.0,
+   2537,
+   42,
+   2569.0,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "CE2F1850-4B13-8949-AFBB-BC67BBCC1239"
+  }
+ },
+ {
+  "code": "К2",
+  "room": "26-33",
+  "title": "Диван и стол",
+  "origin": [
+   8755.0,
+   2610.0,
+   2535
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 1.65,
+   "c4dDetAreaY": 0.042,
+   "gs_color_green": 0.815,
+   "gs_color_blue": 0.6,
+   "gs_light_intensity": 56,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 1650,
+  "kelvin": 3000,
+  "flux_per_m": 1420,
+  "scenes": [
+   80,
+   70,
+   15,
+   0
+  ],
+  "rect": [
+   7930,
+   2589.0,
+   2537,
+   1650,
+   42,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "52509D58-DF4A-FB4C-AB2A-1CBBC1FBF2EB"
+  }
+ },
+ {
+  "code": "К3",
+  "room": "26-33",
+  "title": "Рабочий свет",
+  "origin": [
+   10835.0,
+   2800.0,
+   1395
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.014,
+   "c4dDetAreaY": 1.7,
+   "gs_color_green": 0.885,
+   "gs_color_blue": 0.73,
+   "gs_light_intensity": 22,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 1700,
+  "kelvin": 3500,
+  "flux_per_m": 535,
+  "scenes": [
+   65,
+   100,
+   10,
+   0
+  ],
+  "rect": [
+   10828.0,
+   1950,
+   1397,
+   14,
+   1700,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "ACE635F8-07D1-3645-8324-A22683C439B3"
+  }
+ },
+ {
+  "code": "К4",
+  "room": "26-33",
+  "title": "Левая часть кухни",
+  "origin": [
+   10835.0,
+   1150.0,
+   1545
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.014,
+   "c4dDetAreaY": 0.39,
+   "gs_color_green": 0.885,
+   "gs_color_blue": 0.73,
+   "gs_light_intensity": 5,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 390,
+  "kelvin": 3500,
+  "flux_per_m": 535,
+  "scenes": [
+   65,
+   100,
+   10,
+   0
+  ],
+  "rect": [
+   10828.0,
+   955,
+   1547,
+   14,
+   390,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "A46ACE04-C0F6-FD4C-B65B-BA501DCCBC57"
+  }
+ },
+ {
+  "code": "К5",
+  "room": "26-33",
+  "title": "Под тумбой ТВ",
+  "origin": [
+   8120.0,
+   659.0,
+   80
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 1.48,
+   "c4dDetAreaY": 0.014,
+   "gs_color_green": 0.75,
+   "gs_color_blue": 0.48,
+   "gs_light_intensity": 8,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 1480,
+  "kelvin": 2700,
+  "flux_per_m": 240,
+  "scenes": [
+   0,
+   0,
+   55,
+   12
+  ],
+  "rect": [
+   7380,
+   652.0,
+   82,
+   1480,
+   14,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "F3A66ED7-0B8A-D64F-8E30-454F6FB91029"
+  }
+ },
+ {
+  "code": "С1",
+  "room": "26-35",
+  "title": "Вокруг кровати",
+  "origin": [
+   3099.5,
+   975.0,
+   2535
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 2.041,
+   "c4dDetAreaY": 0.042,
+   "gs_color_green": 0.815,
+   "gs_color_blue": 0.6,
+   "gs_light_intensity": 67,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 2041.0,
+  "kelvin": 3000,
+  "flux_per_m": 1380,
+  "scenes": [
+   78,
+   95,
+   15,
+   0
+  ],
+  "rect": [
+   2079.0,
+   954.0,
+   2537,
+   2041.0,
+   42,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "56838470-D51B-E643-8120-AFE8C8FA4C29"
+  }
+ },
+ {
+  "code": "С1",
+  "room": "26-35",
+  "title": "Вокруг кровати",
+  "origin": [
+   2100.0,
+   2188.0,
+   2535
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.042,
+   "c4dDetAreaY": 2.384,
+   "gs_color_green": 0.815,
+   "gs_color_blue": 0.6,
+   "gs_light_intensity": 78,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 2384.0,
+  "kelvin": 3000,
+  "flux_per_m": 1380,
+  "scenes": [
+   78,
+   95,
+   15,
+   0
+  ],
+  "rect": [
+   2079.0,
+   996.0,
+   2537,
+   42,
+   2384.0,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "D58D3666-C89A-674F-A01C-78251307701E"
+  }
+ },
+ {
+  "code": "С2",
+  "room": "26-35",
+  "title": "У шкафа",
+  "origin": [
+   1095.0,
+   3380.0,
+   2535
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 1.21,
+   "c4dDetAreaY": 0.042,
+   "gs_color_green": 0.815,
+   "gs_color_blue": 0.6,
+   "gs_light_intensity": 40,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 1210,
+  "kelvin": 3000,
+  "flux_per_m": 1400,
+  "scenes": [
+   80,
+   100,
+   0,
+   0
+  ],
+  "rect": [
+   490,
+   3359.0,
+   2537,
+   1210,
+   42,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "D02E6194-E553-A145-858C-60B57D3B4C6D"
+  }
+ },
+ {
+  "code": "С3",
+  "room": "26-35",
+  "title": "Под кроватью",
+  "origin": [
+   2602.0,
+   2300.0,
+   145
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.014,
+   "c4dDetAreaY": 1.5,
+   "gs_color_green": 0.75,
+   "gs_color_blue": 0.48,
+   "gs_light_intensity": 5,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 1500,
+  "kelvin": 2700,
+  "flux_per_m": 135,
+  "scenes": [
+   0,
+   0,
+   25,
+   10
+  ],
+  "rect": [
+   2595.0,
+   1550,
+   147,
+   14,
+   1500,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "439A035A-9710-E140-96FF-5D97FFE2B1BB"
+  }
+ },
+ {
+  "code": "Р1",
+  "room": "26-34",
+  "title": "Рабочий стол и проход",
+  "origin": [
+   5660.0,
+   1965.5,
+   2535
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.042,
+   "c4dDetAreaY": 3.051,
+   "gs_color_green": 0.885,
+   "gs_color_blue": 0.73,
+   "gs_light_intensity": 100,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 3051.0,
+  "kelvin": 3500,
+  "flux_per_m": 1450,
+  "scenes": [
+   70,
+   100,
+   10,
+   0
+  ],
+  "rect": [
+   5639.0,
+   440,
+   2537,
+   42,
+   3051.0,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "CAF0FE94-B492-CE49-8515-EE8C9200AB09"
+  }
+ },
+ {
+  "code": "Р1",
+  "room": "26-34",
+  "title": "Рабочий стол и проход",
+  "origin": [
+   6150.5,
+   3470.0,
+   2535
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.939,
+   "c4dDetAreaY": 0.042,
+   "gs_color_green": 0.885,
+   "gs_color_blue": 0.73,
+   "gs_light_intensity": 32,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 939.0,
+  "kelvin": 3500,
+  "flux_per_m": 1450,
+  "scenes": [
+   70,
+   100,
+   10,
+   0
+  ],
+  "rect": [
+   5681.0,
+   3449.0,
+   2537,
+   939.0,
+   42,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "02A6D42D-F303-9540-846A-FFE949A912AE"
+  }
+ },
+ {
+  "code": "П1",
+  "room": "26-32",
+  "title": "От входа к коридору",
+  "origin": [
+   10340.0,
+   6489.5,
+   2535
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.042,
+   "c4dDetAreaY": 2.881,
+   "gs_color_green": 0.815,
+   "gs_color_blue": 0.6,
+   "gs_light_intensity": 74,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 2881.0,
+  "kelvin": 3000,
+  "flux_per_m": 1080,
+  "scenes": [
+   65,
+   95,
+   18,
+   5
+  ],
+  "rect": [
+   10319.0,
+   5049.0,
+   2537,
+   42,
+   2881.0,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "FE02BDE5-8664-CE4E-8B3F-5414040FF02A"
+  }
+ },
+ {
+  "code": "П1",
+  "room": "26-32",
+  "title": "От входа к коридору",
+  "origin": [
+   7939.5,
+   5070.0,
+   2535
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 4.759,
+   "c4dDetAreaY": 0.042,
+   "gs_color_green": 0.815,
+   "gs_color_blue": 0.6,
+   "gs_light_intensity": 100,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 4759.0,
+  "kelvin": 3000,
+  "flux_per_m": 1080,
+  "scenes": [
+   65,
+   95,
+   18,
+   5
+  ],
+  "rect": [
+   5560,
+   5049.0,
+   2537,
+   4759.0,
+   42,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "A890C091-FE25-3945-A926-93A2475ACAF2"
+  }
+ },
+ {
+  "code": "П2",
+  "room": "36",
+  "title": "Постирочная",
+  "origin": [
+   3965.0,
+   5450.0,
+   2535
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 1.05,
+   "c4dDetAreaY": 0.042,
+   "gs_color_green": 0.815,
+   "gs_color_blue": 0.6,
+   "gs_light_intensity": 44,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 1050,
+  "kelvin": 3000,
+  "flux_per_m": 1750,
+  "scenes": [
+   60,
+   100,
+   10,
+   5
+  ],
+  "rect": [
+   3440,
+   5429.0,
+   2537,
+   1050,
+   42,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "116ABE60-8349-524F-BC57-E8C3D5B5DC72"
+  }
+ },
+ {
+  "code": "В1",
+  "room": "38",
+  "title": "Ванная",
+  "origin": [
+   7260.0,
+   6670.5,
+   2535
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.042,
+   "c4dDetAreaY": 1.041,
+   "gs_color_green": 0.815,
+   "gs_color_blue": 0.6,
+   "gs_light_intensity": 38,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 1041.0,
+  "kelvin": 3000,
+  "flux_per_m": 1530,
+  "scenes": [
+   85,
+   100,
+   55,
+   12
+  ],
+  "rect": [
+   7239.0,
+   6150,
+   2537,
+   42,
+   1041.0,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "591B8C3C-E623-D246-A840-7ED5AF1D91E6"
+  }
+ },
+ {
+  "code": "В1",
+  "room": "38",
+  "title": "Ванная",
+  "origin": [
+   7555.5,
+   7170.0,
+   2535
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.549,
+   "c4dDetAreaY": 0.042,
+   "gs_color_green": 0.815,
+   "gs_color_blue": 0.6,
+   "gs_light_intensity": 20,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 549.0,
+  "kelvin": 3000,
+  "flux_per_m": 1530,
+  "scenes": [
+   85,
+   100,
+   55,
+   12
+  ],
+  "rect": [
+   7281.0,
+   7149.0,
+   2537,
+   549.0,
+   42,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "EEA788E1-EE2D-5343-B8CA-302353047E5A"
+  }
+ },
+ {
+  "code": "Т1",
+  "room": "37",
+  "title": "Уборная",
+  "origin": [
+   5660.0,
+   6685.0,
+   2535
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.042,
+   "c4dDetAreaY": 1.07,
+   "gs_color_green": 0.815,
+   "gs_color_blue": 0.6,
+   "gs_light_intensity": 43,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 1070,
+  "kelvin": 3000,
+  "flux_per_m": 1670,
+  "scenes": [
+   60,
+   90,
+   40,
+   10
+  ],
+  "rect": [
+   5639.0,
+   6150,
+   2537,
+   42,
+   1070,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "3EE79672-7D69-8A4A-A747-C5D90269058C"
+  }
+ },
+ {
+  "code": "Р2",
+  "room": "26-34",
+  "title": "Под полкой кабинета",
+  "origin": [
+   5350.0,
+   814.0,
+   1745
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.014,
+   "c4dDetAreaY": 1.02,
+   "gs_color_green": 0.885,
+   "gs_color_blue": 0.73,
+   "gs_light_intensity": 26,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 1020,
+  "kelvin": 3500,
+  "flux_per_m": 1090,
+  "scenes": [
+   28,
+   100,
+   0,
+   0
+  ],
+  "rect": [
+   5343.0,
+   304,
+   1747,
+   14,
+   1020,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "53BE4977-ACB2-D943-87F0-ABDC20A16EA1"
+  }
+ },
+ {
+  "code": "С7",
+  "room": "26-35",
+  "title": "Над монитором",
+  "origin": [
+   575.0,
+   389.0,
+   1235
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.526,
+   "c4dDetAreaY": 0.014,
+   "gs_color_green": 0.885,
+   "gs_color_blue": 0.73,
+   "gs_light_intensity": 10,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 526,
+  "kelvin": 3500,
+  "flux_per_m": 795,
+  "scenes": [
+   30,
+   100,
+   0,
+   0
+  ],
+  "rect": [
+   312,
+   382.0,
+   1237,
+   526,
+   14,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "95C48923-84C0-D447-BA8B-3388014B72E0"
+  }
+ },
+ {
+  "code": "С8",
+  "room": "26-35",
+  "title": "Свет у окна",
+  "origin": [
+   885.0,
+   630.0,
+   2535
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 1.1,
+   "c4dDetAreaY": 0.042,
+   "gs_color_green": 0.815,
+   "gs_color_blue": 0.6,
+   "gs_light_intensity": 37,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 0,
+   "rotAngleZ": 0
+  },
+  "length": 1100,
+  "kelvin": 3000,
+  "flux_per_m": 1410,
+  "scenes": [
+   64,
+   100,
+   0,
+   0
+  ],
+  "rect": [
+   335,
+   609.0,
+   2537,
+   1100,
+   42,
+   3
+  ],
+  "wall": false,
+  "elementId": {
+   "guid": "C4287A74-5DD0-5543-AC97-4989F2973978"
+  }
+ },
+ {
+  "code": "В2",
+  "room": "38",
+  "title": "У зеркала",
+  "origin": [
+   6421.0,
+   6030.0,
+   1615.0
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.026,
+   "c4dDetAreaY": 0.81,
+   "gs_color_green": 0.885,
+   "gs_color_blue": 0.73,
+   "gs_light_intensity": 11,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 1.5707963267948966,
+   "rotAngleZ": -1.5707963267948966
+  },
+  "length": 810,
+  "kelvin": 3500,
+  "flux_per_m": 570,
+  "scenes": [
+   75,
+   100,
+   20,
+   0
+  ],
+  "rect": [
+   6411,
+   6017,
+   1210,
+   8,
+   26,
+   810
+  ],
+  "wall": true,
+  "elementId": {
+   "guid": "23207415-DC3F-BD4E-8B23-D0BF0A03F1ED"
+  }
+ },
+ {
+  "code": "В2",
+  "room": "38",
+  "title": "У зеркала",
+  "origin": [
+   6421.0,
+   7340.0,
+   1615.0
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.026,
+   "c4dDetAreaY": 0.81,
+   "gs_color_green": 0.885,
+   "gs_color_blue": 0.73,
+   "gs_light_intensity": 11,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 1.5707963267948966,
+   "rotAngleZ": -1.5707963267948966
+  },
+  "length": 810,
+  "kelvin": 3500,
+  "flux_per_m": 570,
+  "scenes": [
+   75,
+   100,
+   20,
+   0
+  ],
+  "rect": [
+   6411,
+   7327,
+   1210,
+   8,
+   26,
+   810
+  ],
+  "wall": true,
+  "elementId": {
+   "guid": "743B462A-C242-BC48-8EDB-DF1373C851BF"
+  }
+ },
+ {
+  "code": "С4",
+  "room": "26-35",
+  "title": "Туалетный столик",
+  "origin": [
+   4568.0,
+   405.0,
+   1390.0
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.026,
+   "c4dDetAreaY": 0.62,
+   "gs_color_green": 0.885,
+   "gs_color_blue": 0.73,
+   "gs_light_intensity": 7,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 1.5707963267948966,
+   "rotAngleZ": 1.5707963267948966
+  },
+  "length": 620,
+  "kelvin": 3500,
+  "flux_per_m": 500,
+  "scenes": [
+   60,
+   100,
+   0,
+   0
+  ],
+  "rect": [
+   4570,
+   392,
+   1080,
+   8,
+   26,
+   620
+  ],
+  "wall": true,
+  "elementId": {
+   "guid": "E62A4444-1008-3746-9CD6-AD007046AD2D"
+  }
+ },
+ {
+  "code": "С4",
+  "room": "26-35",
+  "title": "Туалетный столик",
+  "origin": [
+   4568.0,
+   956.0,
+   1390.0
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.026,
+   "c4dDetAreaY": 0.62,
+   "gs_color_green": 0.885,
+   "gs_color_blue": 0.73,
+   "gs_light_intensity": 7,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 1.5707963267948966,
+   "rotAngleZ": 1.5707963267948966
+  },
+  "length": 620,
+  "kelvin": 3500,
+  "flux_per_m": 500,
+  "scenes": [
+   60,
+   100,
+   0,
+   0
+  ],
+  "rect": [
+   4570,
+   943,
+   1080,
+   8,
+   26,
+   620
+  ],
+  "wall": true,
+  "elementId": {
+   "guid": "0D45088D-BAD8-4C44-B103-BB635E4C1818"
+  }
+ },
+ {
+  "code": "П3",
+  "room": "26-32",
+  "title": "Зеркало у входа",
+  "origin": [
+   11066.0,
+   4810.0,
+   1410.0
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.026,
+   "c4dDetAreaY": 1.08,
+   "gs_color_green": 0.815,
+   "gs_color_blue": 0.6,
+   "gs_light_intensity": 12,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 1.5707963267948966,
+   "rotAngleZ": 1.5707963267948966
+  },
+  "length": 1080,
+  "kelvin": 3000,
+  "flux_per_m": 450,
+  "scenes": [
+   65,
+   100,
+   0,
+   0
+  ],
+  "rect": [
+   11068,
+   4797,
+   870,
+   8,
+   26,
+   1080
+  ],
+  "wall": true,
+  "elementId": {
+   "guid": "A70AF39A-AB0E-1C4D-878E-44BA46FCC6A6"
+  }
+ },
+ {
+  "code": "П3",
+  "room": "26-32",
+  "title": "Зеркало у входа",
+  "origin": [
+   11066.0,
+   6090.0,
+   1410.0
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.026,
+   "c4dDetAreaY": 1.08,
+   "gs_color_green": 0.815,
+   "gs_color_blue": 0.6,
+   "gs_light_intensity": 12,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 1.5707963267948966,
+   "rotAngleZ": 1.5707963267948966
+  },
+  "length": 1080,
+  "kelvin": 3000,
+  "flux_per_m": 450,
+  "scenes": [
+   65,
+   100,
+   0,
+   0
+  ],
+  "rect": [
+   11068,
+   6077,
+   870,
+   8,
+   26,
+   1080
+  ],
+  "wall": true,
+  "elementId": {
+   "guid": "B06D4251-CEE6-6A44-9B0E-55D0D5103A1E"
+  }
+ },
+ {
+  "code": "С5",
+  "room": "26-35",
+  "title": "Чтение слева",
+  "origin": [
+   4612.0,
+   1510.0,
+   1210.0
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.026,
+   "c4dDetAreaY": 0.3,
+   "gs_color_green": 0.75,
+   "gs_color_blue": 0.48,
+   "gs_light_intensity": 6,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 1.5707963267948966,
+   "rotAngleZ": 1.5707963267948966
+  },
+  "length": 300,
+  "kelvin": 2700,
+  "flux_per_m": 780,
+  "scenes": [
+   0,
+   0,
+   50,
+   0
+  ],
+  "rect": [
+   4614,
+   1497,
+   1060,
+   8,
+   26,
+   300
+  ],
+  "wall": true,
+  "elementId": {
+   "guid": "DE9C35A5-A141-3F48-8A1C-8A4C3A76237B"
+  }
+ },
+ {
+  "code": "С6",
+  "room": "26-35",
+  "title": "Чтение справа",
+  "origin": [
+   4612.0,
+   3090.0,
+   1210.0
+  ],
+  "params": {
+   "iC4dDetAreaShape": 2,
+   "bLinkAreaSizes": false,
+   "c4dDetAreaX": 0.026,
+   "c4dDetAreaY": 0.3,
+   "gs_color_green": 0.75,
+   "gs_color_blue": 0.48,
+   "gs_light_intensity": 6,
+   "bShow3D": false,
+   "bDetShowFalloff": false,
+   "rotAngleX": 1.5707963267948966,
+   "rotAngleZ": 1.5707963267948966
+  },
+  "length": 300,
+  "kelvin": 2700,
+  "flux_per_m": 780,
+  "scenes": [
+   0,
+   0,
+   50,
+   0
+  ],
+  "rect": [
+   4614,
+   3077,
+   1060,
+   8,
+   26,
+   300
+  ],
+  "wall": true,
+  "elementId": {
+   "guid": "5276B87E-6F50-AD4B-AFB1-FA04D1F8151C"
+  }
+ }
+]

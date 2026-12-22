@@ -1,0 +1,28 @@
+{
+ "elements": 458,
+ "faces": 4631,
+ "walls": 29,
+ "frames": 9,
+ "materials": 34,
+ "embedded": [
+  "kv09_boucle",
+  "kv09_cask",
+  "kv09_flannel",
+  "kv09_grain0",
+  "kv09_grain1",
+  "kv09_grain2",
+  "kv09_ivory",
+  "kv09_lime",
+  "kv09_linen",
+  "kv09_mist",
+  "kv09_natural",
+  "kv09_oat",
+  "kv09_pearl",
+  "kv09_saddle",
+  "kv09_sage",
+  "kv09_sisal",
+  "kv09_smoke",
+  "kv09_wool"
+ ],
+ "source_sha256": "5ff4044d621bb9934bff9d4ab741c4d4662f1a02f4ff7bc5aefd5248893ce9f4"
+}
