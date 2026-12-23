@@ -13,3 +13,9 @@
 /before-panel/*
 !/before-panel/current.json
 !/before-panel/points.csv
+/before-three/*
+!/before-three/current.json
+!/before-three/lights.json
+!/before-three/points.csv
+!/before-three/services.csv
+!/before-three/table-clearance.json

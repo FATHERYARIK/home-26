@@ -6,6 +6,13 @@ import csv
 def verify():
     safe()
     d=read('current.json')
+    from three16 import clearances
+    stats=clearances(d)
+    for filename in ('three-check.json','table-clearance.json'):
+        saved=read(filename)
+        for key in stats.keys() & saved.keys():
+            assert np.allclose(stats[key],saved[key]),key
+    assert stats['aisle']>=900 and stats['seatToMedia']>=145
     web=json.loads((R.parent.parent/'viewer/release/flat.json').read_text())
     with (R/'points.csv').open(encoding='utf-8-sig') as f:
         rows=list(csv.reader(f,delimiter=';'))[1:]
@@ -15,7 +22,9 @@ def verify():
     for row,point,b in zip(rows,web['points'],geom(es),strict=True):
         code=row[0]
         coords=np.array(row[5:8],float)
-        assert (row[4]=='Согласовать')==(row[-1] not in d or code in {'A05','A07','A08','H04'}),code
+        assert (row[4]=='Согласовать')==(row[-1] not in d or code in {'A05','A07','A08','H04','B15'}),code
+        if code=='B15':
+            assert d[row[-1]]['key']=='B15' and coords.tolist()==[0,3370,2262.5]
         if code=='H04':
             assert d[row[-1]]['key']=='H04' and coords.tolist()==[11150,8250,1610]
             assert read('panel-audit.json')['keyTray']==352

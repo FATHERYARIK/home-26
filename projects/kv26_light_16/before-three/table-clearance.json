@@ -1,0 +1,12 @@
+{
+ "wall": 20.0,
+ "projection": 15.0,
+ "windowHeight": 60,
+ "media": 95.0,
+ "aisle": 995.0,
+ "seatWindowToScreen": 677.0,
+ "seatWindowToKitchen": 599.2703897240377,
+ "seatAisleToMedia": 94.0,
+ "seatAisleToSofa": 743.3034373659252,
+ "outletBottom": 162
+}

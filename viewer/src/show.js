@@ -26,8 +26,8 @@ const list=[
  [32,'Прихожая','door',10.07,6.07],[38,'Ванная','bath',7.75,6.77],[37,'Уборная','drop',5.66,6.68],
  [36,'Постирочная','machine',3.97,5.56],[39,'Балкон','balcony',3.45,-1.18]]
 const shots=[
- [33,'kitchen','Кухонный гарнитур'],[33,'dining16','Обеденная зона'],[33,'tablewall','Торец у стены'],[33,'twoseats','Стол на двоих'],[33,'sofa','Гостиная'],[33,'look','Вид на телевизор'],[33,'charging','Зарядка у шезлонга'],
- [35,'bed','Спальня'],[35,'bedside','Изголовье'],[35,'vanity','Туалетный столик'],
+ [33,'kitchen','Кухонный гарнитур'],[33,'dining16','Обеденная зона'],[33,'tablewall','Торец у стены'],[33,'three','Стол на троих'],[33,'sofa','Гостиная'],[33,'look','Вид на телевизор'],[33,'charging','Зарядка у шезлонга'],
+ [35,'bed','Спальня'],[35,'climate','Кондиционер'],[35,'bedside','Изголовье'],[35,'vanity','Туалетный столик'],
  [34,'desk','Кабинет'],[34,'work16','Рабочий стол'],[34,'coffee','Кофейный уголок'],
  [32,'entry','Входная зона'],[32,'arrival','У входной двери'],[32,'keys','Ключница'],[32,'panel','Квартирный электрощит'],[32,'hall','Прихожая'],[32,'front14','Встроенные полки'],[32,'hooks','Вешалка'],
  [38,'tub','Ванная'],[38,'basket','Полотенца и бельё'],[38,'wash','Умывальник'],[38,'care','Фен и зарядная станция'],[38,'daily','Уход у раковины'],[37,'wc','Уборная'],[36,'laundry','Постирочная'],
@@ -42,12 +42,12 @@ function readLink(){
  view=['model','plan','tour'].includes(params.get('view'))?params.get('view'):'model'
  room=list.find(l=>l[0]===+params.get('room'))?.[0]||0
  mode=data.modes.indexOf(params.get('light'));if(mode<0)mode=0
- shot=Math.max(0,shots.findIndex(s=>s[1]===params.get('photo')))
+ shot=Math.max(0,shots.findIndex(s=>s[1]===(params.get('photo')==='twoseats'?'three':params.get('photo'))))
  electric=params.has('point'),point=Math.max(0,data.points.findIndex(p=>p[0]===params.get('point')))
  entry=params.get('view')==='walk'
  if(entry)room=32
  angle=params.get('angle')
- corner=view==='model'&&({32:['keys','panel'],33:['boiler','table'],38:['basket','care','daily']}[room]?.includes(angle)??false)
+ corner=view==='model'&&({32:['keys','panel'],33:['boiler','table','tucked'],35:['climate'],38:['basket','care','daily']}[room]?.includes(angle)??false)
  if(corner)entry=angle
  if(failed&&view==='model')view='plan'
 }
@@ -102,7 +102,7 @@ async function load(){
   loading=true
   try{
     const {makeFlat}=await import('./flat.js')
-    flat=await makeFlat($('#model'),data,{stop,enter:selectRoom,changeRoom(id){
+    flat=await makeFlat($('#model'),data,{stop,enter:selectRoom,home:resetView,changeRoom(id){
       saved=null;corner=false
       room=id
       shot=shots.findIndex(s=>s[0]===room)
@@ -125,7 +125,7 @@ for(const select of document.querySelectorAll('.angles select'))select.onchange=
   render()
 }
 function reflectRoom(){
-  for(const [id,name] of [[38,'bath'],[32,'entry']]){
+  for(const [id,name] of [[38,'bath'],[32,'entry'],[33,'meal'],[35,'bed']]){
     const tools=$('#'+name+'Tools'),select=$('#'+name+'View')
     tools.hidden=room!==id
     select.value=room===id&&corner?angle:''
@@ -138,7 +138,7 @@ function reflectRoom(){
 }
 function render(){
   stop()
-  if(view!=='model')corner=false
+  if(corner&&view==='model')entry=angle
   flat?.clearInput()
   for(const el of document.querySelectorAll('nav button')){
     const active=el.dataset.view===view
@@ -210,6 +210,13 @@ function plan(){
       note.textContent='Эскиз. Зоны, защиту и место подключения проверяет электрик.'
       $('#point').append(note)
     }
+    if(code==='B15'){
+      const link=document.createElement('a')
+      link.href='#view=model&room=35&angle=climate'
+      link.textContent='Блок на стене бокового окна в 3D'
+      link.style.display='block'
+      $('#point').append(link)
+    }
     if(code==='H04'){
       const link=document.createElement('a')
       link.href='#view=model&room=32&angle=panel'
@@ -237,7 +244,7 @@ function plan(){
   sync()
 }
 function pick(i){
-  if(room&&data.points[i][7]!==data.points[point][7])saved=null
+  if(room&&data.points[i][7]!==data.points[point][7]){saved=null;corner=false}
   point=i
   if(room&&data.points[i][7]!==({33:'Кухня и гостиная',36:'Коридор и стирка'}[room]||list.find(r=>r[0]===room)[1]))room=0
   render()
@@ -274,6 +281,7 @@ if(!document.fullscreenEnabled)$('#expand').hidden=true
 $('#expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 $('#out').onclick=()=>flat?.magnify(.82)
 $('#in').onclick=()=>flat?.magnify(1.22)
-$('#reset').onclick=()=>{stop();saved=null;corner=false;reflectRoom();sync();flat?.reset()}
+function resetView(){stop();saved=null;corner=false;reflectRoom();sync();flat?.reset()}
+$('#reset').onclick=resetView
 $('#spin').onclick=()=>{spin=!spin;flat?.rotate(spin);$('#spin').classList.toggle('active',spin)}
 render()

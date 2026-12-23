@@ -4,6 +4,7 @@ import {ShapeUtils, Vector2} from 'three'
 const [data]=JSON.parse(gunzipSync(fs.readFileSync('exports/16.json.gz')))
 const [colors,shadow]=JSON.parse(fs.readFileSync('exports/materials16.tmp'))
 const groups={}, palette={}
+const seatGroups=JSON.parse(fs.readFileSync('release/flat.json')).seats.map(s=>s.key)
 // The wall face lists carry only their outer loop. Each unpaired edge
 // belongs to the junction of a reveal and the missing inner face loop.
 function revealLoops(vertices,faces){
@@ -49,7 +50,7 @@ for (const [key,i,layer,bodies] of data) {
       Math.max(...v.map(p=>p[0]))-Math.min(...v.map(p=>p[0]))>3000 &&
       Math.min(...v.map(p=>p[2]))<5000 ? i : 0)
     if(leaf)leaves.add(leaf)
-    const group=leaf?10+leaf:soffit||overhead.includes(layer)||key.startsWith('pendant-')?2:
+    const group=seatGroups.includes(key)?3+seatGroups.indexOf(key):leaf?10+leaf:soffit||overhead.includes(layer)||key.startsWith('pendant-')?2:
       ['Wall','Window','Door'].includes(key)?1:0
     for(const [m,...ids] of ps){
       if(ids.length<3)continue

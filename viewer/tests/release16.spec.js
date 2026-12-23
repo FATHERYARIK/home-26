@@ -45,26 +45,40 @@ test('Прихожая • открытая ключница у двери',asyn
 })
 
 
-test('Стол у окна • траектория обхода и два места',async({page,request})=>{
+test('Стол у окна • траектория обхода и три места',async({page,request})=>{
  const {makePlan}=await import('../src/navigation16.js')
  const data=await (await request.get('/flat.json')).json()
  const nav=makePlan(data)
- expect(nav.valid(9.93,2.06)).toBe(true)
+ const meal=makePlan(data,true)
+ expect(data.seats).toHaveLength(3)
+ for(const [x,y] of [[9.835,.355],[8.8,1.02],[9.335,1.72]]){
+   expect(nav.valid(x,y)).toBe(true)
+   expect(meal.valid(x,y)).toBe(false)
+ }
+ expect(meal.valid(9.77,2.65)).toBe(true)
+ expect(nav.valid(9.77,2.65)).toBe(true)
  expect(nav.valid(9.29,1.7)).toBe(true)
  expect(nav.valid(9.29,.42)).toBe(false)
- expect(nav.move(9.29,1.7,0,-1)[1]).toBeGreaterThan(1.28)
- expect(data.lights.find(a=>a[5]==='К11')[1]).toEqual([9290,650,890])
+ expect(nav.move(9.29,1.7,0,-1)[1]).toBeGreaterThan(1.48)
+ expect(data.lights.find(a=>a[5]==='К11')[1]).toEqual([9335,650,890])
  await page.goto('/#view=model&room=33&angle=table',{waitUntil:'networkidle'})
  await page.locator('canvas').waitFor()
  await page.locator('#load').waitFor({state:'hidden'})
- await expect(page.locator('#locator')).toHaveAttribute('transform',/9.93 -2.06/)
+ await expect(page.locator('#locator')).toHaveAttribute('transform',/9.77 -2.65/)
  for(const [name,width,height] of [['tabledesk',1380,900],['tablephone',390,844]]){
    await page.setViewportSize({width,height})
    await page.waitForTimeout(450)
    await page.screenshot({path:'/tmp/kv16-'+name+'.png'})
  }
- await page.goto('/?seats=1#view=tour&room=33&photo=twoseats')
- await expect(page.locator('#photo')).toHaveAttribute('src','/twoseats.webp')
+ await page.selectOption('#mealView','tucked')
+ await expect(page).toHaveURL(/angle=tucked/)
+ await page.selectOption('#mealView','table')
+ await expect(page).toHaveURL(/angle=table/)
+ await page.keyboard.press('Home')
+ await expect(page.locator('#mealView')).toHaveValue('')
+ await expect(page).not.toHaveURL(/angle=/)
+ await page.goto('/?seats=1#view=tour&room=33&photo=three')
+ await expect(page.locator('#photo')).toHaveAttribute('src','/three.webp')
  await expect.poll(()=>page.locator('#photo').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)
 })
 
@@ -91,6 +105,30 @@ test('Щит над ключницей в прихожей и связь с H04'
  await expect(page).toHaveURL(/angle=panel/)
  await page.goto('/#view=tour&room=32&photo=panel')
  await expect(page.locator('#photo')).toHaveAttribute('src','/panel.webp')
+ await expect.poll(()=>page.locator('#photo').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)
+ expect(errors).toEqual([])
+})
+
+test('Спальня • B15 у бокового окна',async({page,request})=>{
+ const data=await (await request.get('/flat.json')).json()
+ const blocks=data.points.filter(p=>p[0]==='B15')
+ expect(blocks).toHaveLength(1)
+ expect(blocks[0].slice(3,7)).toEqual(['Согласовать',0,3370,2262.5])
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ await page.goto('/#view=plan&point=B15')
+ await page.locator('#point a').click()
+ await page.locator('canvas').waitFor()
+ await page.locator('#load').waitFor({state:'hidden'})
+ await expect(page.locator('#bedView')).toHaveValue('climate')
+ await expect(page.locator('#locator')).toHaveAttribute('transform',/2.2 -2.04/)
+ for(const [width,height]of [[1380,920],[390,844]]){
+   await page.setViewportSize({width,height})
+   await page.waitForTimeout(450)
+   await page.screenshot({path:'/tmp/kv16-climate'+width+'.png'})
+ }
+ await page.goto('/#view=tour&room=35&photo=climate')
+ await expect(page.locator('#photo')).toHaveAttribute('src','/climate.webp')
  await expect.poll(()=>page.locator('#photo').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)
  expect(errors).toEqual([])
 })

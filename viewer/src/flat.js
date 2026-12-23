@@ -61,8 +61,10 @@ function trace(c,path){
   path.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y))
   c.closePath()
 }
-export async function makeFlat(parent,data,{stop,enter,changeRoom}){
-  const plan=makePlan(data)
+export async function makeFlat(parent,data,{stop,enter,changeRoom,home}){
+  const regularPlan=makePlan(data),mealPlan=makePlan(data,true)
+  let plan=regularPlan
+  const seats=data.seats.map(()=>new T.Group())
   const indicator=parent.querySelector('#locator')
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'})
   const el=renderer.domElement
@@ -79,7 +81,7 @@ export async function makeFlat(parent,data,{stop,enter,changeRoom}){
   const stream=new Blob(buffers).stream().pipeThrough(new DecompressionStream('gzip'))
   const [colors,shadow,groups]=await new Response(stream).json()
   const scene=new T.Scene(),roof=new T.Group()
-  scene.add(roof)
+  scene.add(roof,...seats)
   const camera=new T.PerspectiveCamera(32,1,.03,130)
   const controls=new OrbitControls(camera,el)
   controls.screenSpacePanning=false
@@ -156,7 +158,7 @@ export async function makeFlat(parent,data,{stop,enter,changeRoom}){
     }
     mat.onBeforeCompile=shader=>{
       shader.uniforms.illum={value:illum};shader.uniforms.ao={value:ao}
-      shader.vertexShader='varying vec3 vPlace;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPlace=position;')
+      shader.vertexShader='varying vec3 vPlace;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPlace=(modelMatrix*vec4(position,1.)).xyz;')
       shader.fragmentShader='varying vec3 vPlace; uniform sampler2D illum; uniform sampler2D ao;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',[
         'vec2 pt=(vec2(vPlace.x,-vPlace.z)+vec2(1.,4.))/16.;',
         'vec3 lightColor=texture2D(illum,pt).rgb;',
@@ -166,7 +168,8 @@ export async function makeFlat(parent,data,{stop,enter,changeRoom}){
     }
     const mesh=new T.Mesh(geometry(list),mat)
     mesh.castShadow=!glass&&g!==2;mesh.receiveShadow=true
-    if(g>=10){
+    if(g>=3&&g<6)seats[g-3].add(mesh)
+    else if(g>=10){
       const {pivot}=doors.find(d=>d.id===g)
       mesh.position.copy(pivot.position).negate()
       mesh.castShadow=false
@@ -213,12 +216,22 @@ export async function makeFlat(parent,data,{stop,enter,changeRoom}){
     camera.rotation.set(pitch,yaw,0)
     draw()
   }
+  function setSeats(meal){
+    plan=meal?mealPlan:regularPlan
+    seats.forEach((group,i)=>{
+      const [x,y]=data.seats[i].offset
+      group.position.set(meal?x:0,0,meal?-y:0)
+    })
+    renderer.shadowMap.needsUpdate=true
+  }
   function reset(entry=false){
     clearInput()
+    setSeats(room===33&&entry==='table')
     zoom=1
     camera.near=room?.03:.095
     if(room){
-      const origin=entry==='table'?[9930,2060,1520,9080,505,790]:
+      const origin=entry==='table'||entry==='tucked'?[9770,2650,1790,9290,730,520]:
+        entry==='climate'?[2200,2040,1450,0,2770,1620]:
         entry==='panel'?[10100,7840,1510,11070,8140,1490]:
         entry==='keys'?[10530,7830,1420,11030,8110,995]:
         entry==='care'?[7350,6760,1420,6620,6020,1190]:
@@ -295,7 +308,10 @@ export async function makeFlat(parent,data,{stop,enter,changeRoom}){
       const [x,y]=plan.move(camera.position.x,-camera.position.z,dx,dy)
       camera.position.set(x,camera.position.y,-y)
       const id=plan.zone(x,y)
-      if(id&&id!==room){room=id;changeRoom(id)}
+      if(id&&id!==room){
+        if(plan===mealPlan)setSeats(false)
+        room=id;changeRoom(id)
+      }
       updateDoors()
       orient()
     }else{
@@ -330,7 +346,7 @@ export async function makeFlat(parent,data,{stop,enter,changeRoom}){
     }
     travel=requestAnimationFrame(step)
   }
-  const clearKeys=navigation(parent,{drive,zoom:magnify,home:reset,stop(){halt();stop()}})
+  const clearKeys=navigation(parent,{drive,zoom:magnify,home,stop(){halt();stop()}})
   const fingers=new Map()
   function clearInput(){halt();clearKeys();fingers.clear()}
   window.addEventListener('blur',clearInput)

@@ -1,12 +1,37 @@
 {
- "wall": 20.0,
- "projection": 15.0,
- "windowHeight": 60,
- "media": 95.0,
- "aisle": 995.0,
- "seatWindowToScreen": 677.0,
- "seatWindowToKitchen": 599.2703897240377,
- "seatAisleToMedia": 94.0,
- "seatAisleToSofa": 743.3034373659252,
- "outletBottom": 162
+ "table": [
+  9060.0,
+  20.0,
+  9610.0,
+  1480.0
+ ],
+ "aisle": 900.0,
+ "clearAtEnd": 414,
+ "stoolWidth": 370,
+ "slideGap": 22.0,
+ "seats": [
+  [
+   9650.0,
+   170.0,
+   10020.0,
+   540.0
+  ],
+  [
+   8615.0,
+   835.0,
+   8985.0,
+   1205.0
+  ],
+  [
+   9150.0,
+   1535.0,
+   9520.0,
+   1905.0
+  ]
+ ],
+ "stoolToKitchen": 502.19518117958876,
+ "seatToMedia": 149.0,
+ "endToKitchen": 990.0000000000001,
+ "kitchenDrawer450": 450.0,
+ "windowBottomGap": 60
 }

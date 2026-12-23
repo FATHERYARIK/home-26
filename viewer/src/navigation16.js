@@ -7,7 +7,8 @@ function inside(x,y,ring){
   }
   return hit
 }
-export function makePlan(data){
+export function makePlan(data,three=false){
+  if(three)data={...data,furniture:[...data.furniture,...data.seats.map(s=>s.path)]}
   const zones=Object.entries(data.rooms)
   function zone(x,y){
     for(const [id,[path]] of zones)if(inside(x,y,path))return +id

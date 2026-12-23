@@ -39,7 +39,7 @@ aside{background:#e9ede6;padding:15px 20px;margin-top:13px;font-size:15px}a{colo
 @media print{section{margin:0}.panel{display:none}}@media screen and (max-width:950px){section{width:100%;height:auto;padding:18px}.panel{padding:18px}main,.grid,.stat{display:block}footer{position:static;margin-top:20px}header,footer{gap:15px;font-size:10px}figure{margin:18px 0}h1{font-size:29px}img{height:auto}td,th,.buy td{font-size:12px;padding:6px 3px}.stat div{margin:4px 0}}
 </style><body><div class="panel"><h2>Как меняется свет в квартире</h2><p>Выберите режим. Проценты показывают заданный поток каждой группы. Нулевые группы скрыты.</p><div class="row"></div><div class="stat"></div><div class="manual"></div></div>"""
 out+=page(1,'Мягкий свет у стола и дивана')+'<main>'
-out+=pic('meal','За ужином','Стол сдвинут к окну. Споты К10 направлены на два места. В сцене «Ужин» К10 работает на 40%, линия К6 на 32%.')
+out+=pic('meal','За ужином','Стол на троих. Два спота К10 направлены к окну и к свободному торцу. В сцене «Ужин» К10 работает на 40%, линия К6 на 32%.')
 out+=pic('look','С дивана','Лампа находится в стороне от экрана. В режиме «Кино» выключите её касанием. Остаются свет под тумбой ТВ и ориентиры у пола.')
 out+=pic('dining16','После 20–21 часа','При сне в 23–00 постепенно убавляйте общий свет. При готовке включайте свет клавишами K09 и K10. Для фильма лампа выключена.')
 out+='</main><aside>Виды из 3D-окна показывают расположение приборов. Яркость на картинках условная. В проекте 91 позиция электрики. Точки у зеркала в ванной требуют согласования.</aside>'+end

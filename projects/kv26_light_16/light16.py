@@ -43,6 +43,8 @@ def setup():
 setup()
 if (R/'table-clearance.json').exists():
     for q,saved in zip(o.lights,read('lights.json'),strict=True):
+        if q['code']=='К11':
+            for k in ['origin','rect']:q[k]=saved[k]
         if q['code']=='К10':
             for k in ['origin','target','rect']:q[k]=saved[k]
             for param in ('targetPosX','targetPosY','targetPosZ'):q['params'][param]=saved['params'][param]

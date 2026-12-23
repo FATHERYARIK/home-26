@@ -52,9 +52,9 @@ for key,i,layer,bodies in data:
         shape=list(polygonize(unary_union(edges)))
         if not shape:print('unsliced wall',i)
         walls+=shape or [box(x,y,u,v)]
-    if key in 'Entry16-Tray Bath16-Basket cat-scratcher vanity-chair cat-food cat-water Tray-cat hall-niche office-bookcase V13-Tall V14-Case A12-Cabinet A12-Niche sofa dining dining-chair-north dining-chair-south bed bedside desk office-chair bedroom-desk bedroom-wardrobe vanity hall-coats hall-shoes worktop fridge-unit tower Bath Washer WC-suite Vanity media office-pouf office-media'.split() and (u-x)*(v-y)>.04:
+    if key in 'Entry16-Tray Bath16-Basket cat-scratcher vanity-chair cat-food cat-water Tray-cat hall-niche office-bookcase V13-Tall V14-Case A12-Cabinet A12-Niche sofa dining dining-chair-north dining-chair-south dining-chair-end bed bedside desk office-chair bedroom-desk bedroom-wardrobe vanity hall-coats hall-shoes worktop fridge-unit tower Bath Washer WC-suite Vanity media office-pouf office-media'.split() and (u-x)*(v-y)>.04:
         furniture.setdefault(key,[]).append(box(x,y,u,v))
-    if key not in ('Slab','Window','Door','Wall') and h<0.5 and H>0.06 and u-x>.03 and v-y>.03:
+    if not key.startswith('dining-chair-') and key not in ('Slab','Window','Door','Wall') and h<0.5 and H>0.06 and u-x>.03 and v-y>.03:
         shadow.append([x,y,u,v])
 planWalls=[path(p) for p in parts(unary_union(walls))]
 footprint=unary_union(floor+[Polygon(r[0]) for r in rooms.values()]).buffer(.025,join_style=2).buffer(-.025,join_style=2)
@@ -62,7 +62,13 @@ outline=path(max(parts(footprint),key=lambda p:p.area))
 planFurniture=[path(p) for group in furniture.values() for p in parts(unary_union(group))]
 lights=[[a['room'][-2:],a['origin'],a['rated_lm'],a['scenes'],a['title'],a['code']] for a in json.load(open(project/'lights.json'))]
 points=[[a[0],a[2],a[3],a[4],*map(float,a[5:8]),a[1]]for a in lines('points')[1:]]
-model=dict(rooms=rooms,outline=outline,walls=planWalls,furniture=planFurniture,lights=lights,points=points,modes=lines('controls')[0][4:])
+seats=[]
+for key,target in zip(['dining-chair-north','dining-chair-south','dining-chair-end'],json.load(open(project/'three-check.json'))['seats'],strict=True):
+    init=unary_union(furniture[key]).bounds
+    dest=[n/1000 for n in target]
+    assert all(abs((dest[i+2]-dest[i])-(init[i+2]-init[i]))<.001 for i in range(2))
+    seats.append(dict(key=key,offset=[round(dest[i]-init[i],4) for i in range(2)],path=path(box(*dest))))
+model=dict(seats=seats,rooms=rooms,outline=outline,walls=planWalls,furniture=planFurniture,lights=lights,points=points,modes=lines('controls')[0][4:])
 def dump(obj):return json.dumps(obj,ensure_ascii=False,separators=(',',':'))
 (out/'flat.json').write_text(dump(model))
 (base/'exports/materials16.tmp').write_text(dump([colors,shadow]))
