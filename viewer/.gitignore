@@ -5,3 +5,5 @@ playwright-report/
 test-results/
 .vercel
 .env*
+exports/16.json.gz
+exports/*.tmp

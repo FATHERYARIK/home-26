@@ -1,0 +1,69 @@
+from pathlib import Path
+from PIL import Image,ImageOps
+from shapely.geometry import Polygon,box,LineString
+from shapely.ops import polygonize,unary_union
+import json,gzip,csv
+base=Path(__file__).resolve().parents[1]
+out=base/'release'
+out.mkdir(exist_ok=True)
+project=base.parent/'projects/kv26_light_16'
+data,surfaces,zones=json.load(gzip.open(base/'exports/16.json.gz'))
+def lines(file):
+    return list(csv.reader(open(project/(file+'.csv'),encoding='utf-8-sig'),delimiter=';'))
+def path(poly):
+    return [[round(x,4),round(y,4)]for x,y in list(poly.exterior.coords)[:-1]]
+def parts(p):
+    return [p] if p.geom_type=='Polygon' else list(p.geoms)
+def photo(src,dest,extent):
+    im=Image.open(src).convert('RGB')
+    im.thumbnail((extent,extent),Image.Resampling.LANCZOS)
+    im.save(out/(dest+'.webp'),quality=84,method=5)
+for src in (project/'tour').glob('*.png'):photo(src,src.stem,1760)
+colors={}
+for m in surfaces:
+    tex=m.get('texture',{}).get('name','')
+    if tex.startswith('kv09_'):
+        photo(base.parent/f'projects/kv26_finishes_09/textures/{tex}.jpg',tex,512)
+    else: tex=''
+    colors[m['index']]=['#'+''.join('%02x'%round(m['surfaceColor'][k]*255) for k in ('red','green','blue')),tex]
+rooms={}
+for a in zones:
+    p=Polygon([(pt['x'],pt['y'])for pt in a['polygonOutline']])
+    rooms[a['numberStr'][-2:] or '39']=[path(p),round(p.area,2)]
+walls=[];furniture={};floor=[];shadow=[]
+for key,i,layer,bodies in data:
+    X,Y,Z=zip(*(v for vtx,ps in bodies for v in vtx))
+    x,y,h=[min(t)/10000 for t in (X,Y,Z)]
+    u,v,H=[max(t)/10000 for t in (X,Y,Z)]
+    if key=='Wall':
+        floor.append(box(x,y,u,v))
+        edges=[]
+        for vv,ps in bodies:
+            for m,*p in ps:
+                cut=[]
+                for a,b in zip(p,p[1:]+p[:1]):
+                    ax,ay,az=vv[a];bx,by,bz=vv[b]
+                    if (az<9450)!=(bz<9450):
+                        t=(9450-az)/(bz-az)
+                        cut.append((round(ax+t*(bx-ax)),round(ay+t*(by-ay))))
+                cut.sort()
+                for a,b in zip(cut[::2],cut[1::2]):
+                    if a!=b:edges.append(LineString([(c/1e4,d/1e4) for c,d in (a,b)]))
+        shape=list(polygonize(unary_union(edges)))
+        if not shape:print('unsliced wall',i)
+        walls+=shape or [box(x,y,u,v)]
+    if key in 'Entry16-Tray Bath16-Basket cat-scratcher vanity-chair cat-food cat-water Tray-cat hall-niche office-bookcase V13-Tall V14-Case A12-Cabinet A12-Niche sofa dining dining-chair-north dining-chair-south bed bedside desk office-chair bedroom-desk bedroom-wardrobe vanity hall-coats hall-shoes worktop fridge-unit tower Bath Washer WC-suite Vanity media office-pouf office-media'.split() and (u-x)*(v-y)>.04:
+        furniture.setdefault(key,[]).append(box(x,y,u,v))
+    if key not in ('Slab','Window','Door','Wall') and h<0.5 and H>0.06 and u-x>.03 and v-y>.03:
+        shadow.append([x,y,u,v])
+planWalls=[path(p) for p in parts(unary_union(walls))]
+footprint=unary_union(floor+[Polygon(r[0]) for r in rooms.values()]).buffer(.025,join_style=2).buffer(-.025,join_style=2)
+outline=path(max(parts(footprint),key=lambda p:p.area))
+planFurniture=[path(p) for group in furniture.values() for p in parts(unary_union(group))]
+lights=[[a['room'][-2:],a['origin'],a['rated_lm'],a['scenes'],a['title'],a['code']] for a in json.load(open(project/'lights.json'))]
+points=[[a[0],a[2],a[3],a[4],*map(float,a[5:8]),a[1]]for a in lines('points')[1:]]
+model=dict(rooms=rooms,outline=outline,walls=planWalls,furniture=planFurniture,lights=lights,points=points,modes=lines('controls')[0][4:])
+def dump(obj):return json.dumps(obj,ensure_ascii=False,separators=(',',':'))
+(out/'flat.json').write_text(dump(model))
+(base/'exports/materials16.tmp').write_text(dump([colors,shadow]))
+print('outline',outline,'walls',len(walls),'lights',len(lights))

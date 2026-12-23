@@ -1,0 +1,9 @@
+/before-bath/*.pln
+/before-bath/*.gz
+/before-keys/*.pln
+/before-table/*
+!/before-table/current.json
+!/before-table/lights.json
+/before-review/*
+!/before-review/current.json
+!/before-review/points.csv

@@ -4,3 +4,5 @@ scripts
 playwright-report
 test-results
 tests
+archive
+public
