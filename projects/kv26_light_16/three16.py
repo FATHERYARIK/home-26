@@ -48,15 +48,15 @@ def design():
     B(194.7,3042,2253,.3,12,3,138)
     return {k:v for k,v in qa.groups.items()if k in (*stools,'dining','B15')}
 
-def lights():
+def lights(base=base,oldlights=oldlights,shift=(45.,0,0),targets=((9390,365,751),(9335,1120,751))):
     lamps=deepcopy(oldlights)
     heads={}
     for q in lamps:
-        if q['code']=='К11':step=np.array([45.,0,0])
+        if q['code']=='К11':step=np.array(shift)
         elif q['code']=='К10':
             first=q['origin'][1]<1400
             pivot=np.array([9690.,1190 if first else 1700,2480.])
-            target=[9390,365,751] if first else [9335,1120,751]
+            target=list(targets[0 if first else 1])
             old=np.array(q['origin'])
             turn=rot(old-pivot,np.array(target)-pivot)
             step=(turn-np.eye(3))@(old-pivot)
@@ -72,10 +72,10 @@ def lights():
     assert len(heads)==6
     return lamps,heads
 
-def aim():
-    lamps,heads=lights()
+def aim(base=base,oldlights=oldlights,**options):
+    lamps,heads=lights(base,oldlights,**options)
     edits=[];targets=[]
-    moves=[dict(**element(g),moveVector=xyz([45,0,0]))for g,p in base.items()if p['key']=='L16-К11']
+    moves=[dict(**element(g),moveVector=xyz(options.get('shift',[45,0,0])))for g,p in base.items()if p['key']=='L16-К11']
     for old,new in zip(oldlights,lamps):
         if old['code'] not in ('К10','К11'):continue
         g=old['elementId']['guid']
@@ -100,23 +100,27 @@ def aim():
 def install():
     safe()
     assert not (R/'three-parts.json').exists() and read('current.json')==base
+    replace_groups(design(),replace+markers,'three-parts.json',aim)
+    check()
+
+def replace_groups(groups,archive,filename,adjust):
     native=defaultdict(list)
-    jobs=[(k,build10.payload(p))for k,v in design().items()for p in v]
+    jobs=[(k,build10.payload(p))for k,v in groups.items()for p in v]
     idx=prev.idx()
     with pen():
         for batch in build10.chunks(jobs,16):
             es=c('CreateMorphs',dict(morphsData=[p for k,p in batch]))['elements']
             for (k,_),e in zip(batch,es,strict=True):
                 if 'elementId' in e:native[k].append(e)
-            write('three-parts.json',native)
+            write(filename,native)
             assert all('elementId' in e for e in es),es
             o.check(c('SetDetailsOfElements',dict(elementsWithDetails=[dict(**e,details=dict(layerIndex=idx[prev.n.layers['K' if k=='B15' else 'M']]))for (k,_),e in zip(batch,es)])))
         print('groups',len(c('CreateGroups',dict(elementGroups=[dict(elements=v) for v in native.values()]))['groupGuids']))
         o.switch(['КВ26 • Э06 • Резерв'],False)
-        try:prev.assign([(element(g),'X')for g in replace+markers])
+        try:prev.assign([(element(g),'X')for g in archive])
         finally:set13()
-        aim()
-    check()
+        adjust()
+
 
 def collision(ds,es,others):
     hits=c('GetCollisions',dict(elementsGroup1=es,elementsGroup2=others,settings=dict(performSurfaceCheck=False,surfaceTolerance=.000001,volumeTolerance=.00000002)))['collisions']
@@ -212,6 +216,9 @@ def capture():
         'kitchen':((8370,2250,1450),(10980,2190,1240),91)})
     shots('tour',['climate','desk','kitchen','sofa','look','dining16','tablewall','entry'])
     shots('views',['meal','look','dining16'])
+    capture_seats(d,stools)
+
+def capture_seats(d,stools):
     seats=[(g,stools[p['key']])for g,p in d.items() if p['key'] in stools]
     es=[element(g)for g,_ in seats]
     other=[element(g)for g,p in d.items() if p['key'] not in stools and p['key']!='quartz']

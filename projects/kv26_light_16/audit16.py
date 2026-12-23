@@ -36,13 +36,15 @@ def audit():
  if (R/'panel-audit.json').exists():
     current=read('current.json')
     for e in read('panel-parts.json')['H04']:data[guid(e)]=current[guid(e)]
- if (R/'three-check.json').exists():
+ for step in ('three','square'):
+    if not (R/(step+'-check.json')).exists():continue
     current=read('current.json')
-    rev=read('three-check.json')
+    rev=read(step+'-check.json')
     for g in rev['archived']:data.pop(g,None)
     for g in rev['changed']:data[g]=current[g]
-    for es in read('three-parts.json').values():
-        for e in es:data[guid(e)]=current[guid(e)]
+    for es in read(step+'-parts.json').values():
+        for e in es:
+            if guid(e) in current:data[guid(e)]=current[guid(e)]
  write('current.json',data)
  hits=c('GetCollisions',dict(elementsGroup1=new,elementsGroup2=[element(g)for g in orig if g in data],settings=dict(performSurfaceCheck=False,surfaceTolerance=.000001,volumeTolerance=.00000002)))['collisions']
  pairs=[[(data[g]['key'],data[g]['i'])for g in [p['elementId1']['guid'],p['elementId2']['guid']]]for p in hits]

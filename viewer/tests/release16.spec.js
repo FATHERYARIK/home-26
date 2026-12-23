@@ -45,31 +45,39 @@ test('Прихожая • открытая ключница у двери',asyn
 })
 
 
-test('Стол у окна • траектория обхода и три места',async({page,request})=>{
+test('Квадратный стол • траектория обхода и три места',async({page,request})=>{
  const {makePlan}=await import('../src/navigation16.js')
  const data=await (await request.get('/flat.json')).json()
  const nav=makePlan(data)
- const meal=makePlan(data,true)
+ const meal=makePlan(data,3)
+ const pair=makePlan(data,2)
+ expect(pair.valid(9.845,1.675)).toBe(true)
+ expect(pair.valid(9.25,1.015)).toBe(false)
+ expect(pair.valid(9.25,2.335)).toBe(false)
  expect(data.seats).toHaveLength(3)
- for(const [x,y] of [[9.835,.355],[8.8,1.02],[9.335,1.72]]){
+ for(const [x,y] of [[9.25,1.015],[9.25,2.335],[9.845,1.675]]){
    expect(nav.valid(x,y)).toBe(true)
    expect(meal.valid(x,y)).toBe(false)
  }
- expect(meal.valid(9.77,2.65)).toBe(true)
- expect(nav.valid(9.77,2.65)).toBe(true)
- expect(nav.valid(9.29,1.7)).toBe(true)
- expect(nav.valid(9.29,.42)).toBe(false)
- expect(nav.move(9.29,1.7,0,-1)[1]).toBeGreaterThan(1.48)
- expect(data.lights.find(a=>a[5]==='К11')[1]).toEqual([9335,650,890])
+ expect(meal.valid(10.22,1.93)).toBe(true)
+ expect(nav.valid(10.22,1.93)).toBe(true)
+ expect(nav.valid(9.29,2.4)).toBe(true)
+ expect(nav.valid(9.29,1.675)).toBe(false)
+ expect(nav.move(9.29,2.4,0,-1)[1]).toBeGreaterThan(2.1)
+ expect(data.lights.find(a=>a[5]==='К11')[1]).toEqual([9030,1675,890])
+ expect(nav.valid(9.29,.42)).toBe(true)
+ for(const [x,y]of [[8.77,1.26],[9.60,1.26],[8.77,2.09],[9.60,2.09]])expect(nav.valid(x,y)).toBe(false)
  await page.goto('/#view=model&room=33&angle=table',{waitUntil:'networkidle'})
  await page.locator('canvas').waitFor()
  await page.locator('#load').waitFor({state:'hidden'})
- await expect(page.locator('#locator')).toHaveAttribute('transform',/9.77 -2.65/)
+ await expect(page.locator('#locator')).toHaveAttribute('transform',/10.22 -1.93/)
  for(const [name,width,height] of [['tabledesk',1380,900],['tablephone',390,844]]){
    await page.setViewportSize({width,height})
    await page.waitForTimeout(450)
    await page.screenshot({path:'/tmp/kv16-'+name+'.png'})
  }
+ await page.selectOption('#mealView','pair')
+ await expect(page).toHaveURL(/angle=pair/)
  await page.selectOption('#mealView','tucked')
  await expect(page).toHaveURL(/angle=tucked/)
  await page.selectOption('#mealView','table')

@@ -62,7 +62,7 @@ function trace(c,path){
   c.closePath()
 }
 export async function makeFlat(parent,data,{stop,enter,changeRoom,home}){
-  const regularPlan=makePlan(data),mealPlan=makePlan(data,true)
+  const regularPlan=makePlan(data),pairPlan=makePlan(data,2),mealPlan=makePlan(data,3)
   let plan=regularPlan
   const seats=data.seats.map(()=>new T.Group())
   const indicator=parent.querySelector('#locator')
@@ -216,21 +216,21 @@ export async function makeFlat(parent,data,{stop,enter,changeRoom,home}){
     camera.rotation.set(pitch,yaw,0)
     draw()
   }
-  function setSeats(meal){
-    plan=meal?mealPlan:regularPlan
+  function setSeats(count){
+    plan=count===3?mealPlan:count===2?pairPlan:regularPlan
     seats.forEach((group,i)=>{
       const [x,y]=data.seats[i].offset
-      group.position.set(meal?x:0,0,meal?-y:0)
+      group.position.set(i<count?x:0,0,i<count?-y:0)
     })
     renderer.shadowMap.needsUpdate=true
   }
   function reset(entry=false){
     clearInput()
-    setSeats(room===33&&entry==='table')
+    setSeats(room===33&&entry==='table'?3:room===33&&entry==='pair'?2:0)
     zoom=1
     camera.near=room?.03:.095
     if(room){
-      const origin=entry==='table'||entry==='tucked'?[9770,2650,1790,9290,730,520]:
+      const origin=['table','pair','tucked'].includes(entry)?[10220,1930,1900,9190,1675,630]:
         entry==='climate'?[2200,2040,1450,0,2770,1620]:
         entry==='panel'?[10100,7840,1510,11070,8140,1490]:
         entry==='keys'?[10530,7830,1420,11030,8110,995]:
@@ -309,7 +309,7 @@ export async function makeFlat(parent,data,{stop,enter,changeRoom,home}){
       camera.position.set(x,camera.position.y,-y)
       const id=plan.zone(x,y)
       if(id&&id!==room){
-        if(plan===mealPlan)setSeats(false)
+        if(plan!==regularPlan)setSeats(0)
         room=id;changeRoom(id)
       }
       updateDoors()

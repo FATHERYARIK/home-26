@@ -26,7 +26,7 @@ const list=[
  [32,'Прихожая','door',10.07,6.07],[38,'Ванная','bath',7.75,6.77],[37,'Уборная','drop',5.66,6.68],
  [36,'Постирочная','machine',3.97,5.56],[39,'Балкон','balcony',3.45,-1.18]]
 const shots=[
- [33,'kitchen','Кухонный гарнитур'],[33,'dining16','Обеденная зона'],[33,'tablewall','Торец у стены'],[33,'three','Стол на троих'],[33,'sofa','Гостиная'],[33,'look','Вид на телевизор'],[33,'charging','Зарядка у шезлонга'],
+ [33,'kitchen','Кухонный гарнитур'],[33,'dining16','Обеденная зона'],[33,'tablewall','От окна к дивану'],[33,'three','Стол на троих'],[33,'sofa','Гостиная'],[33,'look','Телевизор с дивана'],[33,'lowview','У подлокотника полулёжа'],[33,'charging','Зарядка у шезлонга'],
  [35,'bed','Спальня'],[35,'climate','Кондиционер'],[35,'bedside','Изголовье'],[35,'vanity','Туалетный столик'],
  [34,'desk','Кабинет'],[34,'work16','Рабочий стол'],[34,'coffee','Кофейный уголок'],
  [32,'entry','Входная зона'],[32,'arrival','У входной двери'],[32,'keys','Ключница'],[32,'panel','Квартирный электрощит'],[32,'hall','Прихожая'],[32,'front14','Встроенные полки'],[32,'hooks','Вешалка'],
@@ -47,7 +47,7 @@ function readLink(){
  entry=params.get('view')==='walk'
  if(entry)room=32
  angle=params.get('angle')
- corner=view==='model'&&({32:['keys','panel'],33:['boiler','table','tucked'],35:['climate'],38:['basket','care','daily']}[room]?.includes(angle)??false)
+ corner=view==='model'&&({32:['keys','panel'],33:['boiler','pair','table','tucked'],35:['climate'],38:['basket','care','daily']}[room]?.includes(angle)??false)
  if(corner)entry=angle
  if(failed&&view==='model')view='plan'
 }

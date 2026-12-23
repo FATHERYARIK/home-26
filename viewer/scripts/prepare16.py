@@ -63,7 +63,7 @@ planFurniture=[path(p) for group in furniture.values() for p in parts(unary_unio
 lights=[[a['room'][-2:],a['origin'],a['rated_lm'],a['scenes'],a['title'],a['code']] for a in json.load(open(project/'lights.json'))]
 points=[[a[0],a[2],a[3],a[4],*map(float,a[5:8]),a[1]]for a in lines('points')[1:]]
 seats=[]
-for key,target in zip(['dining-chair-north','dining-chair-south','dining-chair-end'],json.load(open(project/'three-check.json'))['seats'],strict=True):
+for key,target in zip(['dining-chair-north','dining-chair-south','dining-chair-end'],json.load(open(project/'square-check.json'))['seats'],strict=True):
     init=unary_union(furniture[key]).bounds
     dest=[n/1000 for n in target]
     assert all(abs((dest[i+2]-dest[i])-(init[i+2]-init[i]))<.001 for i in range(2))

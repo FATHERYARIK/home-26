@@ -19,3 +19,7 @@
 !/before-three/points.csv
 !/before-three/services.csv
 !/before-three/table-clearance.json
+
+/before-square/*
+!/before-square/current.json
+!/before-square/lights.json

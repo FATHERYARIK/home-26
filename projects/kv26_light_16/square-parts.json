@@ -1,0 +1,145 @@
+{
+ "dining": [
+  {
+   "elementId": {
+    "guid": "D41D913F-1BFC-2847-B75E-D1F25A420201"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3336692B-70E6-AA43-B154-8333E53FB8DD"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "32FF7381-0D0E-E842-8403-331C32E0E5EF"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3E5B60BA-448A-E643-8ED5-63774D6DE13A"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "FE8058D2-6C53-094E-BF7E-21F3F50CA239"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "65B5306B-55A8-224F-9FFC-B286DE33D1AE"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "37595876-DF70-5645-99B2-0D148287F11D"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "3022841B-FEB3-5247-A650-91825990428E"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "C1494110-501E-DB4F-9625-9B9F0ED43558"
+   }
+  }
+ ],
+ "dining-chair-north": [
+  {
+   "elementId": {
+    "guid": "92661F20-EDD6-F248-BBCF-71542273FB87"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "CBB11218-9C36-2448-A73F-5DA5A756EB46"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "B28EBAAC-8870-8049-8EDF-55EF0E43E83C"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "EF1A9301-256B-A54F-8A17-ACAAE3460944"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "35B36D8D-6666-5C49-B026-1A125DC1E703"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "4C494509-1892-8648-B4E1-43AA36D05B97"
+   }
+  }
+ ],
+ "dining-chair-south": [
+  {
+   "elementId": {
+    "guid": "EB680C46-CBAD-2E44-A0FA-057D0BE92609"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "631FF74C-EBF7-824B-BD5C-125763C574BB"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "0601BE63-D90A-114E-9A4F-6BA431A94C9F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E124741D-C27C-534B-8246-4B75E20E9F26"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "AFC5E492-58FA-FB42-A307-5E179683B9F1"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "209AC7CC-340F-CC40-9A19-4D9C173F3816"
+   }
+  }
+ ],
+ "dining-chair-end": [
+  {
+   "elementId": {
+    "guid": "7387115C-EDF2-394C-8EA1-4F678AA57936"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "E5385C81-DEFD-3A48-8BFF-2320116FF498"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "9C95EDEF-A746-1F4B-B0F1-A03D9414D25F"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "F3767BEA-891C-864A-BB3D-093C27AC8AB5"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "2B23A4AB-AAE7-6044-9036-C753D7EDEC90"
+   }
+  },
+  {
+   "elementId": {
+    "guid": "D4E98737-AE4F-1B4D-B6F6-B69E17CBF15C"
+   }
+  }
+ ]
+}
