@@ -140,5 +140,5 @@ test('Точки по высоте и защита от прохода скво�
  expect(codes.has('K13')).toBe(false)
  for(const code of ['K11','K12','K20','K21','K22','K23'])expect(codes.get(code)[6]).toBe(955)
  expect(codes.get('K20').slice(4,6)).toEqual([9140,0])
- expect(data.points.filter(p=>p[3]==='Согласовать')).toHaveLength(26)
+ expect(data.points.filter(p=>p[3]==='Согласовать')).toHaveLength(28)
 })

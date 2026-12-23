@@ -10,7 +10,7 @@ test('Публичная версия квартиры',async({page,request})=>{
  await page.goto('/?test=1#view=plan&point=K22')
  await expect(page.locator('#point option:checked')).toContainText('K22')
  await expect(page.locator('#point')).toContainText('955 мм')
- await expect(page.locator('#drawing circle')).toHaveCount(89)
+ await expect(page.locator('#drawing circle')).toHaveCount(91)
  await page.setViewportSize({width:390,height:844})
  await page.goto('/?test=2#view=model&room=34&light='+encodeURIComponent('Вечер'))
  await expect(page.locator('canvas')).toBeVisible({timeout:15000})

@@ -7,3 +7,6 @@
 /before-review/*
 !/before-review/current.json
 !/before-review/points.csv
+/before-care/*
+!/before-care/current.json
+!/before-care/points.csv

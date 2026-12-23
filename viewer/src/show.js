@@ -30,7 +30,7 @@ const shots=[
  [35,'bed','Спальня'],[35,'bedside','Изголовье'],[35,'vanity','Туалетный столик'],
  [34,'desk','Кабинет'],[34,'work16','Рабочий стол'],[34,'coffee','Кофейный уголок'],
  [32,'entry','Входная зона'],[32,'arrival','У входной двери'],[32,'keys','Ключница'],[32,'hall','Прихожая'],[32,'front14','Встроенные полки'],[32,'hooks','Вешалка'],
- [38,'tub','Ванная'],[38,'basket','Полотенца и бельё'],[38,'wash','Умывальник'],[37,'wc','Уборная'],[36,'laundry','Постирочная'],
+ [38,'tub','Ванная'],[38,'basket','Полотенца и бельё'],[38,'wash','Умывальник'],[38,'care','Фен и зарядная станция'],[38,'daily','Уход у раковины'],[37,'wc','Уборная'],[36,'laundry','Постирочная'],
  [39,'bal_out','Фасад'],[39,'balcony','Вид с балкона']]
 
 const data=await fetch('/flat.json').then(r=>r.json())
@@ -47,7 +47,7 @@ function readLink(){
  entry=params.get('view')==='walk'
  if(entry)room=32
  angle=params.get('angle')
- corner=view==='model'&&({32:['keys'],33:['boiler','table'],38:['basket']}[room]?.includes(angle)??false)
+ corner=view==='model'&&({32:['keys'],33:['boiler','table'],38:['basket','care','daily']}[room]?.includes(angle)??false)
  if(corner)entry=angle
  if(failed&&view==='model')view='plan'
 }
@@ -116,7 +116,18 @@ async function load(){
     console.error(error);failed=true;view='plan';render();popup('3D недоступно в этом браузере. Открыт план квартиры.')
   }
 }
+$('#bathView').onchange=e=>{
+  angle=e.target.value
+  saved=null
+  corner=!!angle
+  entry=angle
+  e.target.blur()
+  render()
+}
 function reflectRoom(){
+  $('#bathTools').hidden=room!==38
+  $('#bathView').value=room===38&&corner?angle:''
+  $('#bathTools span').textContent=$('#bathView').selectedOptions[0].textContent
   for(const el of document.querySelectorAll('[data-jump]'))el.classList.toggle('here',+el.dataset.jump===room)
   $('#room').value=room
   $('#roomSelect span').textContent=list.find(r=>r[0]===room)[1]
@@ -190,6 +201,12 @@ function plan(){
     }
     const [code,title,desc,status,,,height,place]=selected
     $('#point').innerHTML='<select aria-label="Электрическая точка"></select><div>'+place+' · '+desc+' · '+height+' мм</div><button id="back">←</button> '+(point+1)+' / '+count+' <button id="forward">→</button> '+(status==='Согласовать'?'<strong>Согласовать</strong>':status)
+    if(['A05','A07','A08'].includes(code)){
+      const note=document.createElement('div')
+      note.className='bathNote'
+      note.textContent='Эскиз. Зоны, защиту и место подключения проверяет электрик.'
+      $('#point').append(note)
+    }
     const input=$('#point select')
     data.points.forEach(([code,title],i)=>input.add(new Option(code+' · '+title,i)))
     input.value=point
@@ -247,6 +264,6 @@ if(!document.fullscreenEnabled)$('#expand').hidden=true
 $('#expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 $('#out').onclick=()=>flat?.magnify(.82)
 $('#in').onclick=()=>flat?.magnify(1.22)
-$('#reset').onclick=()=>{stop();saved=null;corner=false;sync();flat?.reset()}
+$('#reset').onclick=()=>{stop();saved=null;corner=false;reflectRoom();sync();flat?.reset()}
 $('#spin').onclick=()=>{spin=!spin;flat?.rotate(spin);$('#spin').classList.toggle('active',spin)}
 render()

@@ -28,6 +28,11 @@ def audit():
     review=read('review.json')
     for g in review['archived']:data.pop(g,None)
     data.update(review['updated'])
+ if (R/'care-audit.json').exists():
+    current=read('current.json')
+    for g in read('care-audit.json')['archived']:data.pop(g,None)
+    for es in read('care-parts.json').values():
+        for e in es:data[guid(e)]=current[guid(e)]
  write('current.json',data)
  hits=c('GetCollisions',dict(elementsGroup1=new,elementsGroup2=[element(g)for g in orig if g in data],settings=dict(performSurfaceCheck=False,surfaceTolerance=.000001,volumeTolerance=.00000002)))['collisions']
  pairs=[[(data[g]['key'],data[g]['i'])for g in [p['elementId1']['guid'],p['elementId2']['guid']]]for p in hits]

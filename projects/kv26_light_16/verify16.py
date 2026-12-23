@@ -9,13 +9,14 @@ def verify():
     web=json.loads((R.parent.parent/'viewer/release/flat.json').read_text())
     with (R/'points.csv').open(encoding='utf-8-sig') as f:
         rows=list(csv.reader(f,delimiter=';'))[1:]
-    assert len(rows)==len(web['points'])==len(set(r[0] for r in rows))==89
+    assert len(rows)==len(web['points'])==len(set(r[0] for r in rows))==91
     assert len(web['rooms'])==8 and len(web['modes'])==14 and len(web['lights'])==64
     es=[element(row[-1])for row in rows]
     for row,point,b in zip(rows,web['points'],geom(es),strict=True):
         code=row[0]
         coords=np.array(row[5:8],float)
-        assert (row[4]=='Согласовать')==(row[-1] not in d),code
+        assert (row[4]=='Согласовать')==(row[-1] not in d or code in {'A05','A07','A08'}),code
+        if code in {'A05','A07','A08'}:assert d[row[-1]]['key']==code and row[7]=='955'
         assert code==point[0] and row[4]==point[3] and np.allclose(coords,point[4:7]),code
         a=np.array([[v[k] for k in 'xyz']for body in b['bodies']for v in body['vertices']])*1000
         centre=(a.max(0)+a.min(0))/2
