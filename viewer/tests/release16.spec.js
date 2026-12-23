@@ -67,3 +67,30 @@ test('Стол у окна • траектория обхода и два ме�
  await expect(page.locator('#photo')).toHaveAttribute('src','/twoseats.webp')
  await expect.poll(()=>page.locator('#photo').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)
 })
+
+test('Щит над ключницей в прихожей и связь с H04',async({page,request})=>{
+ const data=await (await request.get('/flat.json')).json()
+ expect(data.points.filter(p=>p[0]==='H04')).toHaveLength(1)
+ expect(data.points.find(p=>p[0]==='H04').slice(3,7)).toEqual(['Согласовать',11150,8250,1610])
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ await page.goto('/#view=plan&point=H04')
+ await page.locator('#point a').click()
+ await page.locator('canvas').waitFor()
+ await page.locator('#load').waitFor({state:'hidden'})
+ await expect(page.locator('#entryView')).toHaveValue('panel')
+ await expect(page.locator('#locator')).toHaveAttribute('transform',/10.1 -7.84/)
+ for(const [width,height]of [[1380,920],[390,844]]){
+   await page.setViewportSize({width,height})
+   await page.waitForTimeout(470)
+   await page.screenshot({path:'/tmp/kv16-panel'+width+'.png'})
+ }
+ await page.selectOption('#entryView','keys')
+ await expect(page).toHaveURL(/angle=keys/)
+ await page.selectOption('#entryView','panel')
+ await expect(page).toHaveURL(/angle=panel/)
+ await page.goto('/#view=tour&room=32&photo=panel')
+ await expect(page.locator('#photo')).toHaveAttribute('src','/panel.webp')
+ await expect.poll(()=>page.locator('#photo').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)
+ expect(errors).toEqual([])
+})

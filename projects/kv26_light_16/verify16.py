@@ -15,7 +15,10 @@ def verify():
     for row,point,b in zip(rows,web['points'],geom(es),strict=True):
         code=row[0]
         coords=np.array(row[5:8],float)
-        assert (row[4]=='Согласовать')==(row[-1] not in d or code in {'A05','A07','A08'}),code
+        assert (row[4]=='Согласовать')==(row[-1] not in d or code in {'A05','A07','A08','H04'}),code
+        if code=='H04':
+            assert d[row[-1]]['key']=='H04' and coords.tolist()==[11150,8250,1610]
+            assert read('panel-audit.json')['keyTray']==352
         if code in {'A05','A07','A08'}:assert d[row[-1]]['key']==code and row[7]=='955'
         assert code==point[0] and row[4]==point[3] and np.allclose(coords,point[4:7]),code
         a=np.array([[v[k] for k in 'xyz']for body in b['bodies']for v in body['vertices']])*1000

@@ -219,6 +219,7 @@ export async function makeFlat(parent,data,{stop,enter,changeRoom}){
     camera.near=room?.03:.095
     if(room){
       const origin=entry==='table'?[9930,2060,1520,9080,505,790]:
+        entry==='panel'?[10100,7840,1510,11070,8140,1490]:
         entry==='keys'?[10530,7830,1420,11030,8110,995]:
         entry==='care'?[7350,6760,1420,6620,6020,1190]:
         entry==='daily'?[7220,6810,1240,6570,7150,925]:

@@ -10,3 +10,6 @@
 /before-care/*
 !/before-care/current.json
 !/before-care/points.csv
+/before-panel/*
+!/before-panel/current.json
+!/before-panel/points.csv

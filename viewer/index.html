@@ -25,7 +25,10 @@
 <section id="stage" aria-label="Квартира">
 <div id="roomSelect"><span></span><select id="room" aria-label="Помещение"></select></div>
 <div id="model"><div class="tools"><label class="pill" data-icon="sun"><span id="scenario">День</span><select id="light" aria-label="Сценарий освещения"></select></label></div>
-<label id="bathTools" class="pill" hidden><span>Умывальник</span><select id="bathView" aria-label="Ракурс ванной">
+<label id="entryTools" class="pill angles" hidden><span>Общий вид</span><select id="entryView" aria-label="Ракурс прихожей">
+<option value="">Общий вид</option><option value="panel">Электрощит</option><option value="keys">Ключница</option>
+</select></label>
+<label id="bathTools" class="pill angles" hidden><span>Умывальник</span><select id="bathView" aria-label="Ракурс ванной">
 <option value="">Умывальник</option><option value="care">Фен и бритва</option><option value="daily">Уход</option><option value="basket">Полотенца</option>
 </select></label>
 <div id="load">Загружаем модель…</div>

@@ -29,7 +29,7 @@ const shots=[
  [33,'kitchen','Кухонный гарнитур'],[33,'dining16','Обеденная зона'],[33,'tablewall','Торец у стены'],[33,'twoseats','Стол на двоих'],[33,'sofa','Гостиная'],[33,'look','Вид на телевизор'],[33,'charging','Зарядка у шезлонга'],
  [35,'bed','Спальня'],[35,'bedside','Изголовье'],[35,'vanity','Туалетный столик'],
  [34,'desk','Кабинет'],[34,'work16','Рабочий стол'],[34,'coffee','Кофейный уголок'],
- [32,'entry','Входная зона'],[32,'arrival','У входной двери'],[32,'keys','Ключница'],[32,'hall','Прихожая'],[32,'front14','Встроенные полки'],[32,'hooks','Вешалка'],
+ [32,'entry','Входная зона'],[32,'arrival','У входной двери'],[32,'keys','Ключница'],[32,'panel','Квартирный электрощит'],[32,'hall','Прихожая'],[32,'front14','Встроенные полки'],[32,'hooks','Вешалка'],
  [38,'tub','Ванная'],[38,'basket','Полотенца и бельё'],[38,'wash','Умывальник'],[38,'care','Фен и зарядная станция'],[38,'daily','Уход у раковины'],[37,'wc','Уборная'],[36,'laundry','Постирочная'],
  [39,'bal_out','Фасад'],[39,'balcony','Вид с балкона']]
 
@@ -47,7 +47,7 @@ function readLink(){
  entry=params.get('view')==='walk'
  if(entry)room=32
  angle=params.get('angle')
- corner=view==='model'&&({32:['keys'],33:['boiler','table'],38:['basket','care','daily']}[room]?.includes(angle)??false)
+ corner=view==='model'&&({32:['keys','panel'],33:['boiler','table'],38:['basket','care','daily']}[room]?.includes(angle)??false)
  if(corner)entry=angle
  if(failed&&view==='model')view='plan'
 }
@@ -116,7 +116,7 @@ async function load(){
     console.error(error);failed=true;view='plan';render();popup('3D недоступно в этом браузере. Открыт план квартиры.')
   }
 }
-$('#bathView').onchange=e=>{
+for(const select of document.querySelectorAll('.angles select'))select.onchange=e=>{
   angle=e.target.value
   saved=null
   corner=!!angle
@@ -125,9 +125,12 @@ $('#bathView').onchange=e=>{
   render()
 }
 function reflectRoom(){
-  $('#bathTools').hidden=room!==38
-  $('#bathView').value=room===38&&corner?angle:''
-  $('#bathTools span').textContent=$('#bathView').selectedOptions[0].textContent
+  for(const [id,name] of [[38,'bath'],[32,'entry']]){
+    const tools=$('#'+name+'Tools'),select=$('#'+name+'View')
+    tools.hidden=room!==id
+    select.value=room===id&&corner?angle:''
+    tools.querySelector('span').textContent=select.selectedOptions[0].textContent
+  }
   for(const el of document.querySelectorAll('[data-jump]'))el.classList.toggle('here',+el.dataset.jump===room)
   $('#room').value=room
   $('#roomSelect span').textContent=list.find(r=>r[0]===room)[1]
@@ -206,6 +209,13 @@ function plan(){
       note.className='bathNote'
       note.textContent='Эскиз. Зоны, защиту и место подключения проверяет электрик.'
       $('#point').append(note)
+    }
+    if(code==='H04'){
+      const link=document.createElement('a')
+      link.href='#view=model&room=32&angle=panel'
+      link.textContent='Посмотреть щит над ключницей в 3D'
+      link.style.display='block'
+      $('#point').append(link)
     }
     const input=$('#point select')
     data.points.forEach(([code,title],i)=>input.add(new Option(code+' · '+title,i)))
