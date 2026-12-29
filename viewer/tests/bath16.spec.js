@@ -19,8 +19,7 @@ test('Ванная • вид от двери, корзина и крючки',a
    await page.screenshot({path:'/tmp/kv16-'+n+'.png'})
  }
  await page.goto('/?photo=1#view=tour&room=38&photo=basket')
- await expect(page.locator('#photo')).toHaveAttribute('src','/basket.webp')
- await expect.poll(()=>page.locator('#photo').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)
+ await expect(page).toHaveURL(/#view=model&room=38&angle=basket$/)
  expect(errors).toEqual([])
 })
 
@@ -51,8 +50,6 @@ test('Уход у раковины, станция и отдельное пит�
  await expect(page.locator('.bathNote')).toContainText('электрик')
  await expect(page.locator('#point option:checked')).toContainText('бритвы')
  await page.goto('/#view=tour&room=38&photo=care')
- await expect(page.locator('#photo')).toHaveAttribute('src','/care.webp')
- await page.click('#next')
- await expect(page.locator('#photo')).toHaveAttribute('src','/daily.webp')
+ await expect(page).toHaveURL(/#view=model&room=38&angle=care$/)
  expect(errors).toEqual([])
 })

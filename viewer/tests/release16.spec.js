@@ -3,10 +3,11 @@ test('Публичная версия квартиры',async({page,request})=>{
  const errors=[]
  page.on('pageerror',err=>errors.push(err.message))
  await page.goto('/#view=tour&room=33&photo=sofa')
- await expect(page.locator('#photo')).toHaveAttribute('src','/sofa.webp')
- await expect.poll(()=>page.locator('#photo').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)
- await page.click('#next')
- await expect(page).toHaveURL(/photo=look/)
+ await expect(page).toHaveURL(/#view=model&room=33$/)
+ await expect(page.locator('nav button')).toHaveText(['3D-обзор','План','Чертежи'])
+ await expect(page.locator('#tour')).toHaveCount(0)
+ await page.goto('/#view=tour&photo=desk')
+ await expect(page).toHaveURL(/#view=model&room=34$/)
  await page.goto('/?test=1#view=plan&point=K22')
  await expect(page.locator('#point option:checked')).toContainText('K22')
  await expect(page.locator('#point')).toContainText('955 мм')
@@ -37,10 +38,7 @@ test('Прихожая • открытая ключница у двери',asyn
    await page.screenshot({path:'/tmp/kv16-'+name+'.png'})
  }
  await page.goto('/?gallery=1#view=tour&room=32&photo=keys')
- await expect(page.locator('#photo')).toHaveAttribute('src','/keys.webp')
- await expect.poll(()=>page.locator('#photo').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)
- await page.click('#prev')
- await expect(page.locator('#photo')).toHaveAttribute('src','/arrival.webp')
+ await expect(page).toHaveURL(/#view=model&room=32&angle=keys$/)
  expect(errors).toEqual([])
 })
 
@@ -86,8 +84,7 @@ test('Квадратный стол • траектория обхода и т�
  await expect(page.locator('#mealView')).toHaveValue('')
  await expect(page).not.toHaveURL(/angle=/)
  await page.goto('/?seats=1#view=tour&room=33&photo=three')
- await expect(page.locator('#photo')).toHaveAttribute('src','/three.webp')
- await expect.poll(()=>page.locator('#photo').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)
+ await expect(page).toHaveURL(/#view=model&room=33&angle=table$/)
 })
 
 test('Щит над ключницей в прихожей и связь с H04',async({page,request})=>{
@@ -112,8 +109,7 @@ test('Щит над ключницей в прихожей и связь с H04'
  await page.selectOption('#entryView','panel')
  await expect(page).toHaveURL(/angle=panel/)
  await page.goto('/#view=tour&room=32&photo=panel')
- await expect(page.locator('#photo')).toHaveAttribute('src','/panel.webp')
- await expect.poll(()=>page.locator('#photo').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)
+ await expect(page).toHaveURL(/#view=model&room=32&angle=panel$/)
  expect(errors).toEqual([])
 })
 
@@ -136,7 +132,6 @@ test('Спальня • B15 у бокового окна',async({page,request})
    await page.screenshot({path:'/tmp/kv16-climate'+width+'.png'})
  }
  await page.goto('/#view=tour&room=35&photo=climate')
- await expect(page.locator('#photo')).toHaveAttribute('src','/climate.webp')
- await expect.poll(()=>page.locator('#photo').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0)
+ await expect(page).toHaveURL(/#view=model&room=35&angle=climate$/)
  expect(errors).toEqual([])
 })

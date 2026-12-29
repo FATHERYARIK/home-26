@@ -7,7 +7,6 @@ const icons={
  download:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',
  box:'M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10M8 4l9 5',
  plan:'M3 3h18v18H3ZM10 3v6m0 4v8m0-9h5m3 0h3M3 9h3',
- image:'M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M16 8h.5v.5H16Z',
  share:'M9 8H5v13h14V8h-4M12 14V2M8 6l4-4 4 4',
  expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',
  sun:'M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
@@ -29,26 +28,31 @@ const list=[
  [0,'Вся квартира','home'],[33,'Кухня-гостиная','sofa',9.11,2.2],[35,'Спальня','bed',2.27,2.38],[34,'Кабинет','screen',6.12,2.28],
  [32,'Прихожая','door',10.07,6.07],[38,'Ванная','bath',7.75,6.77],[37,'Уборная','drop',5.66,6.68],
  [36,'Постирочная','machine',3.97,5.56],[39,'Балкон','balcony',3.45,-1.18]]
-const shots=[
- [33,'kitchen','Кухонный гарнитур'],[33,'dining16','Обеденная зона'],[33,'tablewall','От окна к дивану'],[33,'three','Стол на троих'],[33,'sofa','Гостиная'],[33,'look','Телевизор с дивана'],[33,'lowview','У подлокотника полулёжа'],[33,'charging','Зарядка у шезлонга'],
- [35,'bed','Спальня'],[35,'climate','Кондиционер'],[35,'bedside','Изголовье'],[35,'vanity','Туалетный столик'],
- [34,'desk','Кабинет'],[34,'work16','Рабочий стол'],[34,'coffee','Кофейный уголок'],
- [32,'entry','Входная зона'],[32,'arrival','У входной двери'],[32,'keys','Ключница'],[32,'panel','Квартирный электрощит'],[32,'hall','Прихожая'],[32,'front14','Встроенные полки'],[32,'hooks','Вешалка'],
- [38,'tub','Ванная'],[38,'basket','Полотенца и бельё'],[38,'wash','Умывальник'],[38,'care','Фен и зарядная станция'],[38,'daily','Уход у раковины'],[37,'wc','Уборная'],[36,'laundry','Постирочная'],
- [39,'bal_out','Фасад'],[39,'balcony','Вид с балкона']]
-
 const data=await fetch('/flat.json').then(r=>r.json())
-let view,room,mode,shot,electric,point,entry,angle,corner,saved
+let view,room,mode,electric,point,entry,angle,corner,saved
 const tech=technical(data,list,sync)
 let flat,spin=false,loading=false,failed=false
 function readLink(){
  const params=new URLSearchParams(location.hash.slice(1))
+ // Старые ссылки на снимки открывают соответствующее помещение в 3D.
+ if(params.get('view')==='tour'){
+   const photo=params.get('photo')
+   const rooms={
+     32:['entry','arrival','keys','panel','hall','front14','hooks'],
+     33:['kitchen','dining16','tablewall','three','twoseats','sofa','look','lowview','charging'],
+     34:['desk','work16','coffee'],35:['bed','climate','bedside','vanity'],
+     36:['laundry'],37:['wc'],38:['tub','basket','wash','care','daily'],39:['bal_out','balcony']
+   }
+   const id=Object.keys(rooms).find(key=>rooms[key].includes(photo))
+   params.set('view','model')
+   if(id&&!params.has('room'))params.set('room',id)
+   if(id)params.set('angle',({three:'table',twoseats:'pair',tablewall:'tucked',dining16:'tucked'})[photo]||photo)
+ }
  saved=params.get('pose')
  tech.read(params)
- view=['model','plan','tour','tech'].includes(params.get('view'))?params.get('view'):'model'
+ view=['model','plan','tech'].includes(params.get('view'))?params.get('view'):'model'
  room=list.find(l=>l[0]===+params.get('room'))?.[0]||0
  mode=data.modes.indexOf(params.get('light'));if(mode<0)mode=0
- shot=Math.max(0,shots.findIndex(s=>s[1]===(params.get('photo')==='twoseats'?'three':params.get('photo'))))
  electric=params.has('point'),point=Math.max(0,data.points.findIndex(p=>p[0]===params.get('point')))
  entry=params.get('view')==='walk'
  if(entry)room=32
@@ -84,7 +88,6 @@ function selectRoom(id,fromEntrance=false){
   corner=false
   entry=fromEntrance
   room=id
-  shot=room?shots.findIndex(s=>s[0]===room):0
   if(electric&&room){
     const match=data.points.findIndex(p=>({33:'Кухня и гостиная',36:'Коридор и стирка'}[id]||list.find(l=>l[0]===id)[1])===p[7])
     if(match>=0)point=match
@@ -99,7 +102,6 @@ function sync(){
   if(view==='model'&&mode)p.set('light',data.modes[mode])
   if(view==='plan'&&electric)p.set('point',data.points[point][0])
   if(view==='tech')tech.params(p)
-  if(view==='tour')p.set('photo',shots[shot][1])
   history.replaceState(null,'','#'+p)
 }
 function stop(){spin=false;flat?.rotate(false);$('#spin').classList.remove('active')}
@@ -112,7 +114,6 @@ async function load(){
     flat=await makeFlat($('#model'),data,{stop,enter:selectRoom,home:resetView,changeRoom(id){
       saved=null;corner=false
       room=id
-      shot=shots.findIndex(s=>s[0]===room)
       reflectRoom()
       sync()
     }})
@@ -171,26 +172,8 @@ function render(){
   }else if(view==='tech'){
     $('#hint').textContent=''
     tech.show(room)
-  }else if(view==='tour'){
-    if(room&&shots[shot][0]!==room)shot=shots.findIndex(s=>s[0]===room)
-    $('#hint').textContent=''
-    $('#detailTitle').textContent='Галерея интерьера'
-    $('#detail').textContent='Листайте стрелками или проведите по экрану, чтобы перейти к следующему виду.'
-    photo()
   }else plan()
   sync()
-}
-function photo(){
-  const [id,file,name]=shots[shot],set=shots.filter(s=>!room||s[0]===room)
-  $('#photo').src='/'+file+'.webp'
-  $('#photo').alt=name
-  $('#caption').innerHTML=name+'<small>'+list.find(l=>l[0]===id)[1]+' · '+(set.indexOf(shots[shot])+1)+' / '+set.length+'</small>'
-  for(const btn of ['prev','next'])$('#'+btn).hidden=set.length<2
-  sync()
-}
-function slide(step){
-  do{shot=(shot+step+shots.length)%shots.length}while(room&&shots[shot][0]!==room)
-  photo()
 }
 function poly(p,color,extra=''){return '<polygon points="'+p.map(([x,y])=>x+','+(-y)).join(' ')+'" fill="'+color+'" '+extra+'/>'}
 function plan(){
@@ -199,7 +182,7 @@ function plan(){
   $('#point').hidden=!electric
   const count=data.points.length
   $('#detailTitle').textContent=electric?'Точек '+count+' · '+data.points.filter(p=>p[3]==='Согласовать').length+' на согласование':'Обмеры и планировка'
-  $('#detail').textContent=electric?'Высоты указаны от чистого пола. Оранжевым выделены позиции для согласования.':'Нажмите на помещение, затем выберите 3D-обзор или интерьеры.'
+  $('#detail').textContent=electric?'Высоты указаны от чистого пола. Оранжевым выделены позиции для согласования.':'Выберите помещение и откройте «3D-обзор» или «Чертежи».'
   $('#hint').textContent=electric?'':'Площадь по контурам помещений модели'
   const selected=data.points[point]
   let svg='<svg viewBox="-0.85 -9.55 13.9 11.86" xmlns="http://www.w3.org/2000/svg">'+poly(data.outline,'#fffdf6')
@@ -275,14 +258,8 @@ document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{
   view=btn.dataset.view
   render()
 })
-$('#prev').onclick=()=>slide(-1);$('#next').onclick=()=>slide(1)
-let start
-$('#photo').ondragstart=()=>false
-$('#tour').onpointerdown=e=>start=e.clientX
-$('#tour').onpointerup=e=>{if(Math.abs(e.clientX-start)>45)slide(e.clientX<start?1:-1)}
 window.addEventListener('keydown',e=>{
   if(e.target.matches('select,input')||view==='tech')return
-  if(view==='tour'&&['ArrowLeft','ArrowRight'].includes(e.key))slide(e.key==='ArrowLeft'?-1:1)
   if(e.key==='Escape'&&room)selectRoom(0)
 })
 $('#share').onclick=async()=>{
