@@ -4,7 +4,8 @@ import {ShapeUtils, Vector2} from 'three'
 const data=JSON.parse(fs.readFileSync('exports/mesh.tmp'))
 const [colors,shadow]=JSON.parse(fs.readFileSync('exports/materials16.tmp'))
 const groups={}, palette={}
-const seatGroups=JSON.parse(fs.readFileSync('release/flat.json')).seats.map(s=>s.key)
+const info=JSON.parse(fs.readFileSync('exports/flat.tmp'))
+const seatGroups=info.seats.map(s=>s.key)
 // The wall face lists carry only their outer loop. Each unpaired edge
 // belongs to the junction of a reveal and the missing inner face loop.
 function revealLoops(vertices,faces){
@@ -97,7 +98,7 @@ if(openings!==2*data.filter(([key])=>key==='Window').length)throw Error('Missing
 console.log('Window openings on both sides:', openings/2)
 const buf=gzipSync(JSON.stringify([palette,shadow,groups]),{level:9})
 console.log('mesh',buf.length)
-const file='release/flat.json',info=JSON.parse(fs.readFileSync(file))
+const file='release/flat.json'
 info.parts=Math.ceil(buf.length/360000)
 for(const f of fs.readdirSync('release'))if(/^geometry\d+\.bin$/.test(f))fs.unlinkSync('release/'+f)
 for(let k=0;k<info.parts;k++)fs.writeFileSync('release/geometry'+k+'.bin',buf.subarray(k*360000,(k+1)*360000))

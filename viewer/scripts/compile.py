@@ -72,7 +72,7 @@ for g,r in read(project,'windows').items():
     windows.append([opening,[x,y,u,v]])
 model=dict(windows=windows,seats=seats,rooms=rooms,outline=outline,walls=planWalls,furniture=planFurniture,lights=lights,points=points,modes=lines('controls')[0][4:])
 def dump(obj):return json.dumps(obj,ensure_ascii=False,separators=(',',':'))
-(out/'flat.json').write_text(dump(model))
+(base/'exports/flat.tmp').write_text(dump(model))
 (base/'exports/materials16.tmp').write_text(dump([colors,shadow]))
 (base/'exports/mesh.tmp').write_text(dump(data))
 compile_sheets(project,out,records,model,lines,dump)
