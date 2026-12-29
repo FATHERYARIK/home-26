@@ -1,0 +1,81 @@
+body.technical aside,body.technical #roomSelect,#printout{display:none}
+#tech{display:flex;flex-direction:column;height:100%;background:#fbfaf6;color:#243d35;font-variant-numeric:tabular-nums}
+#tech select{position:static;opacity:1;appearance:none;padding:10px 30px 10px 15px;background:none;font-weight:550;border:0;color:inherit;font-size:14px;min-height:42px}
+.sheetTools{display:flex;gap:10px;align-items:center;padding:12px 23px;border-bottom:1px solid var(--line);background:#fffefa}
+.sheetTools label{position:relative;min-width:0;border:1px solid var(--line);border-radius:11px}
+.sheetTools label:after{content:"";position:absolute;right:15px;top:16px;width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;pointer-events:none}
+.sheetChoice{color:white;background:var(--green)}
+.sheetTools option{color:#223d34;background:white}
+#paper{margin-left:auto}
+.sheetBody{display:grid;grid-template-columns:minmax(0,1fr) clamp(325px,27vw,430px);min-height:0;flex:1}
+#draft{position:relative;min-height:0;background:#f5f5f0 radial-gradient(#d8dbd4 .9px,transparent 1px) 0 0 / 19px 19px}
+#blueprint{position:absolute;inset:2% 2% 10%;width:96%;height:88%;touch-action:none;cursor:grab;user-select:none}
+#blueprint:active{cursor:grabbing}
+#blueprint [data-code]{cursor:pointer}
+#blueprint [data-code]:hover{filter:drop-shadow(0 0 18px #d39654)}
+#blueprint text,#printout text{font-weight:600}
+#draft .bar{bottom:12px;gap:0;padding:2px}
+#draft .bar button{min-height:36px}
+#schedule{background:#fffefa;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:auto}
+#sheetTitle,#focusItem{padding:21px 20px 12px}
+#sheetTitle h2{font-size:20px;letter-spacing:-.55px;margin:0}
+#schedule p,#schedule a{font-size:13px;line-height:1.44;margin:7px 0 4px;color:#53635d}
+#schedule a{color:var(--green);font-weight:600;text-underline-offset:3px}
+#focusItem{background:#e8f0e9;padding:14px 20px;font-size:14px;overflow:auto;max-height:35%;flex:none}
+#focusItem strong{display:block;margin-top:5px;font-weight:500}
+#closeRec{float:right;font-size:21px;min-height:27px;padding:0;width:27px}
+.find{display:flex;align-items:center;position:relative;padding:9px 16px 13px}
+.find input{width:100%;height:38px;background:#f5f5f1;border:1px solid #e7e7df;border-radius:10px;padding:0 68px 0 12px;color:inherit;font:inherit;font-size:14px}
+.find small{position:absolute;right:29px;color:#69766f;pointer-events:none}
+#records{flex:1;min-height:115px;overflow:auto;overscroll-behavior:contain}
+#records>p{padding:15px}
+#records button{padding:11px 16px;border-top:1px solid #e9ebe6;border-radius:0;width:100%;text-align:left;justify-content:flex-start;white-space:normal;line-height:1.35;gap:12px}
+#records button[aria-pressed=true]{background:#e8f0e9}
+#records em{font-size:12px;font-weight:600;font-style:normal;background:#e7ede6;padding:6px;border-radius:7px;text-align:center;min-width:42px}
+#records em.warn{background:#fae5cf;color:#894720}
+#records small{display:block;color:#56645e;margin-top:3px;font-size:13px}
+@media(max-width:1030px){nav button{padding:0 10px}#share{font-size:0;gap:0}}
+@media(max-width:890px){nav button .icon{display:none}.sheetTools{padding:9px 12px}.sheetTools button span{display:none}.sheetBody{grid-template-columns:minmax(0,1fr) 290px}}
+@media(max-width:735px){
+ nav button{padding:0 4px;gap:4px;font-size:13px}
+ #share{font-size:13px;gap:5px}
+ .sheetTools{gap:4px;padding:6px 8px}
+ .sheetTools label:after{right:9px;top:12px}
+ .sheetTools button{padding:0 6px;min-height:36px}
+ #tech select{font-size:12px;min-height:36px;padding:6px 21px 6px 8px;text-overflow:ellipsis}
+ .sheetChoice{flex:1.38}.placeChoice{flex:1}
+ .sheetBody{display:grid;grid-template-columns:100%;grid-template-rows:54% 46%}
+ #blueprint{inset:0;width:100%;height:100%}
+ #draft .bar{left:auto;right:6px;bottom:6px;transform:none;flex-direction:column}
+ #draft .bar button{width:33px;min-height:33px}
+ #schedule{border:0;border-top:1px solid var(--line)}
+ #sheetTitle,#focusItem{padding:10px 14px}
+ #sheetTitle h2{font-size:16px}
+ #schedule p,#schedule a{font-size:12px;margin:3px 0}
+ #focusItem{max-height:48%}
+ #schedule:has(#focusItem:not([hidden])) #sheetTitle{display:none}
+ .find{padding:4px 13px 7px}
+ .find input{height:33px;font-size:16px}
+ #records button{padding:8px 13px}
+}
+@media(max-height:530px) and (min-width:560px){
+ .sheetBody{grid-template-columns:minmax(0,1fr) 260px;grid-template-rows:100%}
+ #sheetTitle{padding:12px}
+ #sheetTitle h2{font-size:16px}
+ #share{font-size:0}
+}
+@media(max-width:360px){nav button{font-size:12px;padding:0 3px}#share{font-size:0}}
+@media print{
+ @page{size:A4 landscape;margin:12mm}
+ body.technical{display:block;background:white;height:auto;overflow:visible}
+ body.technical> :not(#printout){display:none!important}
+ body.technical #printout{display:block;color:#193c30;font-size:11pt;print-color-adjust:exact}
+ #printout article+article{break-before:page}#printout h2{margin:0;font-size:15pt}
+ #printout svg{display:block;width:100%;height:156mm;break-after:page}
+ #printout table{border-collapse:collapse;font-size:10pt;width:100%}
+ #printout th,#printout td{text-align:left;vertical-align:top;padding:6px;border-bottom:1px solid #becfc6}
+ #printout tr{break-inside:avoid}
+ #printout th{background:#e7efe8}
+}
+
+@media(max-width:390px){.sheetTools button{padding:0 4px}.sheetTools .icon{width:17px}.sheetChoice{flex:1.2}.placeChoice{flex:1}}

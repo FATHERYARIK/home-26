@@ -1,4 +1,8 @@
-# Archicad-MCP
+# Квартира 26
+
+Рабочий проект находится в [viewer](viewer/README.md). Все дальнейшие правки делаются в [веб-модели](viewer/project/README.md) и публикуются на [home-26-viewer.vercel.app](https://home-26-viewer.vercel.app/). [Технические листы](https://home-26-viewer.vercel.app/#view=tech&sheet=dims) открываются в браузере. Archicad для обновлений не требуется.
+
+## Архив Archicad-MCP
 
 Приватный репозиторий: https://github.com/FATHERYARIK/home-26
 В Git хранятся исходники, проект Archicad `.pln`, копия до исправления балконной двери,

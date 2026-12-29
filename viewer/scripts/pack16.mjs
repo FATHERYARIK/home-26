@@ -1,7 +1,7 @@
 import fs from 'node:fs'
-import {gzipSync,gunzipSync} from 'node:zlib'
+import {gzipSync} from 'node:zlib'
 import {ShapeUtils, Vector2} from 'three'
-const [data]=JSON.parse(gunzipSync(fs.readFileSync('exports/16.json.gz')))
+const data=JSON.parse(fs.readFileSync('exports/mesh.tmp'))
 const [colors,shadow]=JSON.parse(fs.readFileSync('exports/materials16.tmp'))
 const groups={}, palette={}
 const seatGroups=JSON.parse(fs.readFileSync('release/flat.json')).seats.map(s=>s.key)
@@ -38,7 +38,7 @@ const overhead=['Опоры до плиты','Чёрная шина','Адапт
 for (const [key,i,layer,bodies] of data) {
   // Keep the original soffit above the cut-outs, hidden only in the overhead view.
   const soffit=key==='Slab'&&i===1
-  if(key==='Slab'&&!soffit)continue
+  const cover=['upper','ribs','lower','screen-pipe'].includes(key)
   // "согласовать" is the approval status of the five removable boiler facings.
   // They are part of the design, not hidden construction geometry.
   if(key==='upper')boilerPanels.add(i)
@@ -50,7 +50,7 @@ for (const [key,i,layer,bodies] of data) {
       Math.max(...v.map(p=>p[0]))-Math.min(...v.map(p=>p[0]))>3000 &&
       Math.min(...v.map(p=>p[2]))<5000 ? i : 0)
     if(leaf)leaves.add(leaf)
-    const group=seatGroups.includes(key)?3+seatGroups.indexOf(key):leaf?10+leaf:soffit||overhead.includes(layer)||key.startsWith('pendant-')?2:
+    const group=cover?6:seatGroups.includes(key)?3+seatGroups.indexOf(key):leaf?10+leaf:soffit||overhead.includes(layer)||key.startsWith('pendant-')?2:
       ['Wall','Window','Door'].includes(key)?1:0
     for(const [m,...ids] of ps){
       if(ids.length<3)continue
@@ -99,5 +99,6 @@ const buf=gzipSync(JSON.stringify([palette,shadow,groups]),{level:9})
 console.log('mesh',buf.length)
 const file='release/flat.json',info=JSON.parse(fs.readFileSync(file))
 info.parts=Math.ceil(buf.length/360000)
+for(const f of fs.readdirSync('release'))if(/^geometry\d+\.bin$/.test(f))fs.unlinkSync('release/'+f)
 for(let k=0;k<info.parts;k++)fs.writeFileSync('release/geometry'+k+'.bin',buf.subarray(k*360000,(k+1)*360000))
 fs.writeFileSync(file,JSON.stringify(info))

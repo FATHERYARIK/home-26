@@ -14,6 +14,7 @@
 <nav aria-label="Режим просмотра">
 <button data-view="model" data-icon="box">3D-обзор</button>
 <button data-view="plan" data-icon="plan">План</button>
+<button data-view="tech" data-icon="ruler">Чертежи</button>
 <button data-view="tour" data-icon="image">Интерьеры</button>
 </nav>
 <div class="actions"><button id="share" data-icon="share" title="Скопировать ссылку"><span>Поделиться</span></button><button data-icon="expand" id="expand" title="На весь экран"></button></div>
@@ -26,7 +27,7 @@
 <div id="roomSelect"><span></span><select id="room" aria-label="Помещение"></select></div>
 <div id="model"><div class="tools"><label class="pill" data-icon="sun"><span id="scenario">День</span><select id="light" aria-label="Сценарий освещения"></select></label></div>
 <label id="mealTools" class="pill angles" hidden><span>Кухня</span><select id="mealView" aria-label="Ракурс кухни">
-<option value="">Кухня</option><option value="pair">На двоих</option><option value="table">На троих</option><option value="tucked">Табуреты убраны</option><option value="boiler">Котёл</option>
+<option value="">Кухня</option><option value="pair">На двоих</option><option value="table">На троих</option><option value="tucked">Табуреты убраны</option><option value="boiler">Котёл</option><option value="collector">Коллектор</option>
 </select></label>
 <label id="bedTools" class="pill angles" hidden><span>Кровать</span><select id="bedView" aria-label="Ракурс спальни">
 <option value="">Кровать</option><option value="climate">Кондиционер</option>
@@ -54,9 +55,35 @@
 </div>
 <div id="plan" hidden><div class="tools"><button id="electric" class="pill" data-icon="bolt">Электрика</button></div><div id="drawing"></div><div id="point" hidden></div></div>
 <div id="tour" hidden><img id="photo" alt=""><div class="bar"><button id="prev" data-icon="prev" title="Предыдущий вид"></button><div id="caption"></div><button id="next" data-icon="next" title="Следующий вид"></button></div></div>
+<section id="tech" hidden aria-label="Технический проект">
+  <div class="sheetTools">
+    <label class="sheetChoice"><select id="sheet" aria-label="Технический лист"></select></label>
+    <label class="placeChoice"><select id="place" aria-label="Комната на чертеже"></select></label>
+    <button id="paper" data-icon="print" title="Напечатать лист и ведомость или сохранить PDF"><span>Печать</span></button>
+    <button id="book" data-icon="plan" title="Напечатать все листы или сохранить альбом PDF"><span>Весь альбом</span></button>
+    <button id="csv" data-icon="download" title="Скачать ведомость CSV"><span>CSV</span></button>
+  </div>
+  <div class="sheetBody">
+    <div id="draft">
+      <svg id="blueprint" aria-label="План с привязками"></svg>
+      <div class="bar">
+        <button id="smaller" data-icon="minus" title="Уменьшить план"></button>
+        <button id="fit" data-icon="expand" title="Вписать в экран"></button>
+        <button id="bigger" data-icon="plus" title="Увеличить план"></button>
+      </div>
+    </div>
+    <section id="schedule">
+      <div id="sheetTitle"></div>
+      <div id="focusItem" hidden></div>
+      <div class="find"><input type="search" id="findItem" autocomplete="off" placeholder="Поиск по листу" aria-label="Поиск по листу"><small id="matches"></small></div>
+      <div id="records"></div>
+    </section>
+  </div>
+</section>
 <div id="hint"></div>
 </section>
 </main>
+<div id="printout"></div>
 <div id="toast" role="status"></div>
 <script type="module" src="/src/show.js"></script>
 </body></html>

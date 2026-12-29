@@ -9,9 +9,6 @@ const eye={
   36:[4060,4780,1460,3990,6250,1070],37:[5810,6110,1480,5580,7320,740],
   38:[7940,6730,1430,6380,6660,1220],39:[2860,-1450,1410,3430,-90,1140]
 }
-function shape(path){
-  return new T.Shape(path.map(p=>new T.Vector2(...p)))
-}
 function geometry(list){
   const g=new T.BufferGeometry(),v=new Float32Array(list.length),uv=new Float32Array(list.length/3*2)
   for(let i=0;i<v.length;i+=3){
@@ -80,8 +77,8 @@ export async function makeFlat(parent,data,{stop,enter,changeRoom,home}){
   }))
   const stream=new Blob(buffers).stream().pipeThrough(new DecompressionStream('gzip'))
   const [colors,shadow,groups]=await new Response(stream).json()
-  const scene=new T.Scene(),roof=new T.Group()
-  scene.add(roof,...seats)
+  const scene=new T.Scene(),roof=new T.Group(),facings=new T.Group()
+  scene.add(roof,facings,...seats)
   const camera=new T.PerspectiveCamera(32,1,.03,130)
   const controls=new OrbitControls(camera,el)
   controls.screenSpacePanning=false
@@ -168,7 +165,8 @@ export async function makeFlat(parent,data,{stop,enter,changeRoom,home}){
     }
     const mesh=new T.Mesh(geometry(list),mat)
     mesh.castShadow=!glass&&g!==2;mesh.receiveShadow=true
-    if(g>=3&&g<6)seats[g-3].add(mesh)
+    if(g===6)facings.add(mesh)
+    else if(g>=3&&g<6)seats[g-3].add(mesh)
     else if(g>=10){
       const {pivot}=doors.find(d=>d.id===g)
       mesh.position.copy(pivot.position).negate()
@@ -176,16 +174,10 @@ export async function makeFlat(parent,data,{stop,enter,changeRoom,home}){
       pivot.add(mesh)
     }else (g===2?roof:scene).add(mesh)
   }
-  function slab(path,top,depth,color,target){
-    const mesh=new T.Mesh(new T.ExtrudeGeometry(shape(path),{depth,bevelEnabled:false}),new T.MeshLambertMaterial({color}))
-    mesh.rotation.x=-Math.PI/2;mesh.position.y=top-depth;mesh.receiveShadow=true
-    target.add(mesh)
-  }
-  slab(data.outline,-.004,.18,'#d6c9b7',scene)
   const [sm,sc]=canvasMap()
   sc.filter='blur(16px)';sc.fillStyle='#40362465';trace(sc,data.outline);sc.fill()
   const ground=new T.Mesh(new T.PlaneGeometry(16,16),new T.MeshBasicMaterial({map:sm,transparent:true,depthWrite:false}))
-  ground.rotation.x=-Math.PI/2;ground.position.set(7,-.29,-4)
+  ground.rotation.x=-Math.PI/2;ground.position.set(7,-.37,-4)
   scene.add(ground)
   function lighting(i){
     mode=i
@@ -226,6 +218,7 @@ export async function makeFlat(parent,data,{stop,enter,changeRoom,home}){
   }
   function reset(entry=false){
     clearInput()
+    facings.visible=entry!=='collector'
     setSeats(room===33&&entry==='table'?3:room===33&&entry==='pair'?2:0)
     zoom=1
     camera.near=room?.03:.095
@@ -237,6 +230,7 @@ export async function makeFlat(parent,data,{stop,enter,changeRoom,home}){
         entry==='care'?[7350,6760,1420,6620,6020,1190]:
         entry==='daily'?[7220,6810,1240,6570,7150,925]:
         entry==='basket'?[7330,6140,1200,7290,7400,780]:
+        entry==='collector'?[9760,610,1120,10730,320,670]:
         entry==='boiler'?[9850,980,1480,10602,350,1640]:
         entry===true?[10100,7450,1540,10100,2500,900]:eye[room]
       const [x,y,h,u,v,z]=origin.map(v=>v/1000)
@@ -310,6 +304,7 @@ export async function makeFlat(parent,data,{stop,enter,changeRoom,home}){
       const id=plan.zone(x,y)
       if(id&&id!==room){
         if(plan!==regularPlan)setSeats(0)
+        if(!facings.visible){facings.visible=true;renderer.shadowMap.needsUpdate=true}
         room=id;changeRoom(id)
       }
       updateDoors()

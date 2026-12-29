@@ -1,0 +1,508 @@
+{
+ "4EE02D80-95DB-E74D-A64C-65BCAFD7F488": {
+  "type": "Slab",
+  "floorIndex": 0,
+  "layerIndex": 33,
+  "drawIndex": 7,
+  "id": "ПРК - 046",
+  "details": {
+   "structureType": "Basic",
+   "thickness": 0.22,
+   "level": -0.1,
+   "offsetFromTop": 0,
+   "zCoordinate": -0.1,
+   "referencePlaneLocation": "Top",
+   "buildingMaterialId": {
+    "guid": "5FF4ED36-E249-4136-B315-EFA6B9528220"
+   },
+   "topMaterial": {
+    "overridden": false
+   },
+   "sideMaterial": {
+    "overridden": false
+   },
+   "bottomMaterial": {
+    "overridden": false
+   },
+   "cutFillPen": {
+    "overridden": false
+   },
+   "cutFillBackgroundPen": {
+    "overridden": false
+   },
+   "floorFill": {
+    "use": false,
+    "foregroundPen": 89,
+    "backgroundPen": -1,
+    "fillId": {
+     "guid": "06F2E4EB-9150-43AE-93ED-618E14DE01BE"
+    },
+    "use3DHatching": false,
+    "orientation": {
+     "type": "Global",
+     "origin": {
+      "x": 0,
+      "y": 0
+     },
+     "matrix00": 1,
+     "matrix10": 0,
+     "matrix01": 0,
+     "matrix11": 1,
+     "innerRadius": 0
+    }
+   },
+   "polygonOutline": [
+    {
+     "x": -0.505,
+     "y": -0.545
+    },
+    {
+     "x": 12.65,
+     "y": -0.545
+    },
+    {
+     "x": 12.65,
+     "y": 0
+    },
+    {
+     "x": 11.65,
+     "y": 0
+    },
+    {
+     "x": 11.65,
+     "y": 9.15
+    },
+    {
+     "x": 11.15,
+     "y": 9.15
+    },
+    {
+     "x": 11.15,
+     "y": 8.715
+    },
+    {
+     "x": 9.84,
+     "y": 8.715
+    },
+    {
+     "x": 9.84,
+     "y": 9.15
+    },
+    {
+     "x": 9.54,
+     "y": 9.15
+    },
+    {
+     "x": 9.54,
+     "y": 8.1
+    },
+    {
+     "x": 5.12,
+     "y": 8.1
+    },
+    {
+     "x": 5.12,
+     "y": 8.5
+    },
+    {
+     "x": 4.63,
+     "y": 8.5
+    },
+    {
+     "x": 4.63,
+     "y": 6.78
+    },
+    {
+     "x": 3.09,
+     "y": 6.786004
+    },
+    {
+     "x": 3.08,
+     "y": 4.686695
+    },
+    {
+     "x": 0,
+     "y": 4.7
+    },
+    {
+     "x": 0,
+     "y": 5.55
+    },
+    {
+     "x": -0.505,
+     "y": 5.55
+    },
+    {
+     "x": -0.505,
+     "y": -0.545
+    }
+   ],
+   "holes": []
+  }
+ },
+ "000D663B-28CB-7E42-8707-74A2EA3A9746": {
+  "type": "Slab",
+  "floorIndex": 0,
+  "layerIndex": 8,
+  "drawIndex": 7,
+  "id": "ПРК - 047",
+  "details": {
+   "structureType": "Basic",
+   "thickness": 0.22,
+   "level": 2.6,
+   "offsetFromTop": 0.22,
+   "zCoordinate": 2.6,
+   "referencePlaneLocation": "Bottom",
+   "buildingMaterialId": {
+    "guid": "5FF4ED36-E249-4136-B315-EFA6B9528220"
+   },
+   "topMaterial": {
+    "overridden": false
+   },
+   "sideMaterial": {
+    "overridden": false
+   },
+   "bottomMaterial": {
+    "overridden": true,
+    "attributeId": {
+     "guid": "24E0D41D-7577-43D0-B2FD-345369CB4981"
+    }
+   },
+   "cutFillPen": {
+    "overridden": false
+   },
+   "cutFillBackgroundPen": {
+    "overridden": false
+   },
+   "floorFill": {
+    "use": false,
+    "foregroundPen": 89,
+    "backgroundPen": -1,
+    "fillId": {
+     "guid": "06F2E4EB-9150-43AE-93ED-618E14DE01BE"
+    },
+    "use3DHatching": false,
+    "orientation": {
+     "type": "Global",
+     "origin": {
+      "x": 0,
+      "y": 0
+     },
+     "matrix00": 1,
+     "matrix10": 0,
+     "matrix01": 0,
+     "matrix11": 1,
+     "innerRadius": 0
+    }
+   },
+   "polygonOutline": [
+    {
+     "x": -0.505,
+     "y": -0.545
+    },
+    {
+     "x": 12.65,
+     "y": -0.545
+    },
+    {
+     "x": 12.65,
+     "y": 0
+    },
+    {
+     "x": 11.65,
+     "y": 0
+    },
+    {
+     "x": 11.65,
+     "y": 9.15
+    },
+    {
+     "x": 11.15,
+     "y": 9.15
+    },
+    {
+     "x": 11.15,
+     "y": 8.715
+    },
+    {
+     "x": 9.84,
+     "y": 8.715
+    },
+    {
+     "x": 9.84,
+     "y": 9.15
+    },
+    {
+     "x": 9.54,
+     "y": 9.15
+    },
+    {
+     "x": 9.54,
+     "y": 8.1
+    },
+    {
+     "x": 5.12,
+     "y": 8.1
+    },
+    {
+     "x": 5.12,
+     "y": 8.5
+    },
+    {
+     "x": 4.63,
+     "y": 8.5
+    },
+    {
+     "x": 4.63,
+     "y": 6.78
+    },
+    {
+     "x": 3.09,
+     "y": 6.786004
+    },
+    {
+     "x": 3.08,
+     "y": 4.686695
+    },
+    {
+     "x": 0,
+     "y": 4.7
+    },
+    {
+     "x": 0,
+     "y": 5.55
+    },
+    {
+     "x": -0.505,
+     "y": 5.55
+    },
+    {
+     "x": -0.505,
+     "y": -0.545
+    }
+   ],
+   "holes": []
+  }
+ },
+ "57CC4C9A-5E31-834C-9182-709D94374BC8": {
+  "type": "Slab",
+  "floorIndex": 0,
+  "layerIndex": 33,
+  "drawIndex": 7,
+  "id": "ПРК - 048",
+  "details": {
+   "structureType": "Basic",
+   "thickness": 0.15,
+   "level": 0,
+   "offsetFromTop": 0,
+   "zCoordinate": 0,
+   "referencePlaneLocation": "Top",
+   "buildingMaterialId": {
+    "guid": "5FF4ED36-E249-4136-B315-EFA6B9528220"
+   },
+   "topMaterial": {
+    "overridden": false
+   },
+   "sideMaterial": {
+    "overridden": false
+   },
+   "bottomMaterial": {
+    "overridden": false
+   },
+   "cutFillPen": {
+    "overridden": false
+   },
+   "cutFillBackgroundPen": {
+    "overridden": false
+   },
+   "floorFill": {
+    "use": false,
+    "foregroundPen": 89,
+    "backgroundPen": -1,
+    "fillId": {
+     "guid": "06F2E4EB-9150-43AE-93ED-618E14DE01BE"
+    },
+    "use3DHatching": false,
+    "orientation": {
+     "type": "Global",
+     "origin": {
+      "x": 0,
+      "y": 0
+     },
+     "matrix00": 1,
+     "matrix10": 0,
+     "matrix01": 0,
+     "matrix11": 1,
+     "innerRadius": 0
+    }
+   },
+   "polygonOutline": [
+    {
+     "x": 2.28,
+     "y": -0.545
+    },
+    {
+     "x": 2.28,
+     "y": -1.845
+    },
+    {
+     "x": 4.63,
+     "y": -1.845
+    },
+    {
+     "x": 4.63,
+     "y": -0.545
+    },
+    {
+     "x": 2.28,
+     "y": -0.545
+    }
+   ],
+   "holes": []
+  }
+ },
+ "E2F8C69F-9528-334A-B537-FDCA0D89E7E5": {
+  "type": "Slab",
+  "floorIndex": 0,
+  "layerIndex": 21,
+  "drawIndex": 7,
+  "id": "ПРК - 049",
+  "details": {
+   "structureType": "Basic",
+   "thickness": 0.1,
+   "level": 0,
+   "offsetFromTop": 0,
+   "zCoordinate": 0,
+   "referencePlaneLocation": "Top",
+   "buildingMaterialId": {
+    "guid": "B05E59FD-AD6C-445F-AFBA-BAB9E9E15808"
+   },
+   "topMaterial": {
+    "overridden": true,
+    "attributeId": {
+     "guid": "CF63B4E5-6AC9-2A42-B99C-62ADB75C8A37"
+    }
+   },
+   "sideMaterial": {
+    "overridden": false
+   },
+   "bottomMaterial": {
+    "overridden": false
+   },
+   "cutFillPen": {
+    "overridden": false
+   },
+   "cutFillBackgroundPen": {
+    "overridden": false
+   },
+   "floorFill": {
+    "use": false,
+    "foregroundPen": 89,
+    "backgroundPen": -1,
+    "fillId": {
+     "guid": "06F2E4EB-9150-43AE-93ED-618E14DE01BE"
+    },
+    "use3DHatching": false,
+    "orientation": {
+     "type": "Global",
+     "origin": {
+      "x": 0,
+      "y": 0
+     },
+     "matrix00": 1,
+     "matrix10": 0,
+     "matrix01": 0,
+     "matrix11": 1,
+     "innerRadius": 0
+    }
+   },
+   "polygonOutline": [
+    {
+     "x": -0.505,
+     "y": -0.545
+    },
+    {
+     "x": 12.65,
+     "y": -0.545
+    },
+    {
+     "x": 12.65,
+     "y": 0
+    },
+    {
+     "x": 11.65,
+     "y": 0
+    },
+    {
+     "x": 11.65,
+     "y": 9.15
+    },
+    {
+     "x": 11.15,
+     "y": 9.15
+    },
+    {
+     "x": 11.15,
+     "y": 8.715
+    },
+    {
+     "x": 9.84,
+     "y": 8.715
+    },
+    {
+     "x": 9.84,
+     "y": 9.15
+    },
+    {
+     "x": 9.54,
+     "y": 9.15
+    },
+    {
+     "x": 9.54,
+     "y": 8.1
+    },
+    {
+     "x": 5.12,
+     "y": 8.1
+    },
+    {
+     "x": 5.12,
+     "y": 8.5
+    },
+    {
+     "x": 4.63,
+     "y": 8.5
+    },
+    {
+     "x": 4.63,
+     "y": 6.78
+    },
+    {
+     "x": 3.09,
+     "y": 6.786004
+    },
+    {
+     "x": 3.08,
+     "y": 4.686695
+    },
+    {
+     "x": 0,
+     "y": 4.7
+    },
+    {
+     "x": 0,
+     "y": 5.55
+    },
+    {
+     "x": -0.505,
+     "y": 5.55
+    },
+    {
+     "x": -0.505,
+     "y": -0.545
+    }
+   ],
+   "holes": []
+  }
+ }
+}

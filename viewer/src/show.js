@@ -1,6 +1,10 @@
 import './show.css'
+import {technical} from './technical.js'
 const $=q=>document.querySelector(q)
 const icons={
+ ruler:'M2 16 16 2l6 6L8 22ZM6 12l3 3m0-6 2 2m1-5 3 3',
+ print:'M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6ZM17 11h1',
+ download:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',
  box:'M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10M8 4l9 5',
  plan:'M3 3h18v18H3ZM10 3v6m0 4v8m0-9h5m3 0h3M3 9h3',
  image:'M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M16 8h.5v.5H16Z',
@@ -35,11 +39,13 @@ const shots=[
 
 const data=await fetch('/flat.json').then(r=>r.json())
 let view,room,mode,shot,electric,point,entry,angle,corner,saved
+const tech=technical(data,list,sync)
 let flat,spin=false,loading=false,failed=false
 function readLink(){
  const params=new URLSearchParams(location.hash.slice(1))
  saved=params.get('pose')
- view=['model','plan','tour'].includes(params.get('view'))?params.get('view'):'model'
+ tech.read(params)
+ view=['model','plan','tour','tech'].includes(params.get('view'))?params.get('view'):'model'
  room=list.find(l=>l[0]===+params.get('room'))?.[0]||0
  mode=data.modes.indexOf(params.get('light'));if(mode<0)mode=0
  shot=Math.max(0,shots.findIndex(s=>s[1]===(params.get('photo')==='twoseats'?'three':params.get('photo'))))
@@ -47,7 +53,7 @@ function readLink(){
  entry=params.get('view')==='walk'
  if(entry)room=32
  angle=params.get('angle')
- corner=view==='model'&&({32:['keys','panel'],33:['boiler','pair','table','tucked'],35:['climate'],38:['basket','care','daily']}[room]?.includes(angle)??false)
+ corner=view==='model'&&({32:['keys','panel'],33:['boiler','collector','pair','table','tucked'],35:['climate'],38:['basket','care','daily']}[room]?.includes(angle)??false)
  if(corner)entry=angle
  if(failed&&view==='model')view='plan'
 }
@@ -87,11 +93,12 @@ function selectRoom(id,fromEntrance=false){
 }
 function sync(){
   const p=new URLSearchParams({view})
-  if(room)p.set('room',room)
+  if(view==='tech'?tech.room():room)p.set('room',view==='tech'?tech.room():room)
   if(corner&&view==='model')p.set('angle',angle)
   if(view==='model'&&saved)p.set('pose',saved)
   if(view==='model'&&mode)p.set('light',data.modes[mode])
   if(view==='plan'&&electric)p.set('point',data.points[point][0])
+  if(view==='tech')tech.params(p)
   if(view==='tour')p.set('photo',shots[shot][1])
   history.replaceState(null,'','#'+p)
 }
@@ -148,6 +155,7 @@ function render(){
     if(el.dataset.view==='model')el.hidden=failed
   }
   reflectRoom()
+  document.body.classList.toggle('technical',view==='tech')
   $('#hint').style.color=view==='model'&&mode>1?'#eee':''
   if(view==='model'){
     $('#light').value=mode;$('#scenario').textContent=data.modes[mode]
@@ -160,10 +168,13 @@ function render(){
     $('#walk').title=room?'Вернуться к обзору квартиры (Esc)':'Начать прогулку от входной двери'
     $('#walk').setAttribute('aria-label',$('#walk').title)
     if(flat){flat.show(room,mode,entry,saved);entry=false}else load()
+  }else if(view==='tech'){
+    $('#hint').textContent=''
+    tech.show(room)
   }else if(view==='tour'){
     if(room&&shots[shot][0]!==room)shot=shots.findIndex(s=>s[0]===room)
     $('#hint').textContent=''
-    $('#detailTitle').textContent='Виды из Archicad'
+    $('#detailTitle').textContent='Галерея интерьера'
     $('#detail').textContent='Листайте стрелками или проведите по экрану, чтобы перейти к следующему виду.'
     photo()
   }else plan()
@@ -189,12 +200,15 @@ function plan(){
   const count=data.points.length
   $('#detailTitle').textContent=electric?'Точек '+count+' · '+data.points.filter(p=>p[3]==='Согласовать').length+' на согласование':'Обмеры и планировка'
   $('#detail').textContent=electric?'Высоты указаны от чистого пола. Оранжевым выделены позиции для согласования.':'Нажмите на помещение, затем выберите 3D-обзор или интерьеры.'
-  $('#hint').textContent=electric?'':'Площадь по контурам помещений в Archicad'
+  $('#hint').textContent=electric?'':'Площадь по контурам помещений модели'
   const selected=data.points[point]
   let svg='<svg viewBox="-0.85 -9.55 13.9 11.86" xmlns="http://www.w3.org/2000/svg">'+poly(data.outline,'#fffdf6')
   for(const [id] of list.slice(1))svg+=poly(data.rooms[id][0],id===room?'#cbded1':'#fcf9f1','data-id="'+id+'"')
   for(const p of data.furniture)svg+=poly(p,'#e8dfce','pointer-events="none" stroke="#ccbfaa" stroke-width=".018"')
   for(const p of data.walls)svg+=poly(p,'#46514c')
+  for(const pair of data.windows)for(const [i,[x,y,u,v]]of pair.entries()){
+    svg+=poly([[x,y],[u,y],[u,v],[x,v]].map(p=>p.map(a=>a/1000)),i?'#9bc1ca':'#fffdf6','stroke="#65909a" stroke-width=".018"')
+  }
   if(!electric){
     for(const [id,name,,x,y] of list.slice(1))svg+='<text x="'+x+'" y="'+(-y)+'" style="font-size:'+(id===36||id===37?.141:.19)+'px">'+name+'<tspan x="'+x+'" dy=".26">'+area(id)+'</tspan></text>'
   }else{
@@ -257,6 +271,7 @@ $('#electric').onclick=()=>{electric=!electric;if(electric&&room)selectRoom(room
 document.querySelectorAll('nav button').forEach(btn=>btn.onclick=()=>{
   if(view===btn.dataset.view)return
   if(view==='model'&&flat)saved=flat.pose()
+  if(view==='tech'){if(room!==tech.room()){saved=null;corner=false}room=tech.room()}
   view=btn.dataset.view
   render()
 })
@@ -266,7 +281,7 @@ $('#photo').ondragstart=()=>false
 $('#tour').onpointerdown=e=>start=e.clientX
 $('#tour').onpointerup=e=>{if(Math.abs(e.clientX-start)>45)slide(e.clientX<start?1:-1)}
 window.addEventListener('keydown',e=>{
-  if(e.target.tagName==='SELECT')return
+  if(e.target.matches('select,input')||view==='tech')return
   if(view==='tour'&&['ArrowLeft','ArrowRight'].includes(e.key))slide(e.key==='ArrowLeft'?-1:1)
   if(e.key==='Escape'&&room)selectRoom(0)
 })

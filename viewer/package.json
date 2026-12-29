@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
+    "project": "python3 scripts/compile.py && node scripts/pack16.mjs && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "playwright test"
   },

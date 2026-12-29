@@ -1,0 +1,205 @@
+{
+ "FDC337DE-C973-AA49-9D72-47C517480381": {
+  "type": "Door",
+  "floorIndex": 0,
+  "layerIndex": 33,
+  "drawIndex": 7,
+  "id": "Д1",
+  "details": {
+   "libPart": {
+    "name": "Металлическая Дверь",
+    "parentUnID": {
+     "guid": "25D9B554-399C-4C3C-82EF-11B96A6BC4EA"
+    },
+    "ownUnID": {
+     "guid": "764D1438-20A8-4288-B144-B2A60A1B76BA"
+    }
+   },
+   "ownerElementId": {
+    "guid": "B9524DE1-7576-324E-9932-C06F92A27D01"
+   },
+   "ownerElementType": "Wall",
+   "width": 1,
+   "height": 2.11,
+   "sillHeight": 0,
+   "centerOffset": 0.61,
+   "reflected": false,
+   "refSide": false,
+   "oSide": true
+  }
+ },
+ "5FC044B2-FFA0-2643-AFEB-D35D00081FA0": {
+  "type": "Door",
+  "floorIndex": 0,
+  "layerIndex": 2,
+  "drawIndex": 7,
+  "id": "Д2",
+  "details": {
+   "libPart": {
+    "name": "Однопольная Дверь",
+    "parentUnID": {
+     "guid": "25D9B554-399C-4C3C-82EF-11B96A6BC4EA"
+    },
+    "ownUnID": {
+     "guid": "13D8EFA7-3FEE-4993-B7A5-D826A6830657"
+    }
+   },
+   "ownerElementId": {
+    "guid": "F80B6167-350E-A748-B778-93855B4CA4B8"
+   },
+   "ownerElementType": "Wall",
+   "width": 0.7,
+   "height": 2.1,
+   "sillHeight": 0,
+   "centerOffset": 0.59,
+   "reflected": false,
+   "refSide": false,
+   "oSide": false
+  }
+ },
+ "C7C6E728-46D3-4D44-8187-188AECEFFB97": {
+  "type": "Door",
+  "floorIndex": 0,
+  "layerIndex": 2,
+  "drawIndex": 7,
+  "id": "Д3",
+  "details": {
+   "libPart": {
+    "name": "Однопольная Дверь",
+    "parentUnID": {
+     "guid": "25D9B554-399C-4C3C-82EF-11B96A6BC4EA"
+    },
+    "ownUnID": {
+     "guid": "13D8EFA7-3FEE-4993-B7A5-D826A6830657"
+    }
+   },
+   "ownerElementId": {
+    "guid": "F80B6167-350E-A748-B778-93855B4CA4B8"
+   },
+   "ownerElementType": "Wall",
+   "width": 0.82,
+   "height": 2.1,
+   "sillHeight": 0,
+   "centerOffset": 2.2,
+   "reflected": true,
+   "refSide": false,
+   "oSide": false
+  }
+ },
+ "914BFF3C-38FF-054A-84EB-2BFB725F4DF7": {
+  "type": "Door",
+  "floorIndex": 0,
+  "layerIndex": 33,
+  "drawIndex": 7,
+  "id": "Д5",
+  "details": {
+   "libPart": {
+    "name": "Однопольная Дверь",
+    "parentUnID": {
+     "guid": "25D9B554-399C-4C3C-82EF-11B96A6BC4EA"
+    },
+    "ownUnID": {
+     "guid": "13D8EFA7-3FEE-4993-B7A5-D826A6830657"
+    }
+   },
+   "ownerElementId": {
+    "guid": "7CF4B971-9020-A040-8565-D283CC51A241"
+   },
+   "ownerElementType": "Wall",
+   "width": 0.994918,
+   "height": 2.1,
+   "sillHeight": 0,
+   "centerOffset": 0.802541,
+   "reflected": true,
+   "refSide": false,
+   "oSide": false
+  }
+ },
+ "4613B676-B4CF-0644-A462-B967BB600378": {
+  "type": "Door",
+  "floorIndex": 0,
+  "layerIndex": 33,
+  "drawIndex": 7,
+  "id": "Д6",
+  "details": {
+   "libPart": {
+    "name": "Однопольная Дверь",
+    "parentUnID": {
+     "guid": "25D9B554-399C-4C3C-82EF-11B96A6BC4EA"
+    },
+    "ownUnID": {
+     "guid": "13D8EFA7-3FEE-4993-B7A5-D826A6830657"
+    }
+   },
+   "ownerElementId": {
+    "guid": "2CB43E11-8B54-1342-A529-62D0711BEF82"
+   },
+   "ownerElementType": "Wall",
+   "width": 1.11,
+   "height": 2.1,
+   "sillHeight": 0,
+   "centerOffset": 9.025,
+   "reflected": false,
+   "refSide": false,
+   "oSide": false
+  }
+ },
+ "9472C365-7551-8944-B225-FA7C6C07F07D": {
+  "type": "Door",
+  "floorIndex": 0,
+  "layerIndex": 33,
+  "drawIndex": 7,
+  "id": "П1",
+  "details": {
+   "libPart": {
+    "name": "Простой Проем Двери",
+    "parentUnID": {
+     "guid": "2EC5287F-2262-4CAB-BE0A-0C3307066128"
+    },
+    "ownUnID": {
+     "guid": "F6FAB810-3A56-4C74-8EB8-B58738A9EE9B"
+    }
+   },
+   "ownerElementId": {
+    "guid": "2CCF0AF9-09A5-E147-8D1E-757DE2D2E3F2"
+   },
+   "ownerElementType": "Wall",
+   "width": 1.03,
+   "height": 2.1,
+   "sillHeight": 0,
+   "centerOffset": 1.51,
+   "reflected": false,
+   "refSide": false,
+   "oSide": false
+  }
+ },
+ "A4B71600-3114-9A44-9094-9E0A1BD2CE62": {
+  "type": "Door",
+  "floorIndex": 0,
+  "layerIndex": 2,
+  "drawIndex": 7,
+  "id": "Д7",
+  "details": {
+   "libPart": {
+    "name": "Однопольная Дверь",
+    "parentUnID": {
+     "guid": "25D9B554-399C-4C3C-82EF-11B96A6BC4EA"
+    },
+    "ownUnID": {
+     "guid": "13D8EFA7-3FEE-4993-B7A5-D826A6830657"
+    }
+   },
+   "ownerElementId": {
+    "guid": "55D6DF80-D13E-8A45-B263-F42547002C32"
+   },
+   "ownerElementType": "Wall",
+   "width": 0.8,
+   "height": 2.1,
+   "sillHeight": 0,
+   "centerOffset": 1.4,
+   "reflected": true,
+   "refSide": false,
+   "oSide": false
+  }
+ }
+}

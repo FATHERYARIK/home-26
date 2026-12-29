@@ -1,0 +1,118 @@
+{
+ "F269F47D-8F77-9548-B16C-D9B68F0018B9": {
+  "type": "Window",
+  "floorIndex": 0,
+  "layerIndex": 33,
+  "drawIndex": 7,
+  "id": "ОК1",
+  "details": {
+   "libPart": {
+    "name": "Окно",
+    "parentUnID": {
+     "guid": "A7D46BBD-204E-428A-8BAB-EB16FF75D711"
+    },
+    "ownUnID": {
+     "guid": "865AFCE6-2F67-432C-A37E-BC8A27FA0DDB"
+    }
+   },
+   "ownerElementId": {
+    "guid": "85C3E5E6-9D8E-C74D-93E2-0F91B793F855"
+   },
+   "ownerElementType": "Wall",
+   "width": 1.11,
+   "height": 1.64,
+   "sillHeight": 0.81,
+   "centerOffset": 1.315,
+   "reflected": false,
+   "refSide": false,
+   "oSide": false
+  }
+ },
+ "CE25F133-94DC-DE46-8185-DF8CAB9A86F4": {
+  "type": "Window",
+  "floorIndex": 0,
+  "layerIndex": 33,
+  "drawIndex": 7,
+  "id": "ОК2",
+  "details": {
+   "libPart": {
+    "name": "Окно",
+    "parentUnID": {
+     "guid": "A7D46BBD-204E-428A-8BAB-EB16FF75D711"
+    },
+    "ownUnID": {
+     "guid": "865AFCE6-2F67-432C-A37E-BC8A27FA0DDB"
+    }
+   },
+   "ownerElementId": {
+    "guid": "2CB43E11-8B54-1342-A529-62D0711BEF82"
+   },
+   "ownerElementType": "Wall",
+   "width": 1.11,
+   "height": 1.64,
+   "sillHeight": 0.81,
+   "centerOffset": 11.225,
+   "reflected": false,
+   "refSide": false,
+   "oSide": false
+  }
+ },
+ "26B56184-6BE5-B148-8D3C-C43BC2E48402": {
+  "type": "Window",
+  "floorIndex": 0,
+  "layerIndex": 33,
+  "drawIndex": 7,
+  "id": "ОК3",
+  "details": {
+   "libPart": {
+    "name": "Окно",
+    "parentUnID": {
+     "guid": "A7D46BBD-204E-428A-8BAB-EB16FF75D711"
+    },
+    "ownUnID": {
+     "guid": "865AFCE6-2F67-432C-A37E-BC8A27FA0DDB"
+    }
+   },
+   "ownerElementId": {
+    "guid": "2CB43E11-8B54-1342-A529-62D0711BEF82"
+   },
+   "ownerElementType": "Wall",
+   "width": 1.11,
+   "height": 1.64,
+   "sillHeight": 0.81,
+   "centerOffset": 6.285,
+   "reflected": false,
+   "refSide": false,
+   "oSide": false
+  }
+ },
+ "15700B16-CF6C-A44B-ABE2-747E894E6E72": {
+  "type": "Window",
+  "floorIndex": 0,
+  "layerIndex": 33,
+  "drawIndex": 7,
+  "id": "ОК4",
+  "details": {
+   "libPart": {
+    "name": "Окно",
+    "parentUnID": {
+     "guid": "A7D46BBD-204E-428A-8BAB-EB16FF75D711"
+    },
+    "ownUnID": {
+     "guid": "865AFCE6-2F67-432C-A37E-BC8A27FA0DDB"
+    }
+   },
+   "ownerElementId": {
+    "guid": "2CB43E11-8B54-1342-A529-62D0711BEF82"
+   },
+   "ownerElementType": "Wall",
+   "width": 1.11,
+   "height": 1.64,
+   "sillHeight": 0.81,
+   "centerOffset": 2.605,
+   "reflected": false,
+   "refSide": false,
+   "oSide": false
+  }
+ }
+}
