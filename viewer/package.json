@@ -13,7 +13,7 @@
   "dependencies": {
     "cannon-es": "^0.20.0",
     "three": "^0.186.1",
-    "vite": "^8.3.5"
+    "vite": "^8.3.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",
